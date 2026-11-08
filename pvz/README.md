@@ -17,7 +17,7 @@
 | `bg-lawn.jpg` | 花田页的草坪底图（模糊垫在玻璃底下）。 |
 | `data/*.json` | **唯一真身**。CMS「官方群组」「赞助者名单」导出就写这里，PVZ Player 客户端也读这里。 |
 
-**Player_PvZ · 兼容性修复启动器**（`id=982702`）的 `launcher.html` 是拿 `player.html` 派生出来的
+**PvZ · 兼容启动器**（`id=982702`）的 `launcher.html` 是拿 `player.html` 派生出来的
 （`Dream_CMS\_官网重构\tools\make_launcher.py`，不是手抄）—— 同一套 DOM 骨架与 CSS，只换配色令牌。
 
 内容上做小：3 张功能卡，不铺 9 张。图片、版本、体积、下载地址**全部读 `softwares.js`**，

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Player_PvZ · 兼容性修复启动器 —— 详情页
+  PvZ · 兼容启动器 —— 详情页
 
   ⚠ 本文件由 Dream_CMS\_官网重构\tools\make_launcher.py 生成，不要在这里手改：
     改内容去改那个脚本（它会从 player.html 重新派生），否则下次生成会被覆盖。
@@ -17,8 +17,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
-    <title>Player_PvZ · 兼容性修复启动器</title>
-    <meta name="description" content="Player_PvZ 兼容性修复启动器：一键启动植物大战僵尸 1.0.0.1051，原版窗口居中显示，或交给 dgVoodoo 2 铺满屏幕。不改 exe、不碰存档。">
+    <title>PvZ · 兼容启动器</title>
+    <meta name="description" content="PvZ 兼容启动器：一键启动植物大战僵尸 1.0.0.1051，原版窗口居中显示，或交给 dgVoodoo 2 铺满屏幕。不改 exe、不碰存档。">
     <meta name="keywords" content="植物大战僵尸,PvZ,启动器,兼容性,dgVoodoo">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -842,7 +842,7 @@
     <nav class="dw-nav">
         <a href="index.html" class="dw-nav__brand">
             <span class="logo-icon">🌻</span>
-            Player_PvZ <small>兼容性修复启动器</small>
+            PvZ <small>兼容启动器</small>
         </a>
         <div class="dw-nav__links">
             <a href="#features">功能</a>
@@ -929,7 +929,7 @@
                 <div class="traffic-light">
                     <span></span><span></span><span></span>
                 </div>
-                <span class="title" id="previewTitle">Player_PvZ - 界面展示</span>
+                <span class="title" id="previewTitle">PvZ · 兼容启动器 - 界面展示</span>
             </div>
         <div class="viewer-stage" id="viewerStage">
             <button class="viewer-nav prev" id="viewerPrev" type="button" aria-label="上一张">‹</button>
@@ -966,7 +966,7 @@
         <div class="disclaimer-box">
             <button class="close-btn" id="modalCloseBtn">✕</button>
             <h2>📄 免责声明</h2>
-            <div class="subtitle">使用 Player_PvZ 即表示您已阅读、理解并同意以下条款</div>
+            <div class="subtitle">使用 PvZ 兼容启动器 即表示您已阅读、理解并同意以下条款</div>
             <div class="clause"><p><strong>1.</strong> 本软件为 <strong>免费个人版</strong>，仅供学习、研究及私人娱乐使用。禁止用于任何商业目的或非法盈利活动。</p></div>
             <div class="clause"><p><strong>2.</strong> 本软件按“<strong>现状</strong>”提供，不附带任何明示或默示的担保。用户应自行承担使用本软件的全部风险，因使用本软件产生的任何直接或间接损失，作者概不负责。</p></div>
             <div class="clause"><p><strong>3.</strong> 用户须遵守所在国家/地区的法律法规，不得利用本软件从事任何违法或侵犯他人权益的行为。</p></div>
@@ -1051,7 +1051,7 @@
             }
 
             function altOf(i) {
-                return (PRODUCT && PRODUCT.name ? PRODUCT.name : 'Player_PvZ') + ' 界面展示 ' + (i + 1);
+                return (PRODUCT && PRODUCT.name ? PRODUCT.name : 'PvZ 兼容启动器') + ' 界面展示 ' + (i + 1);
             }
 
             var viewerIdx = 0;
@@ -1248,7 +1248,7 @@
 
             function renderProduct() {
                 if (typeof ALL_SOFTWARES === 'undefined' || !ALL_SOFTWARES.products) {
-                    console.error('[Player_PvZ] ALL_SOFTWARES 未定义');
+                    console.error('[PvZ 兼容启动器] ALL_SOFTWARES 未定义');
                     renderViewer();
                     return;
                 }
@@ -1258,7 +1258,7 @@
                     if (ALL_SOFTWARES.products[i].id === PRODUCT_ID) { PRODUCT = ALL_SOFTWARES.products[i]; break; }
                 }
                 if (!PRODUCT) {
-                    console.error('[Player_PvZ] 未找到 id 为 ' + PRODUCT_ID + ' 的产品');
+                    console.error('[PvZ 兼容启动器] 未找到 id 为 ' + PRODUCT_ID + ' 的产品');
                     renderViewer();
                     return;
                 }
@@ -1277,7 +1277,7 @@
                              .map(ensureAbsolutePath);
 
                 document.getElementById('previewTitle').textContent =
-                    (PRODUCT.name || 'Player_PvZ') + ' - 界面展示（' + IMAGES.length + ' 张）';
+                    (PRODUCT.name || 'PvZ 兼容启动器') + ' - 界面展示（' + IMAGES.length + ' 张）';
 
                 renderViewer();
                 renderRelease();
@@ -1317,7 +1317,7 @@
                 var dlText = dlines.length > 1 ? dlines[dlines.length - 1].trim() : '';
                 if (dlText) document.getElementById('downloadDesc').textContent = dlText;
 
-                console.log('[Player_PvZ] 加载成功，版本：' + (PRODUCT.version || '?') + '，详情图 ' + IMAGES.length + ' 张');
+                console.log('[PvZ 兼容启动器] 加载成功，版本：' + (PRODUCT.version || '?') + '，详情图 ' + IMAGES.length + ' 张');
             }
 
             (function() {

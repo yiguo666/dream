@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
 <title>PVZ 系列 · 植物大战僵尸原创工具</title>
-<meta name="description" content="植物大战僵尸的原创工具：PVZ Player（含畅玩机）、PvZ 关卡编辑器与 Player_PvZ 兼容性修复启动器，以及一个由支持者组成的项目充能花田。" />
+<meta name="description" content="植物大战僵尸的原创工具：PVZ Player（含畅玩机）、PvZ 关卡编辑器与 PvZ 兼容启动器，以及一个由支持者组成的项目充能花田。" />
 <link rel="stylesheet" href="../assets/base.css" />
 <link rel="stylesheet" href="../assets/detail.css" />
 <style>
@@ -230,6 +230,67 @@
      文字链接已经去掉：导航右上角有「主站 ↗」，底部再写一遍就是同一个出口开两次。 */
   .dw-footer .friends { margin-top: 12px; }
 
+  /* ---------------- 原版游戏资源 ----------------
+     工具都跑在游戏本体上，所以这一块放在三张产品卡之后、花田之前：
+     看完工具 → 顺手把原版游戏也拿到 → 再去看花田。
+     没用 .prow 骨架（那是"可点进详情页的产品"），这里只是两张下载条，
+     用更轻的 .games 卡片，避免跟上面三个产品抢"可下载工具"的语义。 */
+  .games {
+    display: block; padding: 22px 26px; border-radius: 22px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F8F1 100%);
+    border: 1px solid var(--line-base);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      0 2px 6px rgba(28,52,94,.05),
+      0 22px 44px -30px rgba(28,52,94,.34);
+  }
+  /* 游戏本体图标：52×44 的游戏像素截图，pixelated 放大才不会糊。
+     底衬沿用产品行 thumb 的浅色渐变，跟上面的卡片是一家人。 */
+  .games__head { display: flex; gap: 16px; align-items: flex-start; }
+  .games__thumb {
+    width: 96px; height: 96px; border-radius: 20px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #FFFFFF 0%, #F3F8FF 62%, #E9F2FF 100%);
+    border: 1px solid rgba(28,52,94,.06);
+    overflow: hidden;
+  }
+  .games__thumb img {
+    width: 84px; height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 4px 8px rgba(28,52,94,.18));
+  }
+  .games__head h3 {
+    font-size: 1.2rem; font-weight: 900; color: var(--ink-deep); margin: 0;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .games__sub {
+    font-size: .74rem; font-weight: 700; color: var(--accent-dark);
+    background: var(--accent-pale); padding: 3px 11px; border-radius: var(--radius-pill);
+  }
+  .games__head p {
+    margin: 8px 0 0; font-size: .86rem; line-height: 1.7;
+    color: var(--ink-soft); max-width: 56em;
+  }
+  .games__list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .games__row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; border-radius: 14px;
+    background: #fff; border: 1px solid var(--line-base);
+    text-decoration: none; color: inherit;
+    transition: transform .26s var(--ease), border-color .26s var(--ease), box-shadow .26s var(--ease);
+  }
+  .games__row:hover {
+    transform: translateY(-2px); border-color: var(--accent-line);
+    box-shadow: 0 12px 26px -18px rgba(28,52,94,.40);
+  }
+  .games__name { font-weight: 800; color: var(--ink-deep); font-size: .98rem; flex: 1; min-width: 0; }
+  .games__ver {
+    font-size: .78rem; font-weight: 700; color: var(--accent-dark);
+    background: var(--accent-pale); padding: 3px 10px; border-radius: var(--radius-pill);
+    font-variant-numeric: tabular-nums; flex: none;
+  }
+  .games__btn { flex: none; padding: 8px 18px; font-size: .82rem; }
+
   /* ---------------- 断点：由宽到窄 ----------------
      同特异性下后出现的规则胜出，插错顺序会静默覆盖，别倒过来写。 */
   @media (max-width: 900px) {
@@ -262,6 +323,9 @@
     .prow__rail { gap: 6px 18px; }
     .prow__btn { margin-left: 0; width: 100%; }
     .charge-card { padding: 20px; gap: 14px; }
+    .games { padding: 20px 18px; }
+    .games__row { flex-wrap: wrap; gap: 8px 10px; }
+    .games__btn { width: 100%; text-align: center; }
   }
 </style>
 </head>
@@ -275,7 +339,7 @@
   <div class="dw-nav__links">
     <a href="player.html">PVZ Player</a>
     <a href="editor.html">关卡编辑器</a>
-    <a href="launcher.html">修复启动器</a>
+    <a href="launcher.html">兼容启动器</a>
     <a href="../index.html" class="nav-away">主站 ↗</a>
   </div>
 </nav>
@@ -334,17 +398,17 @@
     </span>
   </a>
 
-  <!-- Player_PvZ · 兼容性修复启动器 ------------------------------
+  <!-- PvZ · 兼容启动器 ------------------------------------------
        它有自己的详情页 launcher.html（版本、体积、下载同样读 softwares.js）。
        这里不写版本号/体积，让事实栏继续从库里读 —— 库里的体积还是空的，
        就显示"—"，不编一个数字出来。 -->
   <a class="prow prow--sky" href="launcher.html" data-pid="982702">
     <span class="prow__thumb">
-      <img src="../logo/logo_20261031143510848.png" alt="Player_PvZ 兼容性修复启动器"
+      <img src="../logo/logo_20261031143510848.png" alt="PvZ · 兼容启动器"
            onerror="this.parentNode.style.visibility='hidden'">
     </span>
     <span class="prow__body">
-      <span class="prow__name">Player_PvZ · 兼容性修复启动器</span>
+      <span class="prow__name">PvZ · 兼容启动器</span>
       <span class="prow__cat">启动器 · 免安装</span>
       <p class="prow__desc">窗口卡在角落、全屏发糊？它一键接手：原版窗口居中，或交给 dgVoodoo 2 铺满屏幕。Alt+M 缩下去，Ctrl+Alt+Q 随时退出，不改 exe、不碰存档。</p>
       <span class="prow__live">
@@ -359,6 +423,33 @@
       <span class="dw-btn prow__btn">查看详情 →</span>
     </span>
   </a>
+
+  <!-- 原版游戏资源 --------------------------------------------
+       两个原版分享盘：玩家要先有游戏本体才能用上面的工具。
+       链接是用户给的夸克分享，新窗口打开；这里只做导流，不代下载。 -->
+  <section class="games" aria-label="原版游戏资源">
+    <div class="games__head">
+      <span class="games__thumb">
+        <img src="game-icon.png" alt="植物大战僵尸" onerror="this.parentNode.style.visibility='hidden'">
+      </span>
+      <div>
+        <h3>原版游戏资源<span class="games__sub">先有游戏，再玩工具</span></h3>
+        <p>PVZ Player 与关卡编辑器都跑在游戏本体上。下面是两个原版分享盘，挑一个下载即可（分享盘资源，仅供个人单机体验）。</p>
+      </div>
+    </div>
+    <div class="games__list">
+      <a class="games__row" href="https://pan.quark.cn/s/24b63c0868af" target="_blank" rel="noopener">
+        <span class="games__name">植物大战僵尸 · 原版</span>
+        <span class="games__ver">1.0.0.1051</span>
+        <span class="dw-btn games__btn">夸克下载 →</span>
+      </a>
+      <a class="games__row" href="https://pan.quark.cn/s/54d90928a7fc" target="_blank" rel="noopener">
+        <span class="games__name">植物大战僵尸 · 年度版</span>
+        <span class="games__ver">1.2.0.1073</span>
+        <span class="dw-btn games__btn">夸克下载 →</span>
+      </a>
+    </div>
+  </section>
 
   <!-- 花田 ------------------------------------------------------ -->
   <a class="charge-card" href="charge.html">
