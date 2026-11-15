@@ -9,20 +9,83 @@
 
 | 文件 | 是什么 |
 |---|---|
-| `index.html` | 站点首页：三条产品行（图 / 正文 / 事实栏）+ 花田横幅。版本、体积、平台、最新日期全部现读，不写死。 |
-| `player.html` | PVZ Player 详情页。按 `id=P733` 从 `../softwares.js` 取版本号、下载地址、截图。 |
-| `editor.html` | 关卡编辑器详情页。按 `id=650379` 取同样的东西。 |
-| `launcher.html` | 启动器详情页。样式与 `player.html` 同源（同一套 hero / stats / 功能卡 / 图集 / 下载区），只换配色。内容压到 3 张功能卡，其余全读 `softwares.js`。 |
-| `charge.html` | 花田（项目充能墙）。读 `data/patrons.json` 与 `data/groups.json`。 |
-| `bg-lawn.jpg` | 花田页的草坪底图（模糊垫在玻璃底下）。 |
+| `index.html` | 站点首页门牌（`data-page="home"`）。三条产品行 + 原版资源 + 花田横幅；版本、体积、平台、最新日期全部现读，不写死。 |
+| `player.html` / `editor.html` / `launcher.html` | 三个产品详情页门牌（`data-page` 分别为 `player` / `editor` / `launcher`）。**URL 不能改**，CMS `softwares.js` 里写死了这三个地址。 |
+| `charge.html` | 花田（项目充能墙）。这一页保留自己的 DOM 与搜索框，皮肤仍走 `site.css`。 |
+| `content.js` | **内容真身**：全部文案、功能卡、章节顺序、产品图标、授权档位、免责声明口径。以后补内容只改这一份。 |
+| `site.css` | **界面真身**：全站唯一一份样式，令牌化；门牌上 `data-theme` / `data-accent` 换肤。 |
+| `site.js` | **行为真身**：渲染首页与三个详情页 + 图集灯箱 / 免责声明 / 下载 / 友链 / 复制。 |
+| `charge.js` | 花田独有逻辑（滚动名单 + 搜索 + 档位图例），不跟其它页共用，所以单独放。 |
+| `bg-lawn.jpg` / `game-icon.png` | 花田页草坪底图、原版游戏像素图标。 |
+| `../logo/logo_20260629192807188.png` / `logo_20261031143510848.png` / `logo_20261007132938331.png` | 与主站 `softwares.js` 共用的三张产品原图（戴帽向日葵 / 绿帽向日葵 / 戴夫），**自带黄圆底或白底**。圆形外框由 CSS 画，图片本身不抠底。 |
 | `data/*.json` | **唯一真身**。CMS「官方群组」「赞助者名单」导出就写这里，PVZ Player 客户端也读这里。 |
 
-**PvZ · 兼容启动器**（`id=982702`）的 `launcher.html` 是拿 `player.html` 派生出来的
-（`Dream_CMS\_官网重构\tools\make_launcher.py`，不是手抄）—— 同一套 DOM 骨架与 CSS，只换配色令牌。
+## 重构后的骨架（2026-11-15）
 
-内容上做小：3 张功能卡，不铺 9 张。图片、版本、体积、下载地址**全部读 `softwares.js`**，
-CMS 里改了 `detailImages` 这边图集就跟着变，不用动代码；`description` 填了之后，
-末尾那行会顶到下载区做说明，整段会显示成"更新日志"（跟 player.html 完全一样的行为）。
+以前三详情页各内联约 30 KB CSS 和 16 KB 主脚本，彼此只差一个产品 ID —— 改一处要改三处，
+`launcher.html` 甚至是拿 `player.html` 复制再换配色生成的。现在收敛成三份真身
+（内容 / 界面 / 行为），HTML 只剩约 1 KB 门牌，全站文本量 243,615 B → 约 108,000 B。
+
+**★ 以后补内容只改 `content.js`**，具体写法见该文件头部注释：
+
+- 加一条功能 → 对应页 `sections` 里 `type:'features'` 的 `items` 加一项；
+- 加一个新板块 → 往 `sections` 数组插一项（数组顺序就是页面上下顺序），
+  已支持 `release` / `features` / `gallery` / `download` / `license` / `faq` / `notice`；
+- `items: []` 的板块会自动不渲染，可以先把位置占好，内容回头再填；
+- 改文案 / 换标题 → 改 `content.js` 里的字符串；
+- 换配色 → 门牌上 `data-theme="day|night"`、`data-accent="green|amber|sky"`，组件一行不用改。
+
+数据契约没变，仍然是：版本 / 体积 / 下载地址 / 详情图集 / 更新说明读 `../softwares.js`
+与 `../update/*.json`；官方群号、赞助名单只读 `data/*.json`。
+`content.js` 和 `softwares.js` 都是普通 `<script>` 全局变量，所以**双击 `file://` 也能读**；
+`file://` 下只有 `fetch('data/*.json')` 会被 CORS 拦，这几处都有中性兜底文案（旧版同样如此）。
+
+## 2026-11-15 内容更新：1.6.7 与年度版
+
+- **产品图标**：`content.js` 里 `home.brand` 与三个 `products.*.brand` 的 `icon` 全换成
+  各自的真 logo（戴帽向日葵 / 戴夫 / 绿帽向日葵），不再是 emoji；导航、首屏大徽章、
+  首页产品行统一用**圆形外框**。
+  ⚠ **缺角的真正原因不是 logo 的圆底**：旧样式给圆盘叠了 `mix-blend-mode` 又用
+  `cover` 裁切，才会在**左上角露出一角**。现在只做两件事 —— **彻底删掉混合模式**、
+  图片一律 `object-fit: contain`（整张图连同圆底一起缩进去，不裁切）。
+  ⚠ **别再把圆底抠成透明底**：抠掉之后白色圆盘里只剩人物，看起来就是
+  「背景色没了、图标不完整」，用户要的是圆盘里那圈亮黄底色。
+  所以三张 logo 一律用主站同款原图，戴夫那张白底方图放进白色圆盘本来就融为一片。
+  以后换 logo 只改 `content.js` 的 `icon`，用自带圆底的完整原图即可。
+- **年度版**：1.0.0.1051 官方版之外，1.2.0.1073 年度版（加强）现在也已兼容。
+  首页 `games` 区两个版本都有下载，首屏、下载备注、首页产品描述的口径同步改了。
+- **1.6.7 内容**：Player 功能卡 9 项换成最新版实际功能（年度版兼容 / 存档管理 / 百变衣柜 /
+  自制关卡畅玩机 / 充能花田 / 阵营工坊 / 特殊关卡传送带 / 禅境花园管家 / 戴夫商店），
+  图集区标题标成「1.6.7 最新版 · 各功能实机界面」。那 8 张图仍是 `softwares.js` 的
+  `detailImages`，没另抄一份。
+- **选中文字的特效**：`site.css` 的 `::selection`（身份色浅底 + 深字）保持原样，别改重。
+
+## 2026-11-15 第二轮：编辑器改买断制
+
+- 首页「原版游戏资源」副标题从「先有游戏，再玩工具」改成 **「Dream专享纯净版」**。
+- 关卡编辑器由「赞助制 · 月/季/年卡密」改成 **¥30 一次买断**：
+  `products.editor` 的 hero 徽章、导航「授权」、`license` 板块（说明卡 / 单档位 /
+  说明 / 买断权益）与 `common.legal.sponsor` 第 1 条口径全部同步；
+  首页产品描述也带上了买断与长期维护。
+- **加群随机送限时体验卡密**、**架构公开透明**、**长期维护更新** 三点都写进了
+  `license` 板块与首屏徽章。买断后的更新不再另收费。
+- `site.js` 的档位渲染支持 `was` 为空（不画空删除线）；`site.css` 的 `.pz-plans`
+  从固定 3 列改成 flex，单档位不会在右侧空两格。
+- ⚠ `charge.tiers`（花田页年/季/月卡 ¥88/¥25/¥10）是**历史赞助名单的分级标签**，
+  `data/patrons.json` 的 `tier` 仍按 `year/season/month` 存，本轮没动，避免改坏旧数据。
+
+⚠ **CMS 同步提醒**：`../softwares.js` 的 P733 `version` / `size` / `description` 与
+`../update/P733.json` 的 `note` 都是 CMS 导出，本次手工同步成 1.6.7 / 79.32 MB /
+「年度版已支持」。**下次从 CMS 导出会覆盖这两处**，请在 CMS 里把这两处一并改掉，
+别只改 `content.js`。`data/*.json` 依旧一行没动。
+
+⚠ **验证脚本口径**：`pvz_dom_diff.py` 的 `INTENTIONAL` / `NEW_MARKERS` 和
+`pvz_render_verify.py` 的 `REPLACED` 记着本轮「有意替换掉的旧文案」。
+以后再换功能文案，记得同步更新这三处，否则会被当成回归报错；**别拿白名单掩盖真回归**。
+
+⚠ 旧工具 `Dream_CMS\_官网重构\tools\make_launcher.py` **已不适用**：它靠「复制 player.html
+再换配色」生成 `launcher.html`，现在三页共用一份骨架、只差 `content.js` 里的一段数据，
+再跑那个脚本会把门牌覆盖回旧版。别跑它。
 
 ## 几条不能破的规矩
 
@@ -44,6 +107,8 @@ CMS 里改了 `detailImages` 这边图集就跟着变，不用动代码；`descr
    主站和 `/pvz/` 同域，只看域名会把两条一起跳过，页脚就整块消失了。
    回系列首页的动作由导航 logo 承担（`href="index.html"`），
    回主站的动作由导航右上角的「主站 ↗」承担 —— 底部再说一遍就是同一个出口开三次。
+7. **内容只写进 `content.js`，别写回 HTML 门牌**。门牌只负责声明 `data-page` 和引三份真身；
+   写回去就又变成「改一处忘两处」。三个详情页门牌地址是 CMS 写死的，不能改名。
 
 ## 子域名 pvz.01guo.com：为什么最后没做
 
