@@ -1,6 +1,40 @@
 ﻿const ALL_SOFTWARES ={
   "products": [
     {
+      "id": "180003",
+      "name": "梦想助手",
+      "category": "🎯 原创工坊",
+      "weight": "⭐⭐⭐⭐⭐",
+      "mainImage": "logo/logo_20261130152922737.png",
+      "detailImages": "",
+      "resourcePath": "",
+      "isRecommend": false,
+      "version": "2.6",
+      "size": "77MB",
+      "environment": "Win 7 | Win 8 | Win 10 | Win 11",
+      "description": "梦想助手_造梦系列，最强造梦助手",
+      "detailPageType": "详情页通用",
+      "detailPagePath": "",
+      "customPagePath": ""
+    },
+    {
+      "id": "P900",
+      "name": "畅玩游戏盒",
+      "category": "🎯 原创工坊",
+      "weight": "⭐⭐⭐⭐⭐",
+      "mainImage": "logo/logo_20261126214629000.png",
+      "detailImages": "",
+      "resourcePath": "",
+      "isRecommend": false,
+      "version": "1.0",
+      "size": "60.9MB",
+      "environment": "Win 7 | Win 8 | Win 10 | Win 11",
+      "description": "一个窗口玩 23 款 4399 小游戏，装好直接开，不用再一个个找网址。\r\n本地游戏畅玩一切！\r\n同一款可以同时开多个窗口；画面大小可调，窗口跟着变小，不裁切。\r\n支持黑金卡，装好后就在这里开游戏。\r\n官方群号内置在软件里，断网也看得见、能复制。",
+      "detailPageType": "详情页通用",
+      "detailPagePath": "",
+      "customPagePath": ""
+    },
+    {
       "id": "P733",
       "name": "PVZ Player",
       "category": "🎯 原创工坊",
@@ -152,40 +186,6 @@
       "detailPageType": "自定义模板",
       "detailPagePath": "pvz/launcher.html",
       "customPagePath": "pvz/launcher.html"
-    },
-    {
-      "id": "P900",
-      "name": "畅玩游戏盒",
-      "category": "🎯 原创工坊",
-      "weight": "⭐⭐⭐⭐⭐",
-      "mainImage": "logo/logo_20261126214629000.png",
-      "detailImages": "",
-      "resourcePath": "",
-      "isRecommend": false,
-      "version": "1.0",
-      "size": "60.9MB",
-      "environment": "Win 7 | Win 8 | Win 10 | Win 11",
-      "description": "一个窗口玩 23 款 4399 小游戏，装好直接开，不用再一个个找网址。\r\n本地游戏畅玩一切！\r\n同一款可以同时开多个窗口；画面大小可调，窗口跟着变小，不裁切。\r\n支持黑金卡，装好后就在这里开游戏。\r\n官方群号内置在软件里，断网也看得见、能复制。",
-      "detailPageType": "详情页通用",
-      "detailPagePath": "",
-      "customPagePath": ""
-    },
-    {
-      "id": "180003",
-      "name": "梦想助手",
-      "category": "🎯 原创工坊",
-      "weight": "⭐⭐⭐⭐⭐",
-      "mainImage": "logo/logo_20261130152922737.png",
-      "detailImages": "",
-      "resourcePath": "",
-      "isRecommend": false,
-      "version": "2.6",
-      "size": "77MB",
-      "environment": "Win 7 | Win 8 | Win 10 | Win 11",
-      "description": "梦想助手_造梦系列，最强造梦助手",
-      "detailPageType": "详情页通用",
-      "detailPagePath": "",
-      "customPagePath": ""
     }
   ],
   "announcements": [
