@@ -306,9 +306,9 @@
     ]
   },
   "hotRecommendIds": [
-    "P466",
     "P733",
-    "P241"
+    "180003",
+    "P900"
   ],
   "socialLinks": [
     {
