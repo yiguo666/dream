@@ -121,7 +121,7 @@ img { max-width: 100%; }
 .pz-nav {
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center; justify-content: space-between;
-  gap: 18px; padding: 13px max(24px, calc((100vw - var(--pz-max)) / 2));
+  gap: 18px; padding: 13px max(24px, calc((100% - var(--pz-max)) / 2));
   background: color-mix(in srgb, var(--pz-bg) 86%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
@@ -570,18 +570,54 @@ img { max-width: 100%; }
 .pz-lb__btn { padding: 5px 14px; font-size: .8rem; }
 body.lb-open { overflow: hidden; }
 
-/* ---------- 16. 回到顶部 ---------- */
+/* ---------- 16. 回到顶部 ----------
+   和主站、门户页同一形态：渐变圆钮 + 白箭头，两个端点吃本页 --pz-accent，
+   关卡图鉴绿 / 修改器琥珀 / 素材蓝各显各色。 */
+/* ---------- 16. 回到顶部：与主站 01guo.com 同款 ----------
+   玻璃白底圆钮 + 深色箭头 + 外圈 conic 进度环；环色 --tt-ring 随本节身份色，
+   关卡图鉴绿 / 修改器琥珀 / 素材蓝，形态与主站完全一致。 */
 .pz-totop {
   position: fixed; right: 22px; bottom: 22px; z-index: 50;
-  width: 42px; height: 42px; border-radius: 50%;
-  border: 1px solid var(--pz-line-strong); background: var(--pz-surface);
-  color: var(--pz-accent-dark); box-shadow: var(--pz-shadow);
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid var(--pz-line-strong); cursor: pointer;
+  background: var(--pz-surface); color: var(--pz-ink);
+  box-shadow: var(--pz-shadow);
   display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s, box-shadow .3s, border-color .25s;
+  --tt-ring: 11, 140, 232;
 }
 .pz-totop.show { opacity: 1; pointer-events: auto; }
-.pz-totop:hover { transform: translateY(-3px); }
-.pz-totop svg { width: 19px; height: 19px; }
+.pz-totop::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  background: conic-gradient(
+    rgba(var(--tt-ring), calc(.25 + var(--p, 0) * .0075)) calc(var(--p, 0) * 1%),
+    rgba(var(--tt-ring), .18) 0
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 64%, #000 66%);
+          mask: radial-gradient(closest-side, transparent 64%, #000 66%);
+  z-index: -1; pointer-events: none;
+  transition: background .12s linear;
+}
+.pz-totop:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--pz-shadow-lift);
+  border-color: var(--pz-accent-line);
+}
+.pz-totop:active { transform: translateY(-1px) scale(.97); }
+.pz-totop svg { width: 19px; height: 19px; position: relative; }
+[data-accent="green"] .pz-totop, [data-tone="green"] .pz-totop,
+.pz-totop[data-tone="green"] { --tt-ring: 63, 158, 82; }
+[data-accent="purple"] .pz-totop, [data-tone="purple"] .pz-totop,
+.pz-totop[data-tone="purple"] { --tt-ring: 122, 92, 214; }
+[data-accent="amber"] .pz-totop, [data-tone="amber"] .pz-totop,
+.pz-totop[data-tone="amber"] { --tt-ring: 217, 138, 31; }
+[data-accent="sky"] .pz-totop, [data-tone="sky"] .pz-totop,
+.pz-totop[data-tone="sky"] { --tt-ring: 44, 147, 181; }
+@media (max-width: 480px) {
+  .pz-totop { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .pz-totop { transition: opacity .01s; } }
 
 /* ---------- 17. 花田页（沿用旧 DOM 的 class 名，只换皮肤） ---------- */
 body[data-page="charge"] { background: var(--pz-bg); }
@@ -592,7 +628,7 @@ body[data-page="charge"]::before { display: none; }
 .topbar {
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 13px max(24px, calc((100vw - var(--pz-max)) / 2));
+  padding: 13px max(24px, calc((100% - var(--pz-max)) / 2));
   border-bottom: 1px solid var(--pz-line);
   background: color-mix(in srgb, var(--pz-bg) 86%, transparent);
   backdrop-filter: blur(14px);

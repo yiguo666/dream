@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day" data-accent="sky">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>本地游戏库 · Dream</title>
+<meta name="description" content="畅玩游戏盒的本地小游戏库：一款一个包，点开查看详情与下载。" />
+<link rel="stylesheet" href="assets/portal.css" />
+<style>
+/* 这一页是旧「资源大厅」的下架页改造而来：只留浏览 + 点进通用详情页，
+   分类/公告/推荐位全部不要。样式沿用官网的 --pz-* 令牌，换主题不用改这里。 */
+.gl-wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px 60px; }
+.gl-head {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 34px 0 22px;
+}
+.gl-head h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -.02em; }
+.gl-head p { margin: 0; color: var(--pz-ink-soft); font-size: .88rem; }
+.gl-count {
+  margin-left: auto; padding: 5px 12px; border-radius: var(--pz-radius-pill);
+  background: var(--pz-accent-pale); color: var(--pz-accent-dark);
+  font-size: .76rem; font-weight: 800;
+}
+.gl-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.gl-search {
+  flex: 1; min-width: 0; padding: 11px 15px;
+  border: 1px solid var(--pz-line); border-radius: var(--pz-radius);
+  background: var(--pz-surface); color: var(--pz-ink); font-size: .9rem;
+}
+.gl-search:focus { outline: none; border-color: var(--pz-accent); }
+.gl-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 15px;
+}
+.gl-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--pz-line); border-radius: 14px;
+  background: var(--pz-surface); color: var(--pz-ink); text-decoration: none;
+  transition: transform .22s var(--pz-ease), box-shadow .22s var(--pz-ease), border-color .2s;
+}
+.gl-card:hover {
+  transform: translateY(-4px); border-color: var(--pz-accent-line);
+  box-shadow: var(--pz-shadow-lift);
+}
+.gl-shot {
+  display: block; aspect-ratio: 1/1; padding: 12px;
+  background: var(--pz-surface-2);
+}
+.gl-shot img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain;                 /* 完整显示，不裁掉半张 */
+}
+.gl-body { display: flex; flex-direction: column; gap: 5px; padding: 12px 13px 14px; }
+.gl-name {
+  font-size: .92rem; font-weight: 800; line-height: 1.35;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gl-meta { font-size: .73rem; color: var(--pz-ink-faint); }
+.gl-go {
+  margin-top: 6px; font-size: .74rem; font-weight: 700; color: var(--pz-accent-dark);
+}
+.gl-empty {
+  grid-column: 1/-1; padding: 70px 20px; text-align: center;
+  color: var(--pz-ink-faint); font-size: .9rem;
+}
+.gl-back {
+  display: inline-block; margin-bottom: 4px; font-size: .8rem;
+  color: var(--pz-ink-soft); text-decoration: none;
+}
+.gl-back:hover { color: var(--pz-accent-dark); }
+@media (max-width: 620px) {
+  .gl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gl-count { margin-left: 0; }
+}
+</style>
+</head>
+<body data-page="gamelib">
+<div id="pt-app">
+  <div class="gl-wrap">
+    <a class="gl-back" href="gamebox.html">← 返回畅玩游戏盒</a>
+    <div class="gl-head">
+      <div>
+        <h1>本地游戏库</h1>
+        <p>一款一个包，点开看详情和下载方式。</p>
+      </div>
+      <span class="gl-count" id="glCount"></span>
+    </div>
+    <div class="gl-bar">
+      <input class="gl-search" id="glSearch" type="search" placeholder="搜游戏名…" aria-label="搜索游戏" />
+    </div>
+    <div class="gl-grid" id="glGrid"></div>
+  </div>
+</div>
+<noscript><p style="padding:60px 24px;text-align:center">这一页的内容由脚本渲染，请打开 JavaScript 后刷新。<br><a href="index.html">返回首页</a></p></noscript>
+<script src="softwares.js"></script>
+<script>
+(function () {
+  var CAT = '🎮 经典游戏';
+  var grid = document.getElementById('glGrid');
+  var cnt = document.getElementById('glCount');
+  var input = document.getElementById('glSearch');
+  if (!grid) return;
+
+  var all = (typeof ALL_SOFTWARES !== 'undefined' && ALL_SOFTWARES.products) || [];
+  /* offline:true 是「暂时下架」：数据留着（改回 false 立刻上架），这里只是不上货架 */
+  var games = all.filter(function (p) { return p && p.category === CAT && !p.offline; });
+  if (cnt) cnt.textContent = games.length + ' 款';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render(kw) {
+    kw = String(kw || '').trim().toLowerCase();
+    var list = kw ? games.filter(function (p) {
+      return String(p.name || '').toLowerCase().indexOf(kw) >= 0;
+    }) : games;
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="gl-empty">没找到这款游戏，换个名字试试。</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function (p) {
+      var img = String(p.mainImage || '').trim();
+      var meta = [];
+      if (p.version) meta.push('v' + String(p.version).replace(/^v/i, ''));
+      if (p.size) meta.push(p.size);
+      /* 详情一律另开标签：这一页是货架，别让人点一款游戏就丢了货架位置 */
+      return '<a class="gl-card" href="tail.html?id=' + encodeURIComponent(p.id) + '"' +
+          ' target="_blank" rel="noopener noreferrer">' +
+        '<span class="gl-shot">' +
+          (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + ' 封面" loading="lazy">' : '') +
+        '</span>' +
+        '<span class="gl-body">' +
+          '<span class="gl-name" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' +
+          '<span class="gl-meta">' + esc(meta.join(' · ')) + '</span>' +
+          '<span class="gl-go">查看详情 →</span>' +
+        '</span></a>';
+    }).join('');
+  }
+
+  render('');
+  if (input) input.addEventListener('input', function () { render(input.value); });
+})();
+</script>
+</body>
+</html>

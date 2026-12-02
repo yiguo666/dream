@@ -1,0 +1,188 @@
+/* 由 promo.json 生成，请勿手改。
+   作用：本地双击打开（file://）时浏览器会拦截 JSON 请求，这里提供同一份数据的兜底。
+   改套餐请改 promo.json，然后重新生成此文件。 */
+window.PROMO_DATA = {
+  "version": 12,
+  "updated": "2026-11-30",
+  "title": "超值专区",
+  "sub": "24 小时自助下单 · 买两个及以上联系群主拿礼包优惠",
+  "columns": 3,
+  "showSteps": true,
+  "steps": [
+    "选套餐，24 小时自助下单",
+    "买两个及以上，联系群主拿礼包优惠",
+    "按页面提示配置，直接进游戏"
+  ],
+  "items": [
+    {
+      "id": "heijinka",
+      "slot": "hero",
+      "title": "至尊黑金卡",
+      "tag": "4399 无限点券 + 无限商城 · 长期有效",
+      "badge": "24小时自助下单",
+      "price": "现价 ¥20",
+      "oldPrice": "原价 ¥50",
+      "pricePill": "限时 4 折",
+      "priceNote": "一次购买 · 永久使用",
+      "bullets": [
+        "点券超级充足，可购买任意资源",
+        "VIP 权益拉满，解锁便捷功能",
+        "快速养号，速升角色等级战力金币",
+        "养成各种极品宠物，装备坐骑",
+        "无限刷副本、活动、日常",
+        "开放所有商城购买"
+      ],
+      "notes": [
+        "下单遇到问题？进群找群主帮忙",
+        "多买更划算，进群找群主拿优惠",
+        "官方群：667816364 / 397021057 · 群主 QQ 1771232219 · 点卡片按钮随时下单"
+      ],
+      "cta": "24小时自助下单",
+      "note": "下单后按页面提示使用",
+      "art": "heijinka",
+      "dark": true,
+      "action": "url",
+      "actionArg": "http://4ox.cn/hvxyh2",
+      "status": "已打开至尊黑金卡自助下单页，24 小时可下单"
+    },
+    {
+      "id": "mxzs",
+      "slot": "hero",
+      "title": "梦想助手",
+      "tag": "造梦西游 1 / 2 / 3 / 4 · 6 大板块 10 个子页",
+      "badge": "日常完全免费 · 功能超多",
+      "price": "完全免费",
+      "pricePrefix": "日常功能",
+      "oldPrice": "",
+      "priceNote": "打开就能用",
+      "bullets": [
+        "6 大板块 10 个子页，功能超多",
+        "存档编辑：属性装备道具法宝全能改",
+        "一键极限装备、极品宠物法宝",
+        "账号登录、云存档、自动备份",
+        "造4一键刷图、选关刷图、录制回放",
+        "造梦 1 / 2 / 3 / 4 全都能用"
+      ],
+      "cta": "下载助手",
+      "note": "日常功能完全免费",
+      "art": "mxzs",
+      "dark": true,
+      "accent": "#4C8BD8",
+      "action": "url",
+      "actionArg": "https://01guo.com/tail.html?id=180003",
+      "status": "已打开梦想助手介绍页"
+    },
+    {
+      "id": "pvzplayer",
+      "slot": "hero",
+      "title": "PVZ Player",
+      "tag": "植物大战僵尸 · 阵营工坊 + 畅玩机 · 原版/年度版都兼容",
+      "badge": "完全免费 · 长期更新",
+      "price": "完全免费",
+      "pricePrefix": "下载即用",
+      "oldPrice": "",
+      "bullets": [
+        "阵营工坊：植物阵容随心配",
+        "自制关卡畅玩机，粘贴就能开打",
+        "传送带 / 商店 / 花园都能改",
+        "存档备份迁移，多套进度",
+        "原版 1.0.0.1051 与年度版都支持",
+        "50+ 关卡 · 0 广告 · 长期更新"
+      ],
+      "cta": "免费下载",
+      "note": "完全免费，下载就能用",
+      "art": "pvzplayer",
+      "dark": true,
+      "accent": "#7CB342",
+      "action": "url",
+      "actionArg": "https://01guo.com/pvz/player.html",
+      "status": "已打开 PVZ Player 介绍页"
+    },
+    {
+      "id": "vip5",
+      "slot": "card",
+      "title": "造梦3微端黑卡",
+      "tag": "造梦西游 3 · 长期有效",
+      "price": "现价 ¥5",
+      "oldPrice": "原价 ¥10",
+      "perks": [
+        "微端直开",
+        "VIP5 全部特权",
+        "领取 VIP 所有道具法宝奖励",
+        "传送副本次数",
+        "不限号不限存档"
+      ],
+      "cta": "自助下单",
+      "art": "vip5",
+      "accent": "#5B5BD6",
+      "action": "url",
+      "actionArg": "http://4ox.cn/0jovt4",
+      "status": "已打开造梦3微端黑卡自助下单页",
+      "badge": "24小时自助下单"
+    },
+    {
+      "id": "editor",
+      "slot": "card",
+      "title": "功能编辑器",
+      "tag": "造梦 1 / 2 / 3 · 加无限点券",
+      "price": "现价 ¥10",
+      "oldPrice": "原价 ¥20",
+      "perks": [
+        "点券不限",
+        "属性任意改",
+        "一键极限装备",
+        "土地庙药园全开",
+        "极限资质宠物",
+        "满成长率五行法宝"
+      ],
+      "cta": "自助下单",
+      "art": "editor",
+      "accent": "#18A97A",
+      "action": "url",
+      "actionArg": "http://4ox.cn/clbym1",
+      "status": "已打开功能编辑器自助下单页",
+      "badge": "24小时自助下单"
+    },
+    {
+      "id": "keeper",
+      "slot": "card",
+      "title": "号源管家",
+      "tag": "存档与号源",
+      "price": "现价 ¥10",
+      "oldPrice": "原价 ¥20",
+      "perks": [
+        "极品号源",
+        "智能保护不怕损坏",
+        "无限存档"
+      ],
+      "cta": "自助下单",
+      "art": "keeper",
+      "accent": "#D97A2B",
+      "action": "url",
+      "actionArg": "http://4ox.cn/wfy3ch",
+      "status": "已打开号源管家自助下单页",
+      "badge": "24小时自助下单"
+    },
+    {
+      "id": "zm4auto",
+      "slot": "card",
+      "title": "造梦4刷图月卡",
+      "tag": "造梦西游4 · 一键刷图 · 一个月有效",
+      "price": "现价 ¥10",
+      "oldPrice": "原价 ¥15",
+      "cta": "自助下单",
+      "perks": [
+        "造梦4 一键刷图",
+        "选关刷图",
+        "一个月有效期",
+        "24 小时自助下单"
+      ],
+      "art": "zm4auto",
+      "accent": "#2B8BC8",
+      "action": "url",
+      "actionArg": "http://4ox.cn/arv31d",
+      "status": "已打开造梦4刷图月卡自助下单页",
+      "badge": "24小时自助下单"
+    }
+  ]
+};

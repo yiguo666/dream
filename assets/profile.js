@@ -23,7 +23,7 @@ const DREAM_PROFILE = {
     avatarAlt: "Dream",
 
     /* ---------- 头像池（彩蛋"掷骰子"用，2026-09-21） ----------
-       少主拍板建 logo/avatar/ 专用文件夹 —— 作品 logo（mainImage）绝不是头像，
+       少主拍板建 logo/avatar/ 专用文件夹 —— 内容 logo（mainImage）绝不是头像，
        严禁混入（首页实验页 v15 踩过，断言已锁死）。
        加头像 = 往 logo/avatar/ 丢一张方图 + 下面补一行 { src, title }。
        title 是掷到这张头像时「此刻」行显示的称号，没有就回落随机心情文案。 */
@@ -79,8 +79,8 @@ const DREAM_PROFILE = {
        删除装饰区块（时钟/问候/语录/阅读/音乐）后，这里留下"想留什么"的开关，
        方便日后想加回来时不用翻 HTML。 */
     homeSections: {
-        worksWall:  true,   /* 原创作品墙 */
+        worksWall:  true,   /* 原创内容墙 */
         resourceArea: true, /* 资源区（经典游戏 + 实用工具） */
-        milestones: true    /* 项目里程碑 */
+        milestones: true    /* 项目里程碑 —— 已从首页下架（右栏换成「微光碎片」诗句卡），此处仅为历史开关 */
     }
 };

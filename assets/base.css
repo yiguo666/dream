@@ -97,7 +97,7 @@
     --shadow-lift: 0 8px 36px var(--shadow-hover);
 
     /* ---------- 卡片材质（2026-11-02 加） ----------
-       为什么单独抽三个令牌：全站大卡（首页主推/PVZ/作品墙、工坊页作品卡）
+       为什么单独抽三个令牌：全站大卡（首页主推/PVZ/内容墙、工坊页内容卡）
        要的是同一种"厚度"——面渐变 + 顶边内高光 + 两级投影。
        写死颜色的话，深色主题得给每条规则再补一份；抽成令牌只换四个值。
        命名：--card-top/bottom 是面，--card-rim 是内高光，--lift-1/2 是常态/悬停投影。 */
@@ -117,8 +117,10 @@
     --dur-base: 0.35s;
     --dur-slow: 0.5s;
 
-    /* ---------- 版心 ---------- */
-    --content-max: 1100px;
+    /* ---------- 版心 ----------
+       1080 = PVZ 子站的 --pz-max。全站只留这一把尺子：
+       顶栏 logo 左边缘 = (容器宽 − 1080) / 2，正文再往里 24px。 */
+    --content-max: 1080px;
     --content-wide: 1240px;
 
     /* ---------- 字体栈 ---------- */
@@ -218,7 +220,12 @@ button {
    于是"同构不同色"自动成立。
    ========================================================================== */
 
-/* ---------- 4.1 顶部导航 ---------- */
+/* ---------- 4.1 顶部导航 ----------
+   排布与 PVZ 子站同一把尺子（实测 1440 宽下两者都是 logo 左=180、导航高=61）：
+   左右内边距 = (nav 宽 − 1080) / 2（用 100% 不用 100vw：vw 含滚动条会多算 7.5px），
+   所以 logo 左边缘正好压在版心左边缘上，
+   正文再往里 24px（PVZ 的 .pz-sec 也是这么留的）。
+   左侧：D 徽标 + ream + 「主页世界」；紧邻面包屑；最右一枚外部链接。 */
 .dw-nav {
     position: sticky;
     top: 0;
@@ -227,19 +234,18 @@ button {
     -webkit-backdrop-filter: blur(16px);
     background: rgba(255, 255, 255, 0.72);
     border-bottom: 1px solid var(--accent-line);
-    padding: var(--space-3) var(--space-6);
+    padding: 13px max(var(--space-6), calc((100% - var(--content-max)) / 2));
     display: flex;
     align-items: center;
-    /* 导航链接与品牌同侧靠左（少主：右侧那排要挪到左边，跟主页对应） */
     justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 10px var(--space-6);
+    gap: 12px;
 }
 
 .dw-nav__brand {
     display: inline-flex;
-    align-items: baseline;
-    font-size: 1.4rem;
+    align-items: center;
+    gap: 6px;
+    font-size: 2.1rem;
     font-weight: 800;
     color: var(--accent-dark);
     flex-shrink: 0;
@@ -250,21 +256,23 @@ button {
     animation: dw-brand-in .55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* D 方块 = Dream 首字母 D 的"图标化"版本，与 ream 同字号同基线 */
-.dw-nav__brand .mark {
-    width: 1em;
-    height: 1em;
+/* 徽标 = 图标本身就是那个 D（圆角方块，图里自带圆角），后面只接 ream。
+   读起来是 D + ream = Dream，屏幕上不再出现第二个 D。 */
+.dw-nav__logo {
+    width: 34px;
+    height: 34px;
     display: block;
     flex-shrink: 0;
-    margin-right: 0.06em;                                  /* 1.5px 呼吸：让 D 与 r 各占自己空间 */
-    border-radius: 0.18em 0.26em 0.18em 0.18em;            /* 不对称圆角：右边更大，"软"地指向 ream */
-    transform: translateY(0.16em);                          /* 基线微调：D 方块底部与 ream 底部齐平 */
+    border-radius: 9px;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(74, 144, 226, .20);
     transition: transform .4s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow .4s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 2px 6px rgba(74, 144, 226, .18);
 }
 
-.dw-nav__brand .text {
+/* 小写 ream：与前面的 D 拼成一个词，所以字重、字距都按单词排 */
+.dw-nav__name {
+    text-transform: lowercase;
     background: linear-gradient(180deg, var(--accent-dark) 0%, var(--accent-dark) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -273,57 +281,84 @@ button {
     animation: dw-brand-in .6s cubic-bezier(0.22, 1, 0.36, 1) .08s both;
 }
 
+/* 「主页世界」：PVZ 也是紧贴品牌名的一小段灰字，不加竖线 */
 .dw-nav__brand small {
-    font-size: 0.75rem;
-    font-weight: 400;
+    font-size: 0.76rem;
+    font-weight: 500;
     color: var(--ink-mute);
-    margin-left: 0.4em;
+    margin-left: 9px;
+    line-height: 1.15;
     animation: dw-brand-in .65s cubic-bezier(0.22, 1, 0.36, 1) .16s both;
 }
 
-/* hover / 键盘 focus 时 D 方块与 ream 联动 */
-.dw-nav__brand:hover .mark,
-.dw-nav__brand:focus-visible .mark {
-    transform: translateY(0.16em) translateX(2px) rotate(-3deg) scale(1.06);
+/* hover / 键盘 focus 时徽标与名字联动 */
+.dw-nav__brand:hover .dw-nav__logo,
+.dw-nav__brand:focus-visible .dw-nav__logo {
+    transform: translateX(2px) rotate(-3deg) scale(1.06);
     box-shadow:
         0 4px 14px rgba(74, 144, 226, .32),
-        6px 0 14px -2px rgba(74, 144, 226, .45);           /* 右侧"色彩桥"：D 色域渗到 ream 区域 */
+        6px 0 14px -2px rgba(74, 144, 226, .45);           /* 右侧"色彩桥"：D 色域渗到名字区域 */
 }
 
-.dw-nav__brand:hover .text,
-.dw-nav__brand:focus-visible .text {
+.dw-nav__brand:hover .dw-nav__name,
+.dw-nav__brand:focus-visible .dw-nav__name {
     filter: brightness(1.1) saturate(1.05);
 }
 
 /* 首次进入：水平轻滑入（错峰） */
+/* 入场只做淡入 + 轻微下浮。原来是从 translateX(-8px) 滑进来，
+   动画没跑完时 logo 会比版心左边缘偏左 8px —— 顶栏是要严格对齐的位置，
+   不给它任何横向位移。 */
 @keyframes dw-brand-in {
-    from { opacity: 0; transform: translateX(-8px); }
+    from { opacity: 0; transform: translateY(4px); }
     to   { opacity: 1; transform: none; }
 }
 
-/* 减动效用户：进入动画 + 交互过渡全部关掉，但保留基线 translateY */
+/* 减动效用户：进入动画 + 交互过渡全部关掉 */
 @media (prefers-reduced-motion: reduce) {
     .dw-nav__brand,
-    .dw-nav__brand .text,
+    .dw-nav__name,
     .dw-nav__brand small {
         animation: none;
     }
-    .dw-nav__brand .mark,
-    .dw-nav__brand .text,
-    .dw-nav__brand:hover .mark,
-    .dw-nav__brand:focus-visible .mark,
-    .dw-nav__brand:hover .text,
-    .dw-nav__brand:focus-visible .text {
+    .dw-nav__logo,
+    .dw-nav__name,
+    .dw-nav__brand:hover .dw-nav__logo,
+    .dw-nav__brand:focus-visible .dw-nav__logo,
+    .dw-nav__brand:hover .dw-nav__name,
+    .dw-nav__brand:focus-visible .dw-nav__name {
         transition: none;
     }
-    .dw-nav__brand:hover .mark,
-    .dw-nav__brand:focus-visible .mark {
-        transform: translateY(0.16em);
+    .dw-nav__brand:hover .dw-nav__logo,
+    .dw-nav__brand:focus-visible .dw-nav__logo {
+        transform: none;
     }
-    .dw-nav__brand:hover .text,
-    .dw-nav__brand:focus-visible .text {
+    .dw-nav__brand:hover .dw-nav__name,
+    .dw-nav__brand:focus-visible .dw-nav__name {
         filter: none;
     }
+}
+
+/* 最右的外链（超值专区）：PVZ 的 is-away 写法，细边胶囊，不与站内链接抢视觉 */
+.dw-nav__away {
+    margin-left: auto;
+    flex: none;
+    padding: 6px 14px;
+    border: 1px solid var(--line-base);
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .25s, border-color .25s, background .25s;
+}
+
+.dw-nav__away:hover,
+.dw-nav__away:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent-line);
+    background: var(--glass);
 }
 
 .dw-nav__links {
@@ -553,7 +588,9 @@ button {
     color: var(--ink-soft);
 }
 
-/* 友情链接（由 softwares.js 的 friendLinks 动态填充） */
+/* 友情链接（由 softwares.js 的 friendLinks 动态填充）
+   数字与 PVZ / 产品页的 .pz-friends 对齐：12px 字、3px 12px 内边距、胶囊 999px。
+   友链是并列的品牌名，不加 ↗（箭头只留给"下载 / 下单"这类动作型外链）。 */
 .friends {
     display: flex;
     flex-wrap: wrap;
@@ -563,11 +600,11 @@ button {
     margin-bottom: var(--space-3);
 }
 .friends a {
-    font-size: var(--fs-sm);
+    font-size: 0.75rem;
     color: var(--ink-faint);
     text-decoration: none;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
+    padding: 3px 12px;
+    border-radius: 999px;
     border: 1px solid var(--line-base);
     transition: color .25s, border-color .25s, background .25s;
 }
@@ -577,7 +614,7 @@ button {
     background: var(--accent-pale);
 }
 .friends__label {
-    font-size: var(--fs-sm);
+    font-size: 0.74rem;
     color: var(--ink-ghost);
     align-self: center;
     letter-spacing: .08em;
@@ -599,10 +636,13 @@ button {
    ========================================================================== */
 @media (max-width: 768px) {
     .dw-nav {
-        padding: var(--space-2) var(--space-4);
-        gap: 6px var(--space-4);
+        padding: 10px var(--space-4);
+        gap: 9px;
     }
-    .dw-nav__brand { font-size: 1.15rem; }
+    .dw-nav__brand { font-size: 1.55rem; gap: 5px; }
+    .dw-nav__logo { width: 26px; height: 26px; border-radius: 7px; }
+    /* PVZ 窄屏也是先把「归属」那截小字藏掉，只留 logo + 名字 */
+    .dw-nav__brand small { display: none; }
     .dw-nav__links { gap: var(--space-4); font-size: 0.85rem; }
     .dw-container { padding: 0 var(--space-4); }
     .dw-section-title { font-size: 1.15rem; }
@@ -611,6 +651,10 @@ button {
 }
 
 @media (max-width: 480px) {
+    /* 面包屑只留当前这一节，斜杠一起去掉，避免小屏挤成两行 */
+    .dw-crumb__sep,
+    .dw-crumb__i:not(.is-cur) { display: none; }
+    .dw-nav__away { padding: 5px 10px; font-size: 0.72rem; }
     .dw-nav__links {
         width: 100%;
         justify-content: flex-start;

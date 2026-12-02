@@ -662,17 +662,24 @@
       });
       if (!list.length) box.style.display = 'none';
       else box.insertAdjacentHTML('beforeend', list.map(function (f) {
-        return '<a href="' + esc(f.jumpUrl) + '" target="_blank" rel="noopener">' +
+        return '<a href="' + esc(f.jumpUrl) + '" target="_blank" rel="noopener noreferrer">' +
           esc(f.siteName) + '</a>';
       }).join(''));
     }
 
-    /* 回到顶部 */
+    /* 回到顶部：显隐 + 外圈进度环（--p 0→100 交给 conic-gradient） */
     var top = $('toTop');
     if (top) {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function onScroll() { top.classList.toggle('show', document.documentElement.scrollTop > 500); }
+      function onScroll() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var p = max > 0 ? Math.min(1, Math.max(0, (window.scrollY || doc.scrollTop) / max)) : 0;
+        top.style.setProperty('--p', (p * 100).toFixed(1));
+        top.classList.toggle('show', doc.scrollTop > 500);
+      }
       addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
       onScroll();
       top.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });

@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream · 的空间</title>
-    <meta name="description" content="Dream 的主页世界 —— 这是我的第四维度。自研空间与项目里程碑。">
+<title>Dream 的空间 · 主页世界</title>
+    <meta name="description" content="Dream 的主页官网 —— 个人名片、此刻状态与微光碎片诗句，以及 Dream 出品的工具与产品。">
 
+<!-- portal.css 先加载：只借它的 --pz-* 令牌与 pz-/pt- 组件（第 2 页用），
+     里面的 body / a / img 等元素级规则随后被 base.css 覆盖，不影响名片区 -->
+<link rel="stylesheet" href="assets/portal.css">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/detail.css">
 
@@ -214,7 +217,10 @@ html[data-theme="dark"] body::after { opacity: .10; mix-blend-mode: soft-light; 
 
 .hero__ava-wrap {
     position: relative;
-    width: 108px; height: 108px;
+    /* 头像尺寸收进 --ava：桌面上 108，手机断点只改这一个值，
+       图片、光环、容器三者一起缩，不会出现图比框大把「此刻」压住的情况 */
+    --ava: 108px;
+    width: var(--ava); height: var(--ava);
     flex-shrink: 0;
 }
 
@@ -257,7 +263,7 @@ html[data-theme="dark"] body::after { opacity: .10; mix-blend-mode: soft-light; 
 .hero__ava {
     position: relative;
     z-index: 2;
-    width: 108px; height: 108px;
+    width: 100%; height: 100%;
     border-radius: 50%;
     object-fit: cover;
     display: block;
@@ -718,7 +724,7 @@ html[data-works="card"] .wall--toggable .wver {
 .wk-feature {
     display: grid; grid-template-columns: 140px minmax(0, 1fr) 172px;
     gap: var(--space-5); align-items: stretch;
-    /* 2026-11-02 三块体量对齐：主推 230→208→174，PVZ 带 92→126→162，作品卡 341→313。
+    /* 2026-11-02 三块体量对齐：主推 230→208→174，PVZ 带 92→126→162，内容卡 341→313。
        原来主推 230、带子只有 92，中间塌出一个坑，下面卡片又 341 —— 读者看到的是
        一个大块、一条缝、一排大格子。现在三段是连续的缓坡，不再是断崖。
        歌词播放器（主推）高度只比 PVZ 带稍大一点，靠收窄图块列 + padding 实现。 */
@@ -864,9 +870,9 @@ html[data-theme="dark"] .wk-feature__img {
 }
 
 /* ---------- PVZ 世界：专题带（2026-11-02） ----------
-   原来这里是跟主推卡同族的「准大卡」，把 PVZ Player 和关卡编辑器打包成"一件作品"。
-   问题在于它占的是作品位、讲的却是"一个子站"：首页于是同时出现两种身份，
-   9 件作品被切成三档（主推 / PVZ 组 / 其余），怎么看都别扭。
+   原来这里是跟主推卡同族的「准大卡」，把 PVZ Player 和关卡编辑器打包成"一个项目"。
+   问题在于它占的是内容位、讲的却是"一个子站"：首页于是同时出现两种身份，
+   9 个项目被切成三档（主推 / PVZ 组 / 其余），怎么看都别扭。
 
    现在它是一条紧挨主推卡的次级横卡：主推讲"这一件"、它讲"那一片"，
    上下排开轻重自明。PVZ 三件工具不进下面的橱窗，这里是它们在主页唯一的入口。
@@ -1029,35 +1035,19 @@ html[data-works="card"] .wall--toggable .wdesc {
 .wall--cover .wname { padding: 10px 12px 12px; font-size: var(--fs-sm); }
 .wall--cover .wdesc, .wall--cover .wver { display: none; }
 
-.ms-panel {
+/* ---------- 名片区右栏：微光碎片（新版「念」纸笺 + 老版诗句语料） ----------
+   语料 = nowContent.quotes 里带 year/date 的诗句；长诗自动按两句一片拆开，
+   每次只亮两行。外形沿用新版官网的「念」纸笺：念印 + 标题 + 纸面引用 + 刷新角标。
+   计数与「点一下，换一句」提示按用户要求不再出现。 */
+.say {
     display: flex; flex-direction: column;
+    min-width: 0;
 }
-.ms-panel__h {
+.say__head {
     display: flex; align-items: center; gap: var(--space-3);
-    margin: 0 0 var(--space-3) calc(var(--space-3) * -1);
-    padding: 0; background: none; border: none; text-align: left;
-    font: inherit; color: inherit; cursor: pointer;
+    margin-bottom: var(--space-3);
 }
-.ms-panel__h:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-xs); }
-.ms-panel__chev {
-    flex: none; width: 7px; height: 7px;
-    border-right: 2px solid var(--ink-ghost); border-bottom: 2px solid var(--ink-ghost);
-    rotate: 45deg; translate: 0 -2px;
-    transition: rotate .35s cubic-bezier(.22,1,.36,1), translate .35s;
-}
-.ms-panel.folded .ms-panel__chev { rotate: -135deg; translate: 0 2px; }
-
-.ms-body {
-    display: grid; grid-template-rows: 1fr;
-    transition: grid-template-rows .45s cubic-bezier(.22,1,.36,1);
-}
-.ms-panel.folded .ms-body { grid-template-rows: 0fr; }
-
-.ms-body > .ms-h {
-    min-height: 0; overflow: hidden;
-    margin: -6px 0 0 -12px; padding: 6px 0 0 32px;
-}
-.ms-seal {
+.say__seal {
     flex: none; width: 30px; height: 30px;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--font-serif); font-size: 15px; font-weight: 700;
@@ -1067,87 +1057,79 @@ html[data-works="card"] .wall--toggable .wdesc {
     rotate: -6deg;
     transition: rotate .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
 }
-.ms-panel:hover .ms-seal { rotate: 0deg; box-shadow: 0 0 0 4px var(--accent-pale); }
-.ms-panel__t {
+.say:hover .say__seal { rotate: 0deg; box-shadow: 0 0 0 4px var(--accent-pale); }
+.say__t {
     font-family: var(--font-serif); font-size: var(--fs-base);
     font-weight: 700; color: var(--ink);
 }
-.ms-panel__t::after { content: '.'; color: var(--accent); }
-.ms-panel__n {
-    margin-left: auto; font-size: var(--fs-xs); color: var(--ink-ghost);
-    font-variant-numeric: tabular-nums;
-}
+.say__t::after { content: '.'; color: var(--accent); }
 
-.ms-h {
-    flex: 1; position: relative;
-    display: flex; flex-direction: column; gap: var(--space-4);
-    padding-left: 20px;
-}
-.ms-h::before {
-    content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px;
-    width: 2px; border-radius: 2px;
-    background: linear-gradient(to bottom, var(--accent), var(--accent-line) 52%, rgba(0,0,0,0));
-}
-.msh {
-    --in-delay: 0ms;
+/* 纸笺本体：整块就是一个按钮 */
+.say__card {
     position: relative;
-    opacity: 0; transform: translateY(10px);
-    transition: opacity .6s cubic-bezier(.22,1,.36,1) var(--in-delay),
-                transform .6s cubic-bezier(.22,1,.36,1) var(--in-delay);
+    display: flex; flex-direction: column;
+    width: 100%;
+    padding: 16px 18px 13px;
+    text-align: left; font: inherit; color: inherit;
+    background:
+        linear-gradient(158deg, var(--accent-pale) 0%, rgba(255, 255, 255, 0) 70%),
+        var(--glass);
+    border: 1px solid var(--line-base);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: border-color .3s, box-shadow .35s, background .3s, transform .25s;
 }
-.msh.in { opacity: 1; transform: none; }
-.msh::before {
-    content: ''; position: absolute; left: -20px; top: 3px;
-    width: 12px; height: 12px; border-radius: var(--radius-full);
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-pale), 0 0 10px var(--accent-soft);
-    transition: scale .3s cubic-bezier(.22,1,.36,1), box-shadow .3s;
+.say__card:hover {
+    border-color: var(--accent-line);
+    background:
+        linear-gradient(158deg, var(--accent-pale) 0%, rgba(255, 255, 255, 0) 84%),
+        var(--glass-strong);
+    box-shadow: 0 16px 36px -22px var(--accent);
 }
-.msh:hover::before {
-    scale: 1.32;
-    box-shadow: 0 0 0 5px var(--accent-pale), 0 0 16px var(--accent);
-}
-.msh__d {
-    display: block; font-family: var(--font-serif);
-    font-size: var(--fs-xs); font-weight: 700; color: var(--accent);
-    font-variant-numeric: tabular-nums; letter-spacing: .04em;
-}
-.msh__t {
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-    overflow: hidden;
-    margin-top: 2px;
-    font-size: var(--fs-xs); color: var(--ink-soft); line-height: 1.65;
-    transition: color .25s;
-}
-.msh:hover .msh__t { color: var(--ink); }
-.ms:hover .ms__t { color: var(--ink); }
+.say__card:active { transform: scale(.988); }
+.say__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.ms-page {
-    display: flex; align-items: center; justify-content: center;
-    gap: var(--space-2);
-    margin-top: var(--space-3); padding-top: var(--space-3);
+/* 诗句固定两行高：长诗由 JS 切成两行一片，换片时右栏不抖 */
+.say__q {
+    margin: 0;
+    min-height: 3.9em;
+    display: flex; align-items: center;
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: var(--ink);
+    text-wrap: pretty;
+}
+.say__q.is-in { animation: sayIn .42s cubic-bezier(.22,1,.36,1) both; }
+@keyframes sayIn {
+    from { opacity: 0; transform: translateY(7px); filter: blur(2px); }
+    to   { opacity: 1; transform: none; filter: none; }
+}
+
+.say__foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px; padding-top: 8px;
     border-top: 1px solid var(--line-base);
-}
-
-.ms-page[hidden] { display: none; }
-
-.ms-panel.folded .ms-page { display: none; }
-.ms-page__b {
-    flex: none; width: 22px; height: 22px;
-    display: flex; align-items: center; justify-content: center;
-    font: inherit; font-size: 14px; line-height: 1;
-    color: var(--ink-soft); cursor: pointer;
-    background: none;
-    border: 1px solid var(--line-base); border-radius: var(--radius-xs);
-    transition: color .25s, border-color .25s, background .25s;
-}
-.ms-page__b:hover:not(:disabled) {
-    color: var(--accent); border-color: var(--accent-line); background: var(--accent-pale);
-}
-.ms-page__b:disabled { opacity: .35; cursor: default; }
-.ms-page__n {
     font-size: var(--fs-xs); color: var(--ink-ghost);
-    font-variant-numeric: tabular-nums; letter-spacing: .06em;
+    letter-spacing: .03em;
+}
+.say__by::before { content: '— '; opacity: .55; }
+.say__by b { color: var(--accent); font-weight: 700; }
+.say__spin {
+    flex: none; width: 15px; height: 15px;
+    color: var(--ink-faint);
+    transition: rotate .45s cubic-bezier(.22,1,.36,1), color .25s;
+}
+.say__spin svg { width: 100%; height: 100%; display: block; }
+.say__card:hover .say__spin { color: var(--accent); rotate: 180deg; }
+
+/* 窄屏：纸笺压扁一档，标题行整行让给首屏，两行高度锁死 */
+@media (max-width: 700px) {
+    .say__head { display: none; }
+    .say__card { padding: 13px 15px 11px; }
+    .say__q { min-height: 3.5em; font-size: 0.92rem; line-height: 1.75; }
+    .say__foot { margin-top: 7px; padding-top: 7px; }
 }
 
 
@@ -1158,7 +1140,8 @@ html[data-works="card"] .wall--toggable .wdesc {
     .wk-feature__meta { display: flex; }
     .wall--cover { grid-template-columns: repeat(4, 1fr); }
     .hero { grid-template-columns: auto 1fr; }
-    .ms-panel { grid-column: 1 / -1; }
+    /* 掉到第二行后就是通栏，一行话铺满 900px 会像一条横幅；收窄成一张纸 */
+    .say { grid-column: 1 / -1; max-width: 540px; }
 }
 @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; gap: var(--space-5); }
@@ -1181,6 +1164,32 @@ html[data-works="card"] .wall--toggable .wdesc {
     .wk-world { padding: 20px var(--space-4); gap: var(--space-3); }
     .wk-world__mark { width: 72px; height: 72px; border-radius: 18px; }
     .wk-world__d { display: none; }
+}
+/* 手机矮屏：整屏名片压紧一档。
+   原尺寸下「头像 108 + 图标行 40 间距 + 上下 88 留白」合计要约 797px，除以 --vh 后
+   只有 844 高的屏才刚好装下；360×740、带地址栏的安卓机（可视高 700 上下）都会溢出，
+   hero 一长出屏幕，「项目里程碑」条就骑在折线上被切掉一半 —— 这就是看着"底部被遮住"的来源。
+   这里只压缩数值不改结构，并用 space-evenly 把省下的空档均摊到各段之间，
+   既不溢出、也不在中间留出两个大洞。 */
+@media (max-width: 700px) and (max-height: 820px) {
+    .hero {
+        padding: 16px 0 14px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        align-content: space-evenly;
+    }
+    .hero__ava-wrap { --ava: 78px; }
+    .hero__glow { inset: -24px; }
+    .hero__now { margin-top: 9px; font-size: 0.72rem; }
+    .hero__social { margin-top: 12px; gap: 8px; min-height: 34px; }
+    .hero__social a { width: 34px; height: 34px; font-size: 0.92rem; }
+    .hero__eyebrow { margin-bottom: 8px; font-size: 0.66rem; letter-spacing: 0.14em; }
+    .hero__name { font-size: clamp(2rem, 9vw, 2.8rem); }
+    .hero__tag { margin-top: 8px; font-size: 1rem; }
+    .hero__intro { margin-top: 10px; font-size: 0.84rem; line-height: 1.68; }
+    .hero__cta { margin-top: 16px; }
+    .hero__cta a { padding: 9px 18px; font-size: 0.86rem; }
+    .say { margin-top: 0; }
 }
 /* 手机：两列卡片会把 4:3 画板压成 150px 宽的小方块，改一列，图标才看得清 */
 @media (max-width: 560px) {
@@ -1211,13 +1220,10 @@ html[data-works="card"] .wall--toggable .wdesc {
     .anim > * { opacity: 1; animation: none; }
     .wrow { opacity: 1; transform: none; }
 
-    .msh { opacity: 1; transform: none; }
-    .msh::before { transition: none; }
-
-    .wk-seal, .wk-feature, .ms-seal { transition: none; }
+    .say__q.is-in { animation: none; }
+    .wk-seal, .wk-feature { transition: none; }
     .wk-feature__img img { transition: none; }
-
-    .ms-panel, .ms-panel__chev, .ms-body { transition: none; }
+    .say__card, .say__seal, .say__spin { transition: none; }
     .hero__now-t.flip { animation: none; }
 }
 
@@ -1255,19 +1261,106 @@ html[data-theme="dark"] .hero__social a.done {
                 var(--accent-bright) 0deg, rgba(0,0,0,0) 74deg,
                 rgba(0,0,0,0) 286deg, var(--accent) 360deg);
 }
-.dw-nav__mode {
-    margin-left: auto;
-    border: 1px solid var(--line-base);
-    background: var(--glass);
-    color: var(--ink-soft);
-    border-radius: var(--radius-full);
-    padding: 6px 14px;
-    font-size: 12px;
-    cursor: pointer;
-    transition: color .25s, border-color .25s, background .25s;
+/* ---------- 顶部面包屑：全站统一「细字 + 斜杠」，不再有胶囊外框 ---------- */
+.dw-crumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.83rem;
+    color: var(--ink-faint);
+    min-height: 32px;
 }
-.dw-nav__mode:hover { color: var(--accent); border-color: var(--accent-line); }
-/* ---------- 回到顶部：玻璃按钮 + 半透明蓝色进度环（透明度驱动） ---------- */
+.dw-crumb__i {
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--dur-base) var(--ease);
+}
+.dw-crumb__i:hover { color: var(--accent); }
+.dw-crumb__i.is-cur { color: var(--ink-deep); font-weight: 700; }
+.dw-crumb__sep { color: var(--ink-ghost); font-size: 0.78rem; user-select: none; }
+/* 第 1 页没有上一级：整条收起，顶栏只留 logo + 名字（PVZ 子站的观感） */
+.dw-crumb:empty { display: none; }
+@media (max-width: 560px) { .dw-crumb { font-size: 0.76rem; gap: 6px; } }
+
+/* ---------- 一页到底：名片区（整屏）+ 我的空间（往下接着滚）----------
+   不再分「两页」，两段都在正常文档流里；名片区靠滚轮闸门守满一屏。 */
+.dw-pane { display: block; }
+#paneProducts { scroll-margin-top: 64px; }
+#paneProducts [id] { scroll-margin-top: 78px; }
+
+/* 下滑提示：停在名片这屏时出现，滚轮蓄满一段距离才放行进下一幕 */
+.act-gate {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    z-index: 90; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.act-gate.is-off { opacity: 0; transform: translateX(-50%) translateY(10px); }
+.act-gate__t {
+    font-size: 0.72rem; letter-spacing: 0.14em;
+    color: var(--ink-faint); white-space: nowrap;
+}
+.act-gate__bar {
+    width: 76px; height: 3px; border-radius: 99px;
+    background: var(--line-base); overflow: hidden;
+}
+.act-gate__bar i {
+    display: block; height: 100%; width: 0;
+    background: var(--accent); border-radius: 99px;
+}
+.act-gate.is-done .act-gate__bar i { background: var(--accent); }
+/* 手机上名片本来就能自然滚动，闸门提示反而会压住里程碑那条，直接不显示 */
+@media (max-width: 700px) { .act-gate { display: none; } }
+/* 手机上轮播的左右箭头会压在正文上，收掉，靠圆点和滑动切换 */
+@media (max-width: 700px) {
+    .dw-pane--portal .pt-arrow { display: none; }
+    .dw-pane--portal .pt-carousel .pt-slide { padding: 2px 0; }
+}
+/* 手机上轮播卡：圆标留下（主推位要靠它认产品）、规格栏折成一行、按钮给全宽。
+   原来这三样全收掉，手机上的「主推产品」只剩一段文字，比下面的套餐卡还弱。 */
+@media (max-width: 560px) {
+    .dw-pane--portal .pt-carousel .pz-prow.pt-slide {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 4px 14px;
+        padding: 16px 18px;
+    }
+    .dw-pane--portal .pt-carousel .pt-slide .pz-prow__thumb {
+        display: flex; width: 64px; height: 64px;
+    }
+    .dw-pane--portal .pt-carousel .pt-slide .pz-prow__rail {
+        display: flex; grid-column: 1 / -1; min-width: 0;
+        flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+        padding: 12px 0 0; border-left: 0; border-top: 1px dashed var(--pz-line-strong);
+        border-radius: 0; background: none;
+        gap: 6px 14px;
+    }
+    .dw-pane--portal .pt-carousel .pt-slide .pz-rail i { font-size: .66rem; }
+    .dw-pane--portal .pt-carousel .pt-slide .pz-rail b { font-size: .8rem; }
+    .dw-pane--portal .pt-carousel .pt-slide .pz-prow__btn { width: 100%; margin: 4px 0 0; }
+}
+/* 第 2 页沿用产品门户组件，容器内不再撑满整屏，留出与名片区一致的呼吸感 */
+.dw-pane--portal {
+    padding-top: 2px;
+    background-image:
+        linear-gradient(var(--pz-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--pz-grid) 1px, transparent 1px);
+    background-size: 34px 34px;
+    background-position: center top;
+}
+/* portal.css 的全屏底纹只服务产品门户页，名片区保持原来的暖色渐变 */
+body::before { display: none; }
+/* 第 2 页已经在 .dw-container 里，组件自带的左右内边距要收掉，否则手机上双重留白 */
+.dw-pane--portal .pz-hero,
+.dw-pane--portal .pz-sec,
+.dw-pane--portal .pz-products,
+.dw-pane--portal .pz-embed__back { padding-left: 0; padding-right: 0; }
+
+/* 顶栏不再带昼夜开关：全站固定浅色，PVZ 子站也是只有一套底色 */
+/* ---------- 回到顶部：与 01guo.com 同款 ----------
+   结构是「玻璃白底圆钮 + 深色箭头 + 外圈一道 conic 进度环」，不是彩色实心圆钮。
+   进度环画在 ::before 上，向外扩 4px、用 mask 挖空中间只留环；
+   环色由 --tt-ring（rgb 三元组）控制，各页按自身主题改这一个值。 */
 .to-top{
   position:fixed;right:22px;bottom:22px;z-index:150;
   width:48px;height:48px;border-radius:50%;
@@ -1280,41 +1373,54 @@ html[data-theme="dark"] .hero__social a.done {
   transition:opacity .35s var(--ease),transform .35s var(--ease),
              box-shadow .35s var(--ease),border-color .25s;
   box-shadow:0 6px 22px rgba(40,60,110,.12);
+  --tt-ring: 74,144,226;
 }
 .to-top.show{opacity:1;transform:none;pointer-events:auto;}
 .to-top::before{
   content:"";position:absolute;inset:-4px;border-radius:50%;
   background:conic-gradient(
-    rgba(74,144,226,calc(.25 + var(--p,0) * .0075)) calc(var(--p,0) * 1%),
-    rgba(74,144,226,.18) 0
+    rgba(var(--tt-ring),calc(.25 + var(--p,0) * .0075)) calc(var(--p,0) * 1%),
+    rgba(var(--tt-ring),.18) 0
   );
   -webkit-mask:radial-gradient(closest-side,transparent 64%,#000 66%);
           mask:radial-gradient(closest-side,transparent 64%,#000 66%);
   z-index:-1;
   transition:background .12s linear;
+  pointer-events:none;
 }
 .to-top svg{position:relative;width:18px;height:18px;}
 .to-top:hover{
   transform:translateY(-3px);box-shadow:0 10px 28px rgba(40,60,110,.16);
   border-color:var(--accent-line);
 }
+.to-top:active{transform:translateY(-1px) scale(.97);}
 @media (max-width:480px){.to-top{right:14px;bottom:14px;width:42px;height:42px;}}
-@media (prefers-reduced-motion:reduce){.to-top,.to-top::before{transition:none;}}
+@media (prefers-reduced-motion:reduce){.to-top{transition:opacity .01s;}}
 
+.hero__cta{margin-top:var(--space-6);}
+.hero__cta a{
+  display:inline-flex;align-items:center;gap:.5em;
+  padding:10px 20px;border-radius:999px;text-decoration:none;
+  background:var(--accent);color:#fff;font-size:.9rem;font-weight:600;
+  box-shadow:0 10px 24px -14px var(--accent);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),opacity .25s;
+}
+.hero__cta a:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px var(--accent);opacity:.94;}
 </style>
 </head>
-<body>
+<body data-portal-embed>
 
 <nav class="dw-nav">
-    <a href="index.html" class="dw-nav__brand" aria-label="Dream 主页世界"><img class="mark" src="logo/dream-mark-original.png" alt="D"><span class="text">ream</span><small>主页世界</small></a>
-    <div class="dw-seg" role="group" aria-label="页面切换">
-        <a href="index.html" class="dw-seg__i is-on" aria-current="page">名片</a>
-        <a href="origin.html" class="dw-seg__i">原创工坊</a>
-    </div>
-    <button class="dw-nav__mode" id="darkBtn" type="button" title="白天 / 黑夜">🌙 黑夜</button>
+    <a href="#home" class="dw-nav__brand" data-jump="home" aria-label="Dream 主页世界"><img class="dw-nav__logo" src="logo/dream-mark-original.png" alt=""><span class="dw-nav__name">ream</span><small>主页世界</small></a>
+    <nav class="dw-crumb" id="dwCrumb" aria-label="面包屑"></nav>
 </nav>
 
 <div class="dw-container">
+
+  <div class="dw-panes" id="dwPanes">
+
+    <!-- ========== 第 1 页 · 个人名片 ========== -->
+    <section class="dw-pane" id="paneHome" aria-label="主页世界">
 
     <header class="hero">
         <div class="hero__id">
@@ -1377,56 +1483,41 @@ html[data-theme="dark"] .hero__social a.done {
             <div class="hero__social" id="socialRow"></div>
         </div>
         <div class="anim" id="idBlock">
-            <p class="hero__eyebrow">独立开发者 · 逆向 · 桌面工具</p>
+            <p class="hero__eyebrow">独立开发者 · 原创 · 设计</p>
             <h1 class="hero__name">Dream</h1>
             <p class="hero__tag">这是我的第四维度</p>
             <p class="hero__intro">想象力是创造奇迹的钥匙，哆啦A梦用口袋让梦成真，我则把梦造出来 —— 长大了也不会忘记，竹蜻蜓和任意门还收在我的百宝箱里。</p>
+            <p class="hero__cta"><a href="promo.html">进入超值专区 <span aria-hidden="true">→</span></a></p>
         </div>
 
-        <aside class="ms-panel folded" id="msPanel">
-            <button class="ms-panel__h" id="msToggle" type="button"
-                    aria-expanded="false" aria-controls="msBody" title="点击展开 / 收起">
-                <span class="ms-seal" aria-hidden="true">纪</span>
-                <span class="ms-panel__t">项目里程碑</span>
-                <span class="ms-panel__n" id="msPageInfo"></span>
-                <span class="ms-panel__chev" aria-hidden="true"></span>
-            </button>
-            <div class="ms-body" id="msBody">
-                <div class="ms-h" id="milestones"></div>
+        <aside class="say" id="sayPanel">
+            <div class="say__head">
+                <span class="say__seal" aria-hidden="true">念</span>
+                <span class="say__t">微光碎片</span>
             </div>
-
-            <div class="ms-page" id="msPager" hidden></div>
+            <button class="say__card" id="sayBtn" type="button" aria-label="换两句微光碎片">
+                <p class="say__q" id="sayText" role="status" aria-live="polite"></p>
+                <span class="say__foot">
+                    <span class="say__by" id="sayMeta">Dream</span>
+                    <span class="say__spin" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.5 11.2a8.5 8.5 0 1 0-2.6 5.9" />
+                            <path d="M20.6 4.2v6.6h-6.6" />
+                        </svg>
+                    </span>
+                </span>
+            </button>
         </aside>
     </header>
 
-    <section class="sec workshop">
-        <div class="sec__h">
-            <h2 class="sec__t">原创工坊 <span class="sec__c">· DREAM WORKSHOP</span></h2>
-            <span class="sec__n">全部自研 · 持续打磨</span>
-            <a class="dw-more-link" href="origin.html">进入工坊</a>
-        </div>
+    <!-- 整屏闸门：滚轮先蓄力，攒够距离才放行到下一幕 -->
+    <div class="act-gate" id="actGate" aria-hidden="true">
+        <span class="act-gate__t">继续下滑 · 我的空间</span>
+        <span class="act-gate__bar"><i id="actBar"></i></span>
+    </div>
 
-        <div class="wk-plaque" id="wkPlaque"></div>
-        <a class="wk-feature" id="wkFeature" href="#"></a>
 
-        <!-- PVZ 世界：专题带，不占作品位，紧挨在主推卡下面。
-             主推讲"这一件"、带子讲"那一片"，两个入口上下排开，轻重一眼分得清；
-             它也是 PVZ 三件工具在主页唯一的入口（那三件不进下面的橱窗）。 -->
-        <a class="wk-world" href="pvz/index.html">
-            <span class="wk-world__mark" aria-hidden="true"><img src="logo/logo_20260629192807188.png" alt="" loading="lazy"></span>
-            <span class="wk-world__body">
-                <span class="wk-world__t">PVZ 世界</span>
-                <span class="wk-world__d">那边是 Dream 站长做的 PVZ Player 系列工具，还有一片由支持者组成的花田。</span>
-            </span>
-            <span class="wk-world__go">进去看看 →</span>
-        </a>
-
-        <!-- 橱窗到此为止：下面 3 张是精选，其余 5 件只在工坊页出现（见 WALL_SHOW）。
-             这里不再写"还有几件"—— 标题右边已经有「进入工坊」。 -->
-        <div class="wall wall--toggable" id="originWall"></div>
-
-        <p class="wk-creed" id="wkCreed"></p>
-    </section>
 
     <style>
     .ending {
@@ -1476,18 +1567,27 @@ html[data-theme="dark"] .hero__social a.done {
     }
     </style>
 
+    </section><!-- /名片区 -->
+
+    <!-- ========== 我的空间（内容由 portal.js 渲染到这里，直接接着上一屏往下滚） ========== -->
+    <section class="dw-pane dw-pane--portal" id="paneProducts" aria-label="我的空间" data-theme="day">
+        <div id="pt-app"></div>
+    </section>
+
     <section class="ending" aria-label="关于 Dream">
         <p class="ending__quote">有梦想的人注定要奔赴<span class="em">星辰大海</span>。</p>
         <nav class="ending__nav" aria-label="站点导航">
-            <a href="origin.html">原创工坊</a><span class="dot">·</span>
-            <a href="projects/lrcplayer.html">歌词跳转播放器</a><span class="dot">·</span>
-            <a href="pvz/index.html">PVZ 系列</a>
+            <a href="#others">工具矩阵</a><span class="dot">·</span>
+            <a href="projects/lrcplayer.html" target="_blank" rel="noopener noreferrer">歌词跳转播放器</a><span class="dot">·</span>
+            <a href="#products">我的空间</a><span class="dot">·</span>
+            <a href="pvz/index.html" target="_blank" rel="noopener noreferrer">PVZ 系列</a>
         </nav>
         <div class="ending__mark-wrap">
             <div class="ending__mark" aria-hidden="true">DREAM</div>
         </div>
     </section>
 
+  </div><!-- /dw-panes -->
 
     <footer class="dw-footer">
         <div class="friends" id="friendLinks"><span class="friends__label">友情链接</span></div>
@@ -1498,15 +1598,14 @@ html[data-theme="dark"] .hero__social a.done {
 <script>
 
 function allProducts() {
+    /* offline:true = 暂时下架（数据留着，改回 false 就上架），任何橱窗都不摆 */
     return (typeof ALL_SOFTWARES !== 'undefined' && ALL_SOFTWARES.products)
-        ? ALL_SOFTWARES.products : [];
+        ? ALL_SOFTWARES.products.filter(function (p) { return p && !p.offline; }) : [];
 }
 function firstLine(s) {
     return String(s || '').split(/\r?\n/)[0].trim();
 }
-/* 摘要：跳过"更新说明："这类纯标签行 —— 否则卡面上只剩这三个字。
-   与 origin.html 的 leadLine 同口径（那边一份、这里一份，别合并成模块：
-   两个页面各自独立加载，抽公共文件只为省 12 行不值得）。 */
+/* 摘要：跳过"更新说明："这类纯标签行 —— 否则卡面上只剩这三个字。 */
 function leadLine(s) {
     var lines = String(s || '').split(/\r?\n/);
     for (var i = 0; i < lines.length; i++) {
@@ -1538,9 +1637,8 @@ var ORIGIN_CAT = '🎯 原创工坊';
 /* 全部原创 —— 只用来报数（匾额上的「在册 N 件」、收尾条的「还有 N 件」）。 */
 var ORIGIN_ALL = allProducts().filter(function (p) { return p.category === ORIGIN_CAT; });
 
-/* ★ 主页是橱窗，不是目录（2026-11-02）：
-   9 件全铺在主页，origin.html 就成了同一份内容的第二遍 —— 谁还会点进去。
-   所以只露主推 1 件 + 精选 WALL_SHOW 件，其余只在工坊页（区块标题右侧有入口）。
+/* ★ 关于页是橱窗，不是目录：
+   只露主推 1 件 + 精选 WALL_SHOW 件，全部工具在首页统一展示。
    想多摆几件就改这个数（3 的倍数才排得满：卡片阵是 3 列）。 */
 var WALL_SHOW = 3;
 var ORIGIN   = pickWorks([ORIGIN_CAT], 1 + WALL_SHOW);
@@ -1570,7 +1668,7 @@ function renderWall(elId, list, opt) {
             if (/[^\x00-\x7F]/.test(head)) em = head + ' ';
         }
         var no = opt.no ? '<i class="wk-no">No.' + pad2(opt.no + i) + '</i>' : '';
-        return '<a class="wrow" href="' + detailHref(p) + '">'
+        return '<a class="wrow" href="' + detailHref(p) + '" target="_blank" rel="noopener noreferrer">'
              +   '<span class="wthumb">' + imgTag(p) + '</span>'
              +   '<span class="wname">' + no + em + p.name + '</span>'
              +   '<span class="wdesc">' + leadLine(p.description) + '</span>'
@@ -1621,7 +1719,7 @@ function renderWall(elId, list, opt) {
             +   '<span class="wk-feature__meta">'
             +     metaParts.map(function (x) { return '<i>' + x + '</i>'; }).join('')
             +   '</span>'
-            +   '<span class="wk-go">了解这件作品</span>'
+            +   '<span class="wk-go">了解这个内容</span>'
             + '</span>'
             + '<span class="wk-feature__rail">'
             +   railItem(top.version ? 'v' + top.version : '', '当前版本')
@@ -1634,72 +1732,110 @@ function renderWall(elId, list, opt) {
 
     /* 墙 = 主推之后的那几件精选。编号从 No.02 接着主推的 No.01 走，
        读者看到的是「橱窗里第 2、3、4 件」，而不是「9 件里的第几件」。
-       没摆上来的作品在主页一个字都不提 —— 让「点进工坊才看得到」成为去那页的理由。 */
+       没摆上来的内容在主页一个字都不提 —— 让「点进工坊才看得到」成为去那页的理由。 */
     renderWall('originWall', ORIGIN.slice(1), { no: 2 });
 
     var creed = document.getElementById('wkCreed');
     if (creed && nc && nc.quotes && nc.quotes.length) {
         var q = nc.quotes.filter(function (x) { return x.attribution === 'Dream'; })[0]
               || nc.quotes[0];
-        creed.innerHTML = '「' + q.text + '」<b>— ' + (q.attribution || '') + '</b>';
+        creed.innerHTML = '“' + q.text + '”<b>— ' + (q.attribution || '') + '</b>';
     }
 })();
 
-(function renderMilestones() {
-    var box = document.getElementById('milestones');
-    var info = document.getElementById('msPageInfo');
-    var pager = document.getElementById('msPager');
-    if (!box) return;
-    var list = (typeof ALL_SOFTWARES !== 'undefined'
-                && ALL_SOFTWARES.nowContent && ALL_SOFTWARES.nowContent.milestones)
-        ? ALL_SOFTWARES.nowContent.milestones : [];
+/* 名片区右栏「微光碎片」：新版「念」纸笺 + 老版 webmaster.html 的诗句语料。
+   语料 = nowContent.quotes 里带 year/date 的诗句；一首长诗按两句切成一片，
+   每次只亮两行。顺序完全按 CMS 表格（上移/下移即生效），不洗牌。 */
+(function initSay() {
+    var btn = document.getElementById('sayBtn');
+    var txt = document.getElementById('sayText');
+    var meta = document.getElementById('sayMeta');
+    if (!btn || !txt) return;
 
-    var PER_PAGE = 8;
-    var total = list.length;
-    var pages = Math.max(1, Math.ceil(total / PER_PAGE));
-    var cur = 1;
+    var nc = (typeof ALL_SOFTWARES !== 'undefined' && ALL_SOFTWARES.nowContent) || {};
+    var all = (nc.quotes || []).filter(function (q) { return q && q.text; });
+    var poems = all.filter(function (q) { return q.year && q.date; });
+    if (!poems.length) poems = all;          /* 没诗句时退回全部语录 */
+    if (!poems.length) { btn.disabled = true; return; }
 
-    function reveal() {
-        Array.prototype.forEach.call(box.querySelectorAll('.msh'), function (el) {
-            el.classList.add('in');
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[<>&"]/g, function (c) {
+            return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c];
         });
     }
-
-    function renderPage() {
-        var start = (cur - 1) * PER_PAGE;
-        box.innerHTML = list.slice(start, start + PER_PAGE).map(function (m, i) {
-            return '<div class="msh" style="--in-delay:' + ((i % 8) * 60) + 'ms">'
-                 +   '<span class="msh__d">' + (m.date || '') + '</span>'
-                 +   '<span class="msh__t">' + (m.text || '') + '</span>'
-                 + '</div>';
-        }).join('');
-
-        if (info) info.textContent = total ? ('纪年 · ' + total + ' 事') : '';
-
-        if (!pager) return;
-        if (pages <= 1) { pager.hidden = true; pager.innerHTML = ''; return; }
-        pager.hidden = false;
-        pager.innerHTML =
-            '<button class="ms-page__b" type="button" data-p="' + (cur - 1) + '"'
-          + (cur === 1 ? ' disabled' : '') + ' aria-label="上一页">\u2039</button>'
-          + '<span class="ms-page__n">' + cur + ' / ' + pages + '</span>'
-          + '<button class="ms-page__b" type="button" data-p="' + (cur + 1) + '"'
-          + (cur === pages ? ' disabled' : '') + ' aria-label="下一页">\u203a</button>';
+    function splitLines(s) {
+        return String(s == null ? '' : s).split(/(?:<br\s*\/?>|\n+)/i)
+            .map(function (x) { return x.trim(); }).filter(Boolean);
+    }
+    /* 纸面上只有两行：中文双引号 “ ” + 中间一个 <br>，其余标签一律转义 */
+    function twoLineHtml(s) {
+        return '“' + String(s == null ? '' : s).split(/(<br\s*\/?>)/i).map(function (part) {
+            return /^<br\s*\/?>$/i.test(part) ? '<br>' : esc(part);
+        }).join('') + '”';
     }
 
-    if (pager) {
-        pager.addEventListener('click', function (e) {
-            var btn = e.target.closest('button[data-p]');
-            if (!btn || btn.disabled) return;
-            var p = parseInt(btn.getAttribute('data-p'), 10);
-            if (!(p >= 1 && p <= pages) || p === cur) return;
-            cur = p;
-            renderPage();
-            reveal();
+    /* 长诗切成若干「两行一片」；三行的末片复用第二行，保证每片都是两句 */
+    var pool = [];
+    poems.forEach(function (q) {
+        var lines = splitLines(q.text);
+        var chunks = [];
+        for (var i = 0; i < lines.length; i += 2) {
+            var pair = lines.slice(i, i + 2);
+            if (pair.length === 1 && i > 0) pair = [lines[i - 1], lines[i]];
+            if (pair.length) chunks.push(pair.join('<br>'));
+        }
+        if (!chunks.length) chunks.push(q.text);
+        chunks.forEach(function (t, si) {
+            pool.push({
+                text: t,
+                title: q.title || '随笔',
+                year: q.year || '',
+                date: q.date || '',
+                attribution: q.attribution || '',
+                part: si + 1,
+                parts: chunks.length
+            });
         });
+    });
+    if (!pool.length) { btn.disabled = true; return; }
+
+    var pos = 0;
+    function next() { var q = pool[pos % pool.length]; pos++; return q; }
+
+    function paint(q, animate) {
+        txt.innerHTML = twoLineHtml(q.text);
+        if (meta) {
+            var label = q.title || '随笔';
+            if (q.parts > 1) {
+                label += ' · ' + (q.part === 1 ? '上' : q.part === q.parts ? '下' : q.part);
+            }
+            meta.innerHTML = esc(label)
+                + (q.year ? ' · <b>' + esc(q.year) + '</b>' : '')
+                + (q.date ? ' · ' + esc(q.date) : '')
+                + (!q.year && !q.date && q.attribution ? ' · ' + esc(q.attribution) : '');
+        }
+        if (!animate) return;
+        txt.classList.remove('is-in');
+        void txt.offsetWidth;               /* 强制回流，重放同一段动画 */
+        txt.classList.add('is-in');
     }
 
-    renderPage();
+    /* 18 秒自动换一片，页面切到后台就停，回来再续 */
+    var timer = null;
+    function startAuto() {
+        if (timer) clearInterval(timer);
+        if (pool.length > 1) timer = setInterval(function () { paint(next(), true); }, 18000);
+    }
+    function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+
+    function turn() { paint(next(), true); startAuto(); }
+
+    paint(next(), false);
+    startAuto();
+    btn.addEventListener('click', turn);
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopAuto(); else startAuto();
+    });
 })();
 
 (function initEgg() {
@@ -1787,28 +1923,6 @@ function renderWall(elId, list, opt) {
     });
 })();
 
-(function initMilestoneFold() {
-    var panel = document.getElementById('msPanel');
-    var tog = document.getElementById('msToggle');
-    if (!panel || !tog) return;
-
-    function revealMilestones() {
-        Array.prototype.forEach.call(panel.querySelectorAll('.msh'), function (el, i) {
-            el.style.setProperty('--in-delay', (i % 8) * 60 + 'ms');
-            el.classList.add('in');
-        });
-    }
-    function setFolded(folded) {
-        panel.classList.toggle('folded', folded);
-        tog.setAttribute('aria-expanded', folded ? 'false' : 'true');
-        if (!folded) revealMilestones();
-    }
-    setFolded(true);
-    tog.addEventListener('click', function () {
-        setFolded(!panel.classList.contains('folded'));
-    });
-})();
-
 (function renderFriends() {
     var box = document.getElementById('friendLinks');
     if (!box) return;
@@ -1818,7 +1932,7 @@ function renderWall(elId, list, opt) {
         }) : [];
     if (!list.length) { box.style.display = 'none'; return; }
     box.insertAdjacentHTML('beforeend', list.map(function (f) {
-        return '<a href="' + f.jumpUrl + '" target="_blank" rel="noopener">'
+        return '<a href="' + f.jumpUrl + '" target="_blank" rel="noopener noreferrer">'
              + (f.siteName || '友链') + '</a>';
     }).join(''));
 })();
@@ -1832,12 +1946,12 @@ if ('IntersectionObserver' in window) {
             }
         });
     }, { threshold: .15 });
-    Array.prototype.forEach.call(document.querySelectorAll('.wrow, .msh'), function (el, i) {
+    Array.prototype.forEach.call(document.querySelectorAll('.wrow'), function (el, i) {
         el.style.setProperty('--in-delay', (i % 8) * 60 + 'ms');
         io.observe(el);
     });
 } else {
-    Array.prototype.forEach.call(document.querySelectorAll('.wrow, .msh'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('.wrow'), function (el) {
         el.classList.add('in');
     });
 }
@@ -1845,7 +1959,7 @@ if ('IntersectionObserver' in window) {
    观察器在 iframe / 后台标签页 / 某些内嵌浏览器里可能一次都不回调，
    而这些元素默认 opacity:0 —— 不兜底就是"整块内容永远看不见"。 */
 setTimeout(function () {
-    Array.prototype.forEach.call(document.querySelectorAll('.wrow, .msh'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('.wrow'), function (el) {
         el.classList.add('in');
     });
 }, 6000);
@@ -1858,25 +1972,12 @@ function setForm(k) {
 }
 
 var root = document.documentElement;
-var darkBtn = document.getElementById('darkBtn');
 var curTone = 'a';
 
 function setTone(k) {
     curTone = k;
     root.setAttribute('data-tone', k);
 }
-
-function toggleDark() {
-    var on = root.getAttribute('data-theme') === 'dark';
-    root.setAttribute('data-theme', on ? 'light' : 'dark');
-    if (darkBtn) {
-        darkBtn.classList.toggle('on', !on);
-        darkBtn.textContent = on ? '🌙 黑夜' : '☀️ 白天';
-    }
-    if (root.getAttribute('data-skin') !== 'now') setTone(curTone);
-}
-
-if (darkBtn) darkBtn.addEventListener('click', toggleDark);
 
 var FONTS = [
     { k: 'book',  n: '书卷 · 衬线标题' },
@@ -2025,6 +2126,94 @@ try {
     btn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
+})();
+</script>
+<!-- 第 2 页：我的空间（复用门户同一份数据与渲染器，外壳仍是本页顶栏 / 页脚） -->
+<script src="portal-content.js"></script>
+<script src="assets/promo-data.js"></script>
+<script src="assets/portal.js"></script>
+
+<script>
+/* ---------- 一页到底：名片区守住第一屏，蓄够滚轮距离才进入「我的空间」 ---------- */
+(function () {
+    var home = document.getElementById('paneHome');
+    var products = document.getElementById('paneProducts');
+    var crumb = document.getElementById('dwCrumb');
+    var gate = document.getElementById('actGate');
+    var bar = document.getElementById('actBar');
+    var nav = document.querySelector('.dw-nav');
+    var TITLES = { home: 'Dream 的空间 · 主页世界', products: 'Dream · 我的空间' };
+
+    /* 闸门阈值：鼠标滚轮一格约 100-120px，这里约 3 格；触控板一甩就能过 */
+    var THRESHOLD = 320;
+    var acc = 0;
+    var armed = true;
+    var rearmTimer = 0;
+
+    function navH() { return nav ? nav.offsetHeight : 0; }
+    function atTop() { return window.scrollY <= 4; }
+
+    function paint() {
+        if (bar) bar.style.width = Math.min(100, (acc / THRESHOLD) * 100).toFixed(1) + '%';
+    }
+
+    function enterProducts() {
+        armed = false;
+        acc = 0;
+        paint();
+        var y = products.getBoundingClientRect().top + window.scrollY - navH();
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        /* 触发后短暂上锁，避免平滑滚动还没走完又被闸门吃掉；回到顶部再解锁 */
+        clearTimeout(rearmTimer);
+        rearmTimer = setTimeout(function () { armed = true; }, 900);
+    }
+
+    /* 滚轮闸门：只在「停在第一屏 + 向下滚」时接管，其余情况一律放行 */
+    window.addEventListener('wheel', function (e) {
+        if (!armed || e.ctrlKey || e.metaKey) return;
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        /* 把「行 / 页」为单位的设备统一折算成像素，否则 Firefox 一格只算 3px */
+        var dy = e.deltaY * (e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? window.innerHeight : 1));
+        if (!atTop()) { if (acc) { acc = 0; paint(); } return; }
+        if (dy < 0) { acc = Math.max(0, acc + dy); paint(); return; }
+        e.preventDefault();
+        acc += dy;
+        paint();
+        if (acc >= THRESHOLD) enterProducts();
+    }, { passive: false });
+
+    /* 滚进「我的空间」后，顶栏面包屑自动标出层级；回到第一屏则收起 */
+    function syncCrumb() {
+        var st = window.scrollY;
+        var inProducts = st > (home ? home.offsetHeight * 0.5 : 420);
+        var html = inProducts
+            ? '<a href="#home" class="dw-crumb__i" data-jump="home">首页</a>' +
+              '<span class="dw-crumb__sep" aria-hidden="true">/</span>' +
+              '<span class="dw-crumb__i is-cur">我的空间</span>'
+            : '';
+        if (crumb && crumb.innerHTML !== html) crumb.innerHTML = html;
+        if (document.title !== TITLES[inProducts ? 'products' : 'home']) {
+            document.title = TITLES[inProducts ? 'products' : 'home'];
+        }
+        if (gate) gate.classList.toggle('is-off', st > 40);
+        if (atTop() && armed) { /* 回顶部重新蓄力 */ }
+    }
+    addEventListener('scroll', syncCrumb, { passive: true });
+
+    /* 顶栏 Dream / 面包屑首页 = 回顶部 */
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        if (a.getAttribute('data-jump') === 'home' || a.getAttribute('href') === '#home') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    if (gate) gate.addEventListener('click', enterProducts);
+
+    paint();
+    syncCrumb();
 })();
 </script>
 
