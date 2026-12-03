@@ -1,0 +1,14 @@
+﻿{
+  "id": "GB006",
+  "name": "入侵游戏公司",
+  "version": "1.0.0",
+  "size": "5.1MB",
+  "updateDate": "2026-12-03",
+  "downloadUrl": "https://pan.quark.cn/s/dffaa065222e",
+  "note": "在官网网盘文件夹里找「畅玩游戏盒本地游戏合集（持续更新中）」下载。\r\n把下载好的游戏包拖进畅玩游戏盒，就能在本地游戏里看到并直接开玩。",
+  "history": [
+    "1.0.0"
+  ],
+  "maxLag": 2,
+  "minVersion": ""
+}
