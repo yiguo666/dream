@@ -41,7 +41,7 @@
       "weight": "⭐⭐⭐⭐⭐⭐⭐",
       "mainImage": "logo/logo_20260629192807188.png",
       "detailImages": "logo/logo_20261116000829000.png, logo/logo_20261116000920000.png, logo/logo_20261116000945000.png, logo/logo_20261116000957000.png, logo/logo_20261116001005000.png, logo/logo_20261116001048000.png, logo/logo_20261116001108000.png, logo/logo_20261116001120000.png, logo/logo_20261116001131000.png, logo/logo_20261116003621000.png, logo/logo_20261116001208000.png",
-      "resourcePath": "https://pan.quark.cn/s/92a1daabe1ee",
+      "resourcePath": "https://pan.quark.cn/s/ba0df65388ab",
       "isRecommend": false,
       "version": "1.6.8",
       "size": "86.43 MB",
