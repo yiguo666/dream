@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-04",
-  "url": "https://pan.quark.cn/s/dffaa065222e",
+  "updated": "2026-12-16",
+  "url": "https://01guo.com/go/netdisk",
   "previous": [],
-  "note": "游戏库网盘根目录（夸克转存）。换地址只改这个文件：官网和游戏盒都会跟着变，不用重发 exe。换的时候把旧地址挪进 previous，官网里还指着旧地址的条目会自动改过来。"
+  "note": "游戏库网盘根目录，用固定短链 /go/netdisk。真实地址不在本文件，改链只改夸克转存助手项目根的 catalog.json 里 netdisk 那一条，然后同步到 D1；这个短链和官网、已发出的物料都不用动。"
 }

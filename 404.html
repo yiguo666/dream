@@ -120,6 +120,15 @@
     </div>
 
     <script>
+        // 固定短链：https://01guo.com/go/<key> 命中后转给短链站做 302。
+        // 真实链只在短链站 D1，官网页面不写裸夸克链；未命中 /go/ 时下面原迷路页照常显示。
+        (function () {
+            var m = location.pathname.match(/^\/go\/([a-zA-Z0-9-]+)\/?$/);
+            if (!m) return;
+            var q = location.search || '';
+            location.replace('https://quark-relay-f3z.pages.dev/go/' + encodeURIComponent(m[1]) + q);
+        })();
+
         (function () {
             'use strict';
 
