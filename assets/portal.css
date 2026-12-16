@@ -833,6 +833,13 @@ body[data-page="charge"] footer b { color: var(--pz-accent-dark); }
 .pt-offer--paid .pt-offer__badge {
   background: var(--pz-accent-pale); color: var(--pz-accent-dark);
 }
+/* 免费卡：绿边 + 绿角标 + 绿价格 + 绿按钮，一眼就知道免费可用 */
+.pt-offer--free { border-top: 3px solid #2E9E5B; }
+.pt-offer--free .pt-offer__badge { background: #E6F6EC; color: #177A43; }
+.pt-offer--free .pt-price { border-color: #BFE6CD; background: #E6F6EC; }
+.pt-offer--free .pt-price__now { color: #177A43; }
+.pt-offer--free .pz-btn--primary { background: #2E9E5B; border-color: #2E9E5B; }
+.pt-offer--free .pz-btn--primary:hover { background: #268949; }
 .pt-offer__title { margin: 0 0 5px; font-size: 1.1rem; font-weight: 900; letter-spacing: -.02em; }
 .pt-offer__tag { margin: 0 0 14px; font-size: .78rem; color: var(--pz-ink-faint); }
 /* 价格块：独立底色形成锚点，免费卡不冒用「现价」的红色 */

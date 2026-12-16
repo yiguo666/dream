@@ -559,10 +559,10 @@
   /* ---------------- 套餐（promo.json） ---------------- */
   function promoCard(item) {
     /* 卡片只露价格 + 3 条核心权益；其余权益与长备注收进 details，保持同排等高。 */
+    var isFree = /免费/.test(item.price || '');
     var priceHtml = '';
     if (item.price) {
-      var free = /免费/.test(item.price) ? ' pt-price--free' : '';
-      priceHtml = '<div class="pt-price' + free + '">' +
+      priceHtml = '<div class="pt-price' + (isFree ? ' pt-price--free' : '') + '">' +
         '<span class="pt-price__now">' + esc(item.price) + '</span>' +
         (item.oldPrice ? '<s>' + esc(item.oldPrice) + '</s>' : '') +
         (item.pricePill ? '<span class="pt-price__pill">' + esc(item.pricePill) + '</span>' : '') + '</div>';
@@ -582,8 +582,8 @@
     var cta = isUrl
       ? '<a class="pz-btn pz-btn--primary pz-btn--sm" href="' + esc(item.actionArg) + '" target="_blank" rel="noopener noreferrer">' + esc(item.cta || '自助下单') + ' ↗</a>'
       : '<button class="pz-btn pz-btn--primary pz-btn--sm" type="button" data-status="' + esc(item.status || '') + '">' + esc(item.cta || '了解详情') + '</button>';
-    var paid = /¥|￥|\d/.test(item.price || '') && !/免费/.test(item.price || '');
-    return '<div class="pt-offer' + (paid ? ' pt-offer--paid' : '') + '" id="' + esc(item.id) + '" data-slot="' + esc(item.slot || '') + '">' +
+    var paid = /¥|￥|\d/.test(item.price || '') && !isFree;
+    return '<div class="pt-offer' + (paid ? ' pt-offer--paid' : '') + (isFree ? ' pt-offer--free' : '') + '" id="' + esc(item.id) + '" data-slot="' + esc(item.slot || '') + '">' +
       (item.badge ? '<span class="pt-offer__badge">' + esc(item.badge) + '</span>' : '') +
       '<h3 class="pt-offer__title">' + esc(item.title) + '</h3>' +
       '<p class="pt-offer__tag">' + esc(item.tag || '') + '</p>' +

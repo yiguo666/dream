@@ -2,8 +2,8 @@
    作用：本地双击打开（file://）时浏览器会拦截 JSON 请求，这里提供同一份数据的兜底。
    改套餐请改 promo.json，然后重新生成此文件。 */
 window.PROMO_DATA = {
-  "version": 12,
-  "updated": "2026-11-30",
+  "version": 14,
+  "updated": "2026-12-16",
   "title": "超值专区",
   "sub": "24 小时自助下单 · 买两个及以上联系群主拿礼包优惠",
   "columns": 3,
@@ -69,7 +69,7 @@ window.PROMO_DATA = {
       "dark": true,
       "accent": "#4C8BD8",
       "action": "url",
-      "actionArg": "https://01guo.com/tail.html?id=180003",
+      "actionArg": "http://01guo.com/dreamhelper",
       "status": "已打开梦想助手介绍页"
     },
     {
@@ -95,8 +95,32 @@ window.PROMO_DATA = {
       "dark": true,
       "accent": "#7CB342",
       "action": "url",
-      "actionArg": "https://01guo.com/pvz/player.html",
+      "actionArg": "http://01guo.com/pvz/player",
       "status": "已打开 PVZ Player 介绍页"
+    },
+    {
+      "id": "gamebox",
+      "slot": "hero",
+      "title": "畅玩游戏盒",
+      "tag": "4399 网页小游戏 · 本地游戏包 · 多开窗口",
+      "badge": "完全免费 · 双击就玩",
+      "price": "完全免费",
+      "pricePrefix": "下载即用",
+      "oldPrice": "",
+      "bullets": [
+        "一个窗口玩超多 4399 网页小游戏",
+        "本地游戏包拖进去就能收藏",
+        "同一款可同时开多个窗口",
+        "黑金卡按需选购，不强制"
+      ],
+      "cta": "免费下载",
+      "note": "完全免费，下载就能玩",
+      "art": "gamebox",
+      "dark": true,
+      "accent": "#2E7BF6",
+      "action": "url",
+      "actionArg": "http://01guo.com/gamebox",
+      "status": "已打开畅玩游戏盒官网页"
     },
     {
       "id": "vip5",

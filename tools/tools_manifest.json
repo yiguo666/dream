@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "base": "https://01guo.com/tools/",
+  "files": {
+    "bq_shell.swf.br": {
+      "size": 4138775,
+      "sha256": "75d0982ec55f5b2ac1fce987c0fc7ab7b3d6dae93bc4df28bb4d63b0c5f8f443"
+    },
+    "fstz2_shell.swf.br": {
+      "size": 4411320,
+      "sha256": "7f79f43e30bbcdf232bf46dd9e13cd3c1b55fd67a5430ef3eca3c0c3b79a6755"
+    },
+    "fstz_shell.swf.br": {
+      "size": 6316855,
+      "sha256": "39c2df6df11e93840aa098d857459468c07974a0fa690118fa9b7b4cb5352d1c"
+    },
+    "gw5_shell.swf.br": {
+      "size": 1793104,
+      "sha256": "dff7b5969f5fbc25bfb8b4b1eec4766efb61f4b8d195cf2c6ba58fe81e0b23bf"
+    },
+    "gw6_shell.swf.br": {
+      "size": 7350083,
+      "sha256": "22c6edcde0baceb05caab79215027fe378c88544e1e94afbf31e4b124e062ed5"
+    },
+    "hj_shell.swf.br": {
+      "size": 968914,
+      "sha256": "cccfa4f78d5fdcc48bf57fe024693526790b3a159dd681bc6b46331973799c21"
+    },
+    "hxfb_shell.swf.br": {
+      "size": 14981500,
+      "sha256": "d9675d0a2959f4bdd2a1570d0a846c465a380a904baa67b9640507d729c6fae1"
+    },
+    "jjw_shell.swf.br": {
+      "size": 7719365,
+      "sha256": "698e6c86e42a1cda78695924dce3f0db675ccbc89b7eb2aba70a2927c123e43a"
+    },
+    "jjxz2_shell.swf.br": {
+      "size": 5004552,
+      "sha256": "a31f55118f930e23946a371d3c76f21c3d7dd0715d82e5ea6ec7cf268e899850"
+    },
+    "jjxz_shell.swf.br": {
+      "size": 5253462,
+      "sha256": "ccd90abb35b6ca265a7c366efe935022835b1edbaf31bf180aa0733af6ef1167"
+    },
+    "jtsj_shell.swf.br": {
+      "size": 4875466,
+      "sha256": "38f3a5b7ad2e572e015bbc022c9d4b3cd8b98538ab59aa64ba088808df7c8876"
+    },
+    "jyz_shell.swf.br": {
+      "size": 606566,
+      "sha256": "eb33038352cd7ef24b4fa37241a1601cafbe6be1211848fcba33d61aade89296"
+    },
+    "mq_shell.swf.br": {
+      "size": 788976,
+      "sha256": "60a41d8e13931fb571192a85d4593ad4dcd6287a553136d381e2daf910017267"
+    },
+    "xfv_shell.swf.br": {
+      "size": 1556014,
+      "sha256": "20d80d8929825a3836a2916342763b80aeda7da4595892f46a3dfde0ea103037"
+    },
+    "xyzj3_shell.swf.br": {
+      "size": 2256442,
+      "sha256": "ee06fb7c3e512702e39814a5ba80c1f6a8249287526c60159913994151bf92b5"
+    },
+    "yzzr1_shell.swf.br": {
+      "size": 24276060,
+      "sha256": "48f451e5f5c144b9b2559d297a6fafdab7521f153f2124429c6b57815c21fe8c"
+    },
+    "zmjh2_shell.swf.br": {
+      "size": 920165,
+      "sha256": "b5068c6e662b16faf197180f59454877373087b7a712cb6f139626ad1c44336e"
+    }
+  }
+}
