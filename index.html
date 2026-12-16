@@ -6,8 +6,7 @@
 <title>Dream 的空间 · 主页世界</title>
     <meta name="description" content="Dream 的主页官网 —— 个人名片、此刻状态与微光碎片诗句，以及 Dream 出品的工具与产品。">
 
-<!-- portal.css 先加载：只借它的 --pz-* 令牌与 pz-/pt- 组件（第 2 页用），
-     里面的 body / a / img 等元素级规则随后被 base.css 覆盖，不影响名片区 -->
+
 <link rel="stylesheet" href="assets/portal.css">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/detail.css">
@@ -147,7 +146,7 @@ html[data-theme="dark"] {
 
     --shine: rgba(255, 255, 255, 0.10);
 
-    /* 卡片材质（深色）：面降成极淡白，投影换纯黑，内高光收细 */
+
     --card-top:    rgba(255, 255, 255, 0.075);
     --card-bottom: rgba(255, 255, 255, 0.020);
     --card-rim:    rgba(255, 255, 255, 0.10);
@@ -217,8 +216,7 @@ html[data-theme="dark"] body::after { opacity: .10; mix-blend-mode: soft-light; 
 
 .hero__ava-wrap {
     position: relative;
-    /* 头像尺寸收进 --ava：桌面上 108，手机断点只改这一个值，
-       图片、光环、容器三者一起缩，不会出现图比框大把「此刻」压住的情况 */
+
     --ava: 108px;
     width: var(--ava); height: var(--ava);
     flex-shrink: 0;
@@ -664,8 +662,7 @@ html[data-works="card"] .wall--toggable .wrow:hover {
 html[data-works="card"] .wall--toggable .wthumb {
     grid-row: 1;
     width: 100%; height: auto;
-    /* 2026-10-27：原来 1:1，一排格子跟上面的 PVZ 大卡抢戏；改 16:9 压扁，
-       整排矮掉四分之一。横版截图本来就是宽的，16:9 几乎不裁。 */
+
     aspect-ratio: 16 / 9;
     border: none; border-bottom: 1px solid var(--line-soft);
     border-radius: 0;
@@ -679,8 +676,7 @@ html[data-works="card"] .wall--toggable .wrow:hover .wthumb img { transform: sca
 html[data-works="card"] .wall--toggable .wname { grid-row: 2; padding: 10px 12px 0; font-size: .94rem; }
 html[data-works="card"] .wall--toggable .wdesc { grid-row: 3; padding: 4px 12px 10px; }
 html[data-works="card"] .wall--toggable .wver {
-    /* 卡片只有 180 来像素宽，版本号跟名字挤一行会把名字截断。
-       想看得切回列表形态。 */
+
     display: none;
 }
 
@@ -690,7 +686,7 @@ html[data-works="card"] .wall--toggable .wver {
     padding-bottom: var(--space-4); margin-bottom: var(--space-5);
     border-bottom: 1px solid var(--line-base);
 }
-/* 底线左段压一道 accent，右段化开 —— 比整条实线轻，视线从印章顺着走到主推卡 */
+
 .wk-plaque::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
     background: linear-gradient(90deg, var(--accent), transparent 48%);
@@ -717,17 +713,11 @@ html[data-works="card"] .wall--toggable .wver {
     font-size: var(--fs-xs); color: var(--ink-ghost); letter-spacing: .08em;
 }
 
-/* 2026-11-02 重做：原来 168px 图 + 一列文字，右边空出六百多像素，
-   整张卡薄得像张打印纸。现在三栏——图 / 正文 / 参数栏：
-   参数栏把「版本 · 体积 · 平台」竖排，右半边变成有用信息，卡片也有了收边。
-   （宽屏看参数栏，窄屏参数栏收起、同一组数据改用胶囊露出，只出现一次。） */
+
 .wk-feature {
     display: grid; grid-template-columns: 140px minmax(0, 1fr) 172px;
     gap: var(--space-5); align-items: stretch;
-    /* 2026-11-02 三块体量对齐：主推 230→208→174，PVZ 带 92→126→162，内容卡 341→313。
-       原来主推 230、带子只有 92，中间塌出一个坑，下面卡片又 341 —— 读者看到的是
-       一个大块、一条缝、一排大格子。现在三段是连续的缓坡，不再是断崖。
-       歌词播放器（主推）高度只比 PVZ 带稍大一点，靠收窄图块列 + padding 实现。 */
+
     padding: 16px; margin-bottom: var(--space-5);
     background:
         radial-gradient(circle at 10% -22%, var(--accent-pale), transparent 54%),
@@ -743,7 +733,7 @@ html[data-works="card"] .wall--toggable .wver {
 }
 .wk-feature:hover {
     border-color: var(--accent-line);
-    /* 与 PVZ 带同手法：hover 时左上角主题色晕开更明显，给"一点点渐变特效" */
+
     background:
         radial-gradient(circle at 12% -30%, var(--accent-pale), transparent 66%),
         linear-gradient(160deg, var(--card-top), var(--card-bottom));
@@ -752,11 +742,9 @@ html[data-works="card"] .wall--toggable .wver {
 }
 .wk-feature__img {
     display: block; position: relative;
-    /* width:100% + min-width:0：图格是网格项，默认 min-width:auto 会拿图片的
-       固有宽度当最小宽度，撑破 168/184 的轨道，压到右边的标题上 */
+
     width: 100%; min-width: 0;
-    /* aspect-ratio 只在高度不定时生效；网格默认 stretch 会把它拉成竖长条，
-       所以这里显式居中（行高由右侧文字决定，图始终是正方形） */
+
     align-self: center;
     aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden;
     background: radial-gradient(circle at 32% 24%, var(--glass-strong), var(--accent-pale));
@@ -764,7 +752,7 @@ html[data-works="card"] .wall--toggable .wver {
     box-shadow: 0 18px 30px -20px rgba(31, 58, 110, 0.55),
                 inset 0 0 0 1px var(--card-rim);
 }
-/* 图块常驻一层极淡对角高光，让"渐变玻璃"质感可见（一点点特效，不抢戏） */
+
 .wk-feature__img::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(135deg, rgba(255, 255, 255, .28), transparent 48%);
@@ -802,11 +790,11 @@ html[data-theme="dark"] .wk-feature__img {
     max-width: 44ch;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     overflow: hidden;
-    /* 兜底：作为 flex 子项时 -webkit-box 会被 blockify，clamp 失效，靠 max-height 截 */
+
     max-height: 3.5em;
 }
 .wk-feature__meta {
-    /* 宽屏由右侧参数栏承担，这里默认不显示：同一组数据不出现两遍 */
+
     display: none;
     flex-wrap: wrap; gap: 6px; margin-top: 13px;
 }
@@ -816,8 +804,7 @@ html[data-theme="dark"] .wk-feature__img {
     padding: 3px 10px; border-radius: var(--radius-pill);
     background: var(--glass-strong); border: 1px solid var(--line-base);
 }
-/* 原来是一行蓝字，跟旁边的参数行抢不到注意力。
-   改成实心胶囊：整张卡一眼只看得到一个"下一步"。 */
+
 .wk-go {
     display: inline-flex; align-items: center; gap: 6px;
     width: fit-content; margin-top: 10px;
@@ -831,7 +818,7 @@ html[data-theme="dark"] .wk-feature__img {
 .wk-feature:hover .wk-go { box-shadow: 0 16px 26px -12px var(--accent-line); }
 .wk-feature:hover .wk-go::after { transform: translateX(4px); }
 
-/* ---------- 主推卡右侧参数栏 ---------- */
+
 .wk-feature__rail {
     display: flex; flex-direction: column; justify-content: center; gap: 14px;
     padding-left: var(--space-5); min-width: 0;
@@ -869,22 +856,12 @@ html[data-theme="dark"] .wk-feature__img {
     color: var(--ink-ghost); letter-spacing: .12em;
 }
 
-/* ---------- PVZ 世界：专题带（2026-11-02） ----------
-   原来这里是跟主推卡同族的「准大卡」，把 PVZ Player 和关卡编辑器打包成"一个项目"。
-   问题在于它占的是内容位、讲的却是"一个子站"：首页于是同时出现两种身份，
-   9 个项目被切成三档（主推 / PVZ 组 / 其余），怎么看都别扭。
 
-   现在它是一条紧挨主推卡的次级横卡：主推讲"这一件"、它讲"那一片"，
-   上下排开轻重自明。PVZ 三件工具不进下面的橱窗，这里是它们在主页唯一的入口。
-
-   ★ 2026-11-02 第二次调：光把高度抬到 128 没用 —— 里面的东西只有一小枚 66px 圆标和两行字，
-     内容只占三成，读出来是"被撑高的空框"。现在换成 108px 圆角方图块（和主推的方图同族），
-     高 160、内容占七成，两块才像一问一答，而不是"一张卡 + 一条缝"。 */
 .wk-world {
     display: flex; align-items: center; gap: var(--space-5);
     margin: 0 0 var(--space-5); padding: 26px var(--space-5);
     border-radius: 26px;
-    /* 与主推卡同一个手法：左上角一团很淡的主题色晕开，条子才不会像"分隔线" */
+
     background:
         radial-gradient(circle at 6% -10%, rgba(124, 179, 66, .16), transparent 44%),
         var(--glass);
@@ -920,14 +897,12 @@ html[data-theme="dark"] .wk-feature__img {
 }
 .wk-world:hover .wk-world__go { translate: 3px 0; }
 
-/* 深色下绿色要提亮：#5E8C32 压在近黑底上几乎看不见 */
+
 html[data-theme="dark"] .wk-world { border-color: rgba(124, 179, 66, .42); }
 html[data-theme="dark"] .wk-world:hover { border-color: rgba(124, 179, 66, .68); }
 html[data-theme="dark"] .wk-world__go { color: #97C459; }
 
-/* ---------- 工坊墙：给"一排白条"加厚度（2026-11-02） ----------
-   行模式不做位移（整行抖动很廉价），只在左侧长出一条 accent 竖条；
-   卡片模式改成缩略图压渐变遮罩 + "查看 →"。两套形态都挂现有钩子，没改结构。 */
+
 .wall--toggable .wthumb {
     position: relative;
     box-shadow: 0 8px 16px -10px rgba(31, 58, 110, 0.45);
@@ -961,31 +936,28 @@ html[data-works="card"] .wall--toggable .wthumb::after {
 }
 html[data-works="card"] .wall--toggable .wrow:hover .wthumb::after { opacity: 1; }
 
-/* 卡片阵按 3 列定死（auto-fill 在 1052px 会排成 5+1，末行一张很别扭）。
-   图标是方形 logo，不是横版截图 —— 用 4:3 画板 + contain，别切掉一圈。 */
+
 html[data-works="card"] .wall--toggable {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-4);
 }
 html[data-works="card"] .wall--toggable .wthumb {
-    /* 4:3 时单卡 341 高，比主推（208）还高，一进页面就觉得"下面更重"。
-       收到 3:2 让三段体量递减：主推 208 → 带子 126 → 卡片 313（单块宽 340，
-       面积只有主推的 1/3，读起来仍是最后一级）。 */
+
     aspect-ratio: 3 / 2;
-    /* 画板几乎纯白：这些 logo 一半是白底图，画板带色就会在图标周围显出一个白方块 */
+
     background: radial-gradient(circle at 34% 20%, #FFFFFF, #F4F9FF);
 }
 html[data-works="card"] .wall--toggable .wthumb img {
     object-fit: contain; padding: 10%; box-sizing: border-box;
 }
-/* 深色下画板还是浅色（产品图标压在深底上像发光贴纸），压暗一档当"印刷样张" */
+
 html[data-theme="dark"][data-works="card"] .wall--toggable .wthumb {
     background: radial-gradient(circle at 34% 20%, #E9F0FA, #D8E3F0);
 }
 html[data-works="card"] .wall--toggable .wname {
     grid-row: 2;
     padding: 12px 16px 0; font-size: .95rem; font-weight: 700; line-height: 1.45;
-    min-height: 2.9em;                 /* 名字长短不一，先把两行位置占住 */
+    min-height: 2.9em;
     white-space: normal;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     overflow: hidden;
@@ -997,7 +969,7 @@ html[data-works="card"] .wall--toggable .wdesc {
     white-space: normal;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     overflow: hidden;
-    max-height: 3.3em;          /* 同上：网格子项会被 blockify，clamp 靠不住 */
+    max-height: 3.3em;
 }
 
 .wall--cover {
@@ -1035,10 +1007,7 @@ html[data-works="card"] .wall--toggable .wdesc {
 .wall--cover .wname { padding: 10px 12px 12px; font-size: var(--fs-sm); }
 .wall--cover .wdesc, .wall--cover .wver { display: none; }
 
-/* ---------- 名片区右栏：微光碎片（新版「念」纸笺 + 老版诗句语料） ----------
-   语料 = nowContent.quotes 里带 year/date 的诗句；长诗自动按两句一片拆开，
-   每次只亮两行。外形沿用新版官网的「念」纸笺：念印 + 标题 + 纸面引用 + 刷新角标。
-   计数与「点一下，换一句」提示按用户要求不再出现。 */
+
 .say {
     display: flex; flex-direction: column;
     min-width: 0;
@@ -1064,7 +1033,7 @@ html[data-works="card"] .wall--toggable .wdesc {
 }
 .say__t::after { content: '.'; color: var(--accent); }
 
-/* 纸笺本体：整块就是一个按钮 */
+
 .say__card {
     position: relative;
     display: flex; flex-direction: column;
@@ -1089,7 +1058,7 @@ html[data-works="card"] .wall--toggable .wdesc {
 .say__card:active { transform: scale(.988); }
 .say__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* 诗句固定两行高：长诗由 JS 切成两行一片，换片时右栏不抖 */
+
 .say__q {
     margin: 0;
     min-height: 3.9em;
@@ -1124,7 +1093,7 @@ html[data-works="card"] .wall--toggable .wdesc {
 .say__spin svg { width: 100%; height: 100%; display: block; }
 .say__card:hover .say__spin { color: var(--accent); rotate: 180deg; }
 
-/* 窄屏：纸笺压扁一档，标题行整行让给首屏，两行高度锁死 */
+
 @media (max-width: 700px) {
     .say__head { display: none; }
     .say__card { padding: 13px 15px 11px; }
@@ -1134,13 +1103,13 @@ html[data-works="card"] .wall--toggable .wdesc {
 
 
 @media (max-width: 1100px) {
-    /* 主推卡：三栏退回两栏，参数栏收起，同一组数据换胶囊显示 */
+
     .wk-feature { grid-template-columns: 152px minmax(0, 1fr); }
     .wk-feature__rail { display: none; }
     .wk-feature__meta { display: flex; }
     .wall--cover { grid-template-columns: repeat(4, 1fr); }
     .hero { grid-template-columns: auto 1fr; }
-    /* 掉到第二行后就是通栏，一行话铺满 900px 会像一条横幅；收窄成一张纸 */
+
     .say { grid-column: 1 / -1; max-width: 540px; }
 }
 @media (max-width: 820px) {
@@ -1148,8 +1117,7 @@ html[data-works="card"] .wall--toggable .wdesc {
     .wrow { grid-template-columns: 48px 1fr; }
     .wdesc, .wver { display: none; }
     html[data-works="card"] .wall--toggable {
-        /* 橱窗只有 3 张：退成两列会剩一格空位（3 = 2+1），
-           那格空得像排错版；三列并排刚好是一排"橱窗"，到手机断点再改单列。 */
+
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--space-3);
     }
@@ -1160,17 +1128,12 @@ html[data-works="card"] .wall--toggable .wdesc {
     .wk-feature { grid-template-columns: 1fr; gap: var(--space-4); }
     .wk-feature__img { max-width: 200px; }
     .wk-go { margin-top: 14px; }
-    /* PVZ 世界带：窄屏把说明收掉，只留「叫啥 + 去哪」，图标跟着缩一档 */
+
     .wk-world { padding: 20px var(--space-4); gap: var(--space-3); }
     .wk-world__mark { width: 72px; height: 72px; border-radius: 18px; }
     .wk-world__d { display: none; }
 }
-/* 手机矮屏：整屏名片压紧一档。
-   原尺寸下「头像 108 + 图标行 40 间距 + 上下 88 留白」合计要约 797px，除以 --vh 后
-   只有 844 高的屏才刚好装下；360×740、带地址栏的安卓机（可视高 700 上下）都会溢出，
-   hero 一长出屏幕，「项目里程碑」条就骑在折线上被切掉一半 —— 这就是看着"底部被遮住"的来源。
-   这里只压缩数值不改结构，并用 space-evenly 把省下的空档均摊到各段之间，
-   既不溢出、也不在中间留出两个大洞。 */
+
 @media (max-width: 700px) and (max-height: 820px) {
     .hero {
         padding: 16px 0 14px;
@@ -1191,7 +1154,7 @@ html[data-works="card"] .wall--toggable .wdesc {
     .hero__cta a { padding: 9px 18px; font-size: 0.86rem; }
     .say { margin-top: 0; }
 }
-/* 手机：两列卡片会把 4:3 画板压成 150px 宽的小方块，改一列，图标才看得清 */
+
 @media (max-width: 560px) {
     html[data-works="card"] .wall--toggable {
         grid-template-columns: minmax(0, 1fr);
@@ -1261,7 +1224,7 @@ html[data-theme="dark"] .hero__social a.done {
                 var(--accent-bright) 0deg, rgba(0,0,0,0) 74deg,
                 rgba(0,0,0,0) 286deg, var(--accent) 360deg);
 }
-/* ---------- 顶部面包屑：全站统一「细字 + 斜杠」，不再有胶囊外框 ---------- */
+
 .dw-crumb {
     display: flex;
     align-items: center;
@@ -1279,17 +1242,16 @@ html[data-theme="dark"] .hero__social a.done {
 .dw-crumb__i:hover { color: var(--accent); }
 .dw-crumb__i.is-cur { color: var(--ink-deep); font-weight: 700; }
 .dw-crumb__sep { color: var(--ink-ghost); font-size: 0.78rem; user-select: none; }
-/* 第 1 页没有上一级：整条收起，顶栏只留 logo + 名字（PVZ 子站的观感） */
+
 .dw-crumb:empty { display: none; }
 @media (max-width: 560px) { .dw-crumb { font-size: 0.76rem; gap: 6px; } }
 
-/* ---------- 一页到底：名片区（整屏）+ 我的空间（往下接着滚）----------
-   不再分「两页」，两段都在正常文档流里；名片区靠滚轮闸门守满一屏。 */
+
 .dw-pane { display: block; }
 #paneProducts { scroll-margin-top: 64px; }
 #paneProducts [id] { scroll-margin-top: 78px; }
 
-/* 下滑提示：停在名片这屏时出现，滚轮蓄满一段距离才放行进下一幕 */
+
 .act-gate {
     position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
     z-index: 90; cursor: pointer;
@@ -1310,15 +1272,14 @@ html[data-theme="dark"] .hero__social a.done {
     background: var(--accent); border-radius: 99px;
 }
 .act-gate.is-done .act-gate__bar i { background: var(--accent); }
-/* 手机上名片本来就能自然滚动，闸门提示反而会压住里程碑那条，直接不显示 */
+
 @media (max-width: 700px) { .act-gate { display: none; } }
-/* 手机上轮播的左右箭头会压在正文上，收掉，靠圆点和滑动切换 */
+
 @media (max-width: 700px) {
     .dw-pane--portal .pt-arrow { display: none; }
     .dw-pane--portal .pt-carousel .pt-slide { padding: 2px 0; }
 }
-/* 手机上轮播卡：圆标留下（主推位要靠它认产品）、规格栏折成一行、按钮给全宽。
-   原来这三样全收掉，手机上的「主推产品」只剩一段文字，比下面的套餐卡还弱。 */
+
 @media (max-width: 560px) {
     .dw-pane--portal .pt-carousel .pz-prow.pt-slide {
         grid-template-columns: 64px minmax(0, 1fr);
@@ -1339,7 +1300,7 @@ html[data-theme="dark"] .hero__social a.done {
     .dw-pane--portal .pt-carousel .pt-slide .pz-rail b { font-size: .8rem; }
     .dw-pane--portal .pt-carousel .pt-slide .pz-prow__btn { width: 100%; margin: 4px 0 0; }
 }
-/* 第 2 页沿用产品门户组件，容器内不再撑满整屏，留出与名片区一致的呼吸感 */
+
 .dw-pane--portal {
     padding-top: 2px;
     background-image:
@@ -1348,19 +1309,16 @@ html[data-theme="dark"] .hero__social a.done {
     background-size: 34px 34px;
     background-position: center top;
 }
-/* portal.css 的全屏底纹只服务产品门户页，名片区保持原来的暖色渐变 */
+
 body::before { display: none; }
-/* 第 2 页已经在 .dw-container 里，组件自带的左右内边距要收掉，否则手机上双重留白 */
+
 .dw-pane--portal .pz-hero,
 .dw-pane--portal .pz-sec,
 .dw-pane--portal .pz-products,
 .dw-pane--portal .pz-embed__back { padding-left: 0; padding-right: 0; }
 
-/* 顶栏不再带昼夜开关：全站固定浅色，PVZ 子站也是只有一套底色 */
-/* ---------- 回到顶部：与 01guo.com 同款 ----------
-   结构是「玻璃白底圆钮 + 深色箭头 + 外圈一道 conic 进度环」，不是彩色实心圆钮。
-   进度环画在 ::before 上，向外扩 4px、用 mask 挖空中间只留环；
-   环色由 --tt-ring（rgb 三元组）控制，各页按自身主题改这一个值。 */
+
+
 .to-top{
   position:fixed;right:22px;bottom:22px;z-index:150;
   width:48px;height:48px;border-radius:50%;
@@ -1419,7 +1377,6 @@ body::before { display: none; }
 
   <div class="dw-panes" id="dwPanes">
 
-    <!-- ========== 第 1 页 · 个人名片 ========== -->
     <section class="dw-pane" id="paneHome" aria-label="主页世界">
 
     <header class="hero">
@@ -1476,7 +1433,7 @@ body::before { display: none; }
                     <i class="fx-spark"></i>
                 </div>
 
-                <img src="logo/dlam.png" alt="Dream" class="hero__ava" id="heroAva"
+                <img src="logo/dlam.webp" alt="Dream" class="hero__ava" id="heroAva"
                      title="点我换换心情" onerror="this.onerror=null;this.src='logo/default.png'">
             </div>
             <p class="hero__now">此刻 · <span class="hero__now-t" id="nowDoing">静心思考</span></p>
@@ -1511,7 +1468,6 @@ body::before { display: none; }
         </aside>
     </header>
 
-    <!-- 整屏闸门：滚轮先蓄力，攒够距离才放行到下一幕 -->
     <div class="act-gate" id="actGate" aria-hidden="true">
         <span class="act-gate__t">继续下滑 · 我的空间</span>
         <span class="act-gate__bar"><i id="actBar"></i></span>
@@ -1553,7 +1509,7 @@ body::before { display: none; }
         font-weight: 700;
         letter-spacing: .08em;
         line-height: 1;
-        text-indent: .08em; /* 抵消 letter-spacing 造成的视觉偏移 */
+        text-indent: .08em;
         background: var(--grad-text);
         -webkit-background-clip: text; background-clip: text;
         color: transparent;
@@ -1567,9 +1523,8 @@ body::before { display: none; }
     }
     </style>
 
-    </section><!-- /名片区 -->
+    </section>
 
-    <!-- ========== 我的空间（内容由 portal.js 渲染到这里，直接接着上一屏往下滚） ========== -->
     <section class="dw-pane dw-pane--portal" id="paneProducts" aria-label="我的空间" data-theme="day">
         <div id="pt-app"></div>
     </section>
@@ -1587,7 +1542,7 @@ body::before { display: none; }
         </div>
     </section>
 
-  </div><!-- /dw-panes -->
+  </div>
 
     <footer class="dw-footer">
         <div class="friends" id="friendLinks"><span class="friends__label">友情链接</span></div>
@@ -1598,14 +1553,14 @@ body::before { display: none; }
 <script>
 
 function allProducts() {
-    /* offline:true = 暂时下架（数据留着，改回 false 就上架），任何橱窗都不摆 */
+
     return (typeof ALL_SOFTWARES !== 'undefined' && ALL_SOFTWARES.products)
         ? ALL_SOFTWARES.products.filter(function (p) { return p && !p.offline; }) : [];
 }
 function firstLine(s) {
     return String(s || '').split(/\r?\n/)[0].trim();
 }
-/* 摘要：跳过"更新说明："这类纯标签行 —— 否则卡面上只剩这三个字。 */
+
 function leadLine(s) {
     var lines = String(s || '').split(/\r?\n/);
     for (var i = 0; i < lines.length; i++) {
@@ -1616,11 +1571,7 @@ function leadLine(s) {
     }
     return '';
 }
-/* PVZ 三件工具：主页不给它们卡片位 —— 它们有自己的专题带（pvz/index.html）。
-   这里只做一件事：把这三条从「精选」里排除，免得 PVZ 既占橱窗又在带子里出现两遍。
-   ★ 为什么不给 softwares.js 换个分类：换了分类，CMS「原创工坊」页就再也管理不到
-     这几条（那边只认 🎯 原创工坊），改个版本号就找不到地方。数据不动，只在这里排座次。
-   以后 PVZ 出了新工具，把 id 补进这张表就行。 */
+
 var PVZ_IDS = ['P733', '650379', '982702'];
 
 function pickWorks(cats, limit) {
@@ -1634,12 +1585,10 @@ function pickWorks(cats, limit) {
     return list.slice(0, limit);
 }
 var ORIGIN_CAT = '🎯 原创工坊';
-/* 全部原创 —— 只用来报数（匾额上的「在册 N 件」、收尾条的「还有 N 件」）。 */
+
 var ORIGIN_ALL = allProducts().filter(function (p) { return p.category === ORIGIN_CAT; });
 
-/* ★ 关于页是橱窗，不是目录：
-   只露主推 1 件 + 精选 WALL_SHOW 件，全部工具在首页统一展示。
-   想多摆几件就改这个数（3 的倍数才排得满：卡片阵是 3 列）。 */
+
 var WALL_SHOW = 3;
 var ORIGIN   = pickWorks([ORIGIN_CAT], 1 + WALL_SHOW);
 
@@ -1702,8 +1651,7 @@ function renderWall(elId, list, opt) {
     var feat = document.getElementById('wkFeature');
     var top = ORIGIN[0];
     if (feat && top) {
-        /* 同一组数据两副形态：宽屏进右侧参数栏，窄屏变成正文里的胶囊。
-           只渲染一次、位置由 CSS 决定，避免 JS 里再判一遍屏宽。 */
+
         var metaParts = [top.version ? 'v' + top.version : '', top.size, top.environment]
             .filter(function (x) { return x && String(x).trim(); });
         function railItem(val, key) {
@@ -1730,9 +1678,7 @@ function renderWall(elId, list, opt) {
         feat.style.display = 'none';
     }
 
-    /* 墙 = 主推之后的那几件精选。编号从 No.02 接着主推的 No.01 走，
-       读者看到的是「橱窗里第 2、3、4 件」，而不是「9 件里的第几件」。
-       没摆上来的内容在主页一个字都不提 —— 让「点进工坊才看得到」成为去那页的理由。 */
+
     renderWall('originWall', ORIGIN.slice(1), { no: 2 });
 
     var creed = document.getElementById('wkCreed');
@@ -1743,9 +1689,7 @@ function renderWall(elId, list, opt) {
     }
 })();
 
-/* 名片区右栏「微光碎片」：新版「念」纸笺 + 老版 webmaster.html 的诗句语料。
-   语料 = nowContent.quotes 里带 year/date 的诗句；一首长诗按两句切成一片，
-   每次只亮两行。顺序完全按 CMS 表格（上移/下移即生效），不洗牌。 */
+
 (function initSay() {
     var btn = document.getElementById('sayBtn');
     var txt = document.getElementById('sayText');
@@ -1755,7 +1699,7 @@ function renderWall(elId, list, opt) {
     var nc = (typeof ALL_SOFTWARES !== 'undefined' && ALL_SOFTWARES.nowContent) || {};
     var all = (nc.quotes || []).filter(function (q) { return q && q.text; });
     var poems = all.filter(function (q) { return q.year && q.date; });
-    if (!poems.length) poems = all;          /* 没诗句时退回全部语录 */
+    if (!poems.length) poems = all;
     if (!poems.length) { btn.disabled = true; return; }
 
     function esc(s) {
@@ -1767,14 +1711,14 @@ function renderWall(elId, list, opt) {
         return String(s == null ? '' : s).split(/(?:<br\s*\/?>|\n+)/i)
             .map(function (x) { return x.trim(); }).filter(Boolean);
     }
-    /* 纸面上只有两行：中文双引号 “ ” + 中间一个 <br>，其余标签一律转义 */
+
     function twoLineHtml(s) {
         return '“' + String(s == null ? '' : s).split(/(<br\s*\/?>)/i).map(function (part) {
             return /^<br\s*\/?>$/i.test(part) ? '<br>' : esc(part);
         }).join('') + '”';
     }
 
-    /* 长诗切成若干「两行一片」；三行的末片复用第二行，保证每片都是两句 */
+
     var pool = [];
     poems.forEach(function (q) {
         var lines = splitLines(q.text);
@@ -1816,11 +1760,11 @@ function renderWall(elId, list, opt) {
         }
         if (!animate) return;
         txt.classList.remove('is-in');
-        void txt.offsetWidth;               /* 强制回流，重放同一段动画 */
+        void txt.offsetWidth;
         txt.classList.add('is-in');
     }
 
-    /* 18 秒自动换一片，页面切到后台就停，回来再续 */
+
     var timer = null;
     function startAuto() {
         if (timer) clearInterval(timer);
@@ -1852,7 +1796,7 @@ function renderWall(elId, list, opt) {
     ];
 
     var AVATARS = [
-        { src: 'logo/avatar/dora-smile.png', title: '元气满满' }
+        { src: 'logo/avatar/dora-smile.webp', title: '元气满满' }
     ];
     if (typeof DREAM_PROFILE !== 'undefined' && DREAM_PROFILE.avatars && DREAM_PROFILE.avatars.length) {
         AVATARS = DREAM_PROFILE.avatars;
@@ -1955,9 +1899,7 @@ if ('IntersectionObserver' in window) {
         el.classList.add('in');
     });
 }
-/* 兜底：6 秒后把还没进过视口的一并显示。
-   观察器在 iframe / 后台标签页 / 某些内嵌浏览器里可能一次都不回调，
-   而这些元素默认 opacity:0 —— 不兜底就是"整块内容永远看不见"。 */
+
 setTimeout(function () {
     Array.prototype.forEach.call(document.querySelectorAll('.wrow'), function (el) {
         el.classList.add('in');
@@ -2012,9 +1954,7 @@ function setFrame(k) {
 
 setTone('a');
 setFrame('1');
-/* 2026-11-02：工坊墙默认用卡片阵。清单拍在列表里像一张表，
-   排成 3 列才像"墙"；点头像仍会随机切回列表形态（那是刻意留的花样）。
-   主页现在是橱窗（主推 + 3 张精选），卡片阵比列表更能撑住这一块的分量。 */
+
 setForm('card');
 setFont('book');
 
@@ -2128,13 +2068,12 @@ try {
     });
 })();
 </script>
-<!-- 第 2 页：我的空间（复用门户同一份数据与渲染器，外壳仍是本页顶栏 / 页脚） -->
 <script src="portal-content.js"></script>
 <script src="assets/promo-data.js"></script>
 <script src="assets/portal.js"></script>
 
 <script>
-/* ---------- 一页到底：名片区守住第一屏，蓄够滚轮距离才进入「我的空间」 ---------- */
+
 (function () {
     var home = document.getElementById('paneHome');
     var products = document.getElementById('paneProducts');
@@ -2144,7 +2083,7 @@ try {
     var nav = document.querySelector('.dw-nav');
     var TITLES = { home: 'Dream 的空间 · 主页世界', products: 'Dream · 我的空间' };
 
-    /* 闸门阈值：鼠标滚轮一格约 100-120px，这里约 3 格；触控板一甩就能过 */
+
     var THRESHOLD = 320;
     var acc = 0;
     var armed = true;
@@ -2163,16 +2102,16 @@ try {
         paint();
         var y = products.getBoundingClientRect().top + window.scrollY - navH();
         window.scrollTo({ top: y, behavior: 'smooth' });
-        /* 触发后短暂上锁，避免平滑滚动还没走完又被闸门吃掉；回到顶部再解锁 */
+
         clearTimeout(rearmTimer);
         rearmTimer = setTimeout(function () { armed = true; }, 900);
     }
 
-    /* 滚轮闸门：只在「停在第一屏 + 向下滚」时接管，其余情况一律放行 */
+
     window.addEventListener('wheel', function (e) {
         if (!armed || e.ctrlKey || e.metaKey) return;
         if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-        /* 把「行 / 页」为单位的设备统一折算成像素，否则 Firefox 一格只算 3px */
+
         var dy = e.deltaY * (e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? window.innerHeight : 1));
         if (!atTop()) { if (acc) { acc = 0; paint(); } return; }
         if (dy < 0) { acc = Math.max(0, acc + dy); paint(); return; }
@@ -2182,7 +2121,7 @@ try {
         if (acc >= THRESHOLD) enterProducts();
     }, { passive: false });
 
-    /* 滚进「我的空间」后，顶栏面包屑自动标出层级；回到第一屏则收起 */
+
     function syncCrumb() {
         var st = window.scrollY;
         var inProducts = st > (home ? home.offsetHeight * 0.5 : 420);
@@ -2196,11 +2135,11 @@ try {
             document.title = TITLES[inProducts ? 'products' : 'home'];
         }
         if (gate) gate.classList.toggle('is-off', st > 40);
-        if (atTop() && armed) { /* 回顶部重新蓄力 */ }
+        if (atTop() && armed) {  }
     }
     addEventListener('scroll', syncCrumb, { passive: true });
 
-    /* 顶栏 Dream / 面包屑首页 = 回顶部 */
+
     document.addEventListener('click', function (e) {
         var a = e.target.closest ? e.target.closest('a') : null;
         if (!a) return;

@@ -18,8 +18,8 @@ const DREAM_PROFILE = {
 
     /* ---------- 头像 ----------
        头像可换：后续写入 CMS 后，只需改这里的 avatar 字段。
-       当前用站内哆啦A梦素材（1040×1040，清晰度足够）。 */
-    avatar: "logo/dlam.png",
+       首页只显示 108×108，用 216×216 WebP 足够清晰，体积从 535KB 降到 8KB，秒开。 */
+    avatar: "logo/dlam.webp",
     avatarAlt: "Dream",
 
     /* ---------- 头像池（彩蛋"掷骰子"用，2026-09-21） ----------
@@ -33,7 +33,7 @@ const DREAM_PROFILE = {
        以后加头像：往 logo/avatar/ 丢方图 + 下面补一行 { src, title }，
        骰子会自动卷进去（池子里有 2 张以上才会真的换脸）。 */
     avatars: [
-        { src: "logo/avatar/dora-smile.png", title: "元气满满" }
+        { src: "logo/avatar/dora-smile.webp", title: "元气满满" }
     ],
 
     /* ---------- 技能词云 ----------
