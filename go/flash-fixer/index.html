@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>正在打开 · Dream</title>
+<link rel="stylesheet" href="/assets/base.css">
+<style>
+  html,body{min-height:100%}
+  body{display:flex;align-items:center;justify-content:center;padding:24px}
+  .go-card{max-width:420px;width:100%;text-align:center;padding:40px 28px;border-radius:20px;
+    background:var(--glass-strong);border:1px solid var(--line-base);box-shadow:0 12px 40px rgba(74,144,226,.10)}
+  .go-logo{width:56px;height:56px;margin:0 auto 20px;border-radius:16px;object-fit:contain}
+  .go-title{font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .go-sub{font-size:.86rem;color:var(--ink-soft);line-height:1.7;margin-bottom:22px}
+  .go-spin{width:26px;height:26px;margin:0 auto 22px;border:3px solid var(--brand-blue-line);
+    border-top-color:var(--brand-blue);border-radius:50%;animation:go-rot .8s linear infinite}
+  @keyframes go-rot{to{transform:rotate(360deg)}}
+  .go-btn{display:inline-block;padding:11px 26px;border-radius:var(--radius-pill);
+    background:var(--grad-accent);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none}
+  .go-tip{font-size:.74rem;color:var(--ink-ghost);margin-top:16px}
+</style>
+<script>
+  (function(){
+    var q = location.search || '';
+    location.replace('https://quark-relay-f3z.pages.dev/go/flash-fixer' + q);
+  })();
+</script>
+</head>
+<body>
+<div class="go-card">
+  <img class="go-logo" src="/logo/dream-mark-original.png" alt="Dream">
+  <div class="go-spin"></div>
+  <div class="go-title">正在打开「Flash修复器」</div>
+  <div class="go-sub">马上就到，请稍等一下～</div>
+  <a class="go-btn" href="https://quark-relay-f3z.pages.dev/go/flash-fixer">没自动跳转？点这里</a>
+  <div class="go-tip">Dream · 01guo.com</div>
+</div>
+</body>
+</html>
