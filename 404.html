@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>迷路了 · Dream</title>
+    <script>
+        // 短链路径（/go/xxx）一律走等待卡，先把 404 内容从源头藏掉，避免任何一帧闪出 404
+        if (/^\/go\/[a-zA-Z0-9-]+\/?$/.test(location.pathname)) {
+            document.documentElement.className = 'is-go';
+            document.title = '正在打开 · Dream';
+        }
+    </script>
     <meta name="robots" content="noindex" />
 
     <link rel="stylesheet" href="/assets/base.css" />
@@ -95,6 +102,38 @@
             .lost-code { font-size: 3.6rem; }
             .lost-actions .dw-btn { flex: 1; }
         }
+
+        /* 短链兜底：万一 /go/<key> 的真实页面没命中（缓存/新 key 未部署），
+           也先给客人看「正在打开」过渡卡，绝不把 404 露出来 */
+        .go-card {
+            display: none;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            padding: 40px 28px;
+            border-radius: 20px;
+            background: var(--glass-strong);
+            border: 1px solid var(--line-base);
+            box-shadow: 0 12px 40px rgba(74, 144, 226, .10);
+        }
+        .go-card .go-logo { width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 16px; object-fit: contain; }
+        .go-card .go-title { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+        .go-card .go-sub { font-size: .86rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 22px; }
+        .go-card .go-spin {
+            width: 26px; height: 26px; margin: 0 auto 22px;
+            border: 3px solid var(--brand-blue-line);
+            border-top-color: var(--brand-blue);
+            border-radius: 50%;
+            animation: go-rot .8s linear infinite;
+        }
+        @keyframes go-rot { to { transform: rotate(360deg); } }
+        .go-card .go-btn {
+            display: inline-block; padding: 11px 26px; border-radius: var(--radius-pill);
+            background: var(--grad-accent); color: #fff; font-size: .9rem; font-weight: 600; text-decoration: none;
+        }
+        .go-card .go-tip { font-size: .74rem; color: var(--ink-ghost); margin-top: 16px; }
+        html.is-go .lost-wrap { display: none; }
+        html.is-go .go-card { display: block; }
     </style>
 </head>
 <body>
@@ -119,14 +158,47 @@
 
     </div>
 
-    <script>
+    <div class="go-card" id="goCard">
+        <img class="go-logo" src="/logo/dream-mark-original.png" alt="Dream">
+        <div class="go-spin"></div>
+        <div class="go-title" id="goTitle">正在打开…</div>
+        <div class="go-sub">马上就到，请稍等一下～</div>
+        <a class="go-btn" id="goBtn" href="#">没自动跳转？点这里</a>
+        <div class="go-tip">Dream · 01guo.com</div>
+    </div>
 
+    <script>
 
         (function () {
             var m = location.pathname.match(/^\/go\/([a-zA-Z0-9-]+)\/?$/);
             if (!m) return;
+            var key = m[1].toLowerCase();
+            var TITLES = {
+                'gamebox': '畅玩游戏盒',
+                'gamebox-app': '畅玩游戏盒主程序（最新）',
+                'dreamhelper': '梦想助手',
+                'pvz-player': 'PVZ Player 1.6.8 主程序',
+                'pvz-clean': '自制PVZ纯净版',
+                'help': '遇到问题看这里（Flash + .NET8 求助包）',
+                'main': '主程序',
+                'games': '游戏下载',
+                'flash-fixer': 'Flash修复器',
+                'dotnet8': 'DotNet8安装包',
+                'netdisk': '畅玩游戏盒本地游戏合集（33项，持续更新）'
+            };
             var q = location.search || '';
-            location.replace('https://quark-relay-f3z.pages.dev/go/' + encodeURIComponent(m[1]) + q);
+            var target = 'https://quark-relay-f3z.pages.dev/go/' + encodeURIComponent(key) + q;
+
+            // 先把「迷路了」藏起来，换成正常的等待卡，再开始跳转
+            document.title = '正在打开 · Dream';
+            document.querySelector('.lost-wrap').style.display = 'none';
+            var card = document.getElementById('goCard');
+            card.style.display = 'block';
+            if (TITLES[key]) document.getElementById('goTitle').textContent = '正在打开「' + TITLES[key] + '」';
+            document.getElementById('goBtn').setAttribute('href', target);
+
+            // 跳转期间卡片会一直留在屏幕上，直到夸克页面真正接上
+            location.replace(target);
         })();
 
         (function () {
