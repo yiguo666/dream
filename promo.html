@@ -10,9 +10,24 @@
 <body data-page="promo">
 <div id="pt-app"></div>
 <noscript><p style="padding:60px 24px;text-align:center">这一页的内容由脚本渲染，请打开 JavaScript 后刷新。<br><a href="index.html">返回首页</a></p></noscript>
-<script src="softwares.js"></script>
-<script src="portal-content.js"></script>
-<script src="assets/promo-data.js"></script>
+<script>
+(function(){
+  var dreamCacheTs = Date.now();
+  document.write('<script src="softwares.js?v=' + dreamCacheTs + '"><\/script>');
+})();
+</script>
+<script>
+(function(){
+  var dreamCacheTs = Date.now();
+  document.write('<script src="portal-content.js?v=' + dreamCacheTs + '"><\/script>');
+})();
+</script>
+<script>
+(function(){
+  var dreamCacheTs = Date.now();
+  document.write('<script src="assets/promo-data.js?v=' + dreamCacheTs + '"><\/script>');
+})();
+</script>
 <script src="assets/portal.js"></script>
 </body>
 </html>

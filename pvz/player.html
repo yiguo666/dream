@@ -16,7 +16,12 @@
     <a href="index.html" style="text-decoration:underline">回到 PVZ 系列首页</a>
   </p>
 </noscript>
-<script src="../softwares.js"></script>
+<script>
+(function(){
+  var dreamCacheTs = Date.now();
+  document.write('<script src="../softwares.js?v=' + dreamCacheTs + '"><\/script>');
+})();
+</script>
 <script src="content.js"></script>
 <script src="site.js"></script>
 </body>

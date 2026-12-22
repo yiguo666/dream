@@ -1,13 +1,5 @@
-/* =====================================================================
-   花田页 · 独有逻辑（从 charge.html 内联脚本原样抽出）
-   ---------------------------------------------------------------------
-   ★ 只有这一页有「滚动名单 + 搜索 + 档位图例」，跟其它页不重复，
-     所以不塞进 site.js，也不重写 —— 只把写死的界面文案改读 content.js。
-   ★ 数据唯一出处仍是 CMS 导出的 data/patrons.json 与 data/groups.json。
-     档位价格 / 配色属于页面样式，放在 content.js 的 charge.tiers。
-   ★ 不引 assets/*.js：那套字段名（people / n / t）跟 CMS 契约
-     （patrons / name / tier）是两套，这里只做一次映射。
-   ===================================================================== */
+
+
 (function () {
   'use strict';
 
@@ -33,9 +25,8 @@
     var tierMap = {};
     D.tiers.forEach(function (t) { tierMap[t.key] = t; });
 
-    /* 花田收录规则（少主定）：月卡仅非活动优惠期才有待遇，活动月卡也不记录；
-       季卡/年卡正常。p.promo 表示该次充能发生在活动优惠期。
-       活动赠送的临时体验券不写进 patrons.json，到不了这一步。 */
+    
+
     var TIER_ORDER = { month: 2, season: 3, year: 4 };
     function onWall(p) {
       var t = tierMap[p.t];
@@ -45,8 +36,8 @@
       return true;
     }
 
-    /* 按名字聚合成「一株花」：数据里每期一条记录，花田里一株花就是一个人。
-       先逐条过 onWall 再聚合 —— 不该上墙的那一次不能把人整株拉上去。 */
+    
+
     var byName = {}, eligible = [];
     D.people.forEach(function (p) {
       p.period = p.period | 0;
@@ -63,7 +54,8 @@
       if (g.periods.indexOf(p.period) < 0) g.periods.push(p.period);
       if (p.first && (!g.first || p.first < g.first)) g.first = p.first;
       if (p.isNew) g.isNew = true;
-      /* 最近一期决定显示哪一档：升级成年卡之后就该显示年卡 */
+      
+
       if (!g.last || p.period > g.last.period ||
           (p.period === g.last.period && String(p.first) > String(g.last.first))) g.last = p;
     });
@@ -79,7 +71,8 @@
       T.metaUpdated + (D.updated || '') + T.metaTail;
     document.getElementById('wallKicker').textContent = T.kickerPrefix + (D.updated || '');
 
-    /* 群号只有一个来源：data/groups.json。没有这份文件时页面不硬编号码。 */
+    
+
     (function () {
       var nums = (GRP && GRP.groups ? GRP.groups : [])
         .map(function (x) { return (x.number || '').trim(); })
@@ -134,8 +127,8 @@
     var H = stage.clientHeight;
     var copyH = Math.max(1, eligible.length * ROW_H);
 
-    /* 名单够长才循环滚动。只列两三位时不复制、也不滚 ——
-       否则同一批名字在屏幕里叠三四遍，看着像页面出错了。 */
+    
+
     var scrollable = copyH > H;
     var copies = scrollable ? Math.max(2, Math.ceil((H * 2) / copyH) + 1) : 1;
 
@@ -188,7 +181,8 @@
     requestAnimationFrame(frame);
     window.addEventListener('resize', function () { H = stage.clientHeight; });
 
-    /* 一个搜索框，管这一个名单 */
+    
+
     var q = document.getElementById('q');
     function exitSearch() {
       searchMode = false;
@@ -233,7 +227,8 @@
     });
     document.getElementById('searchBtn').addEventListener('click', runSearch);
 
-    /* 图例 */
+    
+
     var ll = document.getElementById('legendLine');
     D.tiers.forEach(function (t) {
       if (!eligible.some(function (p) { return p.t === t.key; })) return;

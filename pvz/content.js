@@ -1,25 +1,10 @@
-/* =====================================================================
-   PVZ 系列 · 内容真身
-   ---------------------------------------------------------------------
-   ★ 以后补内容只改这一份，不要再去改 *.html。
-     · 加一条功能      → 往对应页 sections 里 type:'features' 的 items 加一项
-     · 加一个新板块    → 往 sections 数组插一项（顺序就是页面上下顺序）
-     · 改标题 / 文案   → 改这里的字符串
-     · 加常见问题      → 插 { type:'faq', id:'faq', title:'常见问题', items:[{q,a}] }
-     · 加一段提示      → 插 { type:'notice', id:'...', html:'...' }
-     items 为空的板块会自动不渲染，所以可以先把位置占好，内容回头再填。
 
-   ★ 这里只放「CMS 里没有的内容」。版本、体积、下载地址、详情图集、更新说明
-     仍然是 ../softwares.js 与 ../update/*.json 的唯一真身，不在本文件抄一份。
-     官方群号、赞助名单仍然只读 data/*.json，也不在这里抄。
 
-   ★ 用 const 全局变量而不是 JSON + fetch：跟主站 softwares.js 一个口径，
-     双击 file:// 打开也读得到（fetch 本地 json 会被 CORS 拦）。
-   ===================================================================== */
 
 const PVZ_SITE = {
 
-  /* ---------- 全站共用 ---------- */
+  
+
   common: {
     copyRight: '© 2026 All Projects Made by Dream　|　全部功能独立原创自研',
     footLinks: [
@@ -43,7 +28,8 @@ const PVZ_SITE = {
       empty: '暂无下载链接',
       sizeNote: '安装包大小：'
     },
-    /* 免责声明两套口径：免费个人版（Player / 启动器）与赞助工具（编辑器） */
+    
+
     legal: {
       free: {
         intro: '使用本软件即表示您已阅读、理解并同意以下条款',
@@ -74,7 +60,8 @@ const PVZ_SITE = {
     }
   },
 
-  /* ---------- 站点首页 ---------- */
+  
+
   home: {
     brand: { icon: '../logo/logo_20260629192807188.png', name: 'PVZ 系列', small: '植物大战僵尸 · 原创工具', href: 'index.html' },
     nav: [
@@ -88,7 +75,8 @@ const PVZ_SITE = {
       title: '神奇的道具，把<span class="hl">植物大战僵尸</span><br>玩成你自己的样子',
       desc: '这里是 Dream 站长做的 PVZ Player 系列工具，还有一片由支持者组成的花田。'
     },
-    /* 三条产品行：版本 / 体积 / 平台由 softwares.js 按 pid 现填，这里不写死 */
+    
+
     products: [
       {
         pid: 'P733', href: 'player.html', theme: 'green',
@@ -132,8 +120,8 @@ const PVZ_SITE = {
     copyright: '© 2026 Designed by <strong>Dream</strong>. All Rights Reserved.'
   },
 
-  /* ---------- 三个产品详情页 ----------
-     sections 数组 = 页面从上到下的顺序。每项的 id 就是导航锚点，别随便改（导航按它跳）。 */
+  
+
   products: {
 
     player: {
@@ -243,7 +231,8 @@ const PVZ_SITE = {
           type: 'download', id: 'download', title: '🚀 立即开始',
           desc: '下载 PvZ 关卡编辑器，开始设计你自己的关卡',
           note: '支持全部 Windows 系统 · 需要已安装植物大战僵尸原版 · 需 .NET 8 桌面运行时',
-          /* 编辑器是赞助工具，尾句跟另外两页不同；也不拿 description 末行覆盖这句手写说明 */
+          
+
           sizeNoteTail: '需 .NET 8 桌面运行时', descFromDescription: false
         }
       ]
@@ -290,8 +279,8 @@ const PVZ_SITE = {
     }
   },
 
-  /* ---------- 花田页 ----------
-     数据只从 data/patrons.json 与 data/groups.json 来，这里只放界面文案。 */
+  
+
   charge: {
     noData: '花田数据没加载到，稍后刷新看看。',
     noGroup: '官方群号还没同步，稍后刷新看看。',

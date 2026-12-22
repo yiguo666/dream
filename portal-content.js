@@ -1,11 +1,5 @@
-/* =====================================================================
-   Dream 产品门户 · 内容真身
-   ---------------------------------------------------------------------
-   ★ 页面文案只改这一份，不改 HTML 门牌。
-   ★ 版本 / 体积 / 平台 / 下载地址 / 更新说明 → softwares.js 唯一真身
-   ★ 套餐价格 / 权益 / 下单按钮 → promo.json 唯一真身
-   ★ 文案口径：只讲产品能力、规格参数与使用结果，不写创作过程与作者叙事。
-   ===================================================================== */
+﻿
+
 
 const PORTAL_SITE = {
 
@@ -52,7 +46,8 @@ const PORTAL_SITE = {
     }
   },
 
-  /* ---------------- 首页（产品门户） ---------------- */
+  
+
   home: {
     brand: { icon: 'logo/dream-mark-original.png', name: 'ream', small: '主页世界', word: true, href: 'index.html' },
     crumb: [ { label: '首页', href: 'index.html' }, { label: '我的空间' } ],
@@ -73,7 +68,7 @@ const PORTAL_SITE = {
         pid: '180003', href: 'dreamhelper.html', theme: 'purple',
         icon: 'logo/logo_20261130152922737.png', alt: '梦想助手',
         name: '梦想助手', cat: '造梦辅助工具 · 免费',
-        desc: '造梦 1 到 4 都能用，存档、装备、刷图一个软件全搞定，日常功能不要钱。',
+        desc: '造梦 1 到 6 都能用，造梦无双网页版也通用，存档、装备、刷图一个软件全搞定，日常功能完全免费。',
         tag: '主力产品', live: '全系列覆盖'
       },
       {
@@ -104,7 +99,8 @@ const PORTAL_SITE = {
     copyright: '© 2026 Dream 的空间. All Rights Reserved.'
   },
 
-  /* ---------------- 产品详情页 ---------------- */
+  
+
   products: {
 
     gamebox: {
@@ -156,17 +152,11 @@ const PORTAL_SITE = {
             }
           ]
         },
-        /* 本地游戏库板块暂行下架（2026-12-02 少主定）。
-           要恢复就把下面这段加回 sections 里，位置在 specs 之前；
-           数据本身还在 softwares.js，动这里不影响它。
+        
+
         {
-          type: 'library', id: 'games', title: '本地游戏库',
-          lead: '装好盒子再下游戏包，拖进去就能开；一款一个包，想玩哪个下哪个。',
-          limit: 8
-        },
-        */
-        {
-          /* 与梦想助手同序：能力 → 实拍 → 规格 → 套餐 → 更新 → 下载 */
+          
+
           type: 'specs', id: 'specs', title: '规格参数',
           rows: [
             { label: '当前版本', field: 'version', prefix: 'v' },
@@ -193,36 +183,36 @@ const PORTAL_SITE = {
       brand: { icon: 'logo/logo_20261130152922737.png', name: '梦想助手', href: 'index.html' },
       crumb: [ { label: '首页', href: 'index.html' }, { label: '梦想助手' } ],
       hero: {
-        badge: '造梦 1 到 4 · 日常免费', dot: true,
-        title: '造梦 1 到 4 都能用，<br><span class="hl-main">重复的事一键搞定</span>',
-        desc: '存档、装备、刷图一个软件管完 · 日常功能不收费',
+        badge: '造梦 1 到 6 + 造梦无双网页版 · 日常功能完全免费', dot: true,
+        title: '造梦 1 到 6 都能用，<br><span class="hl-main">重复的事一键搞定</span>',
+        desc: '存档、装备、刷图一个软件管完 · 日常功能完全免费',
         buttons: [
           { label: '⬇ 立即下载', href: '#download', primary: true },
           { label: '✨ 了解功能', href: '#features' }
         ]
       },
       stats: [
-        { value: '1 / 2 / 3 / 4', label: '造梦系列' },
+        { value: '1 / 2 / 3 / 4 / 5 / 6', label: '造梦系列' },
         { value: 'v2.6', label: '当前版本', from: 'version', prefix: '' },
         { value: '6 大板块', label: '10 个子页' },
-        { value: '日常免费', label: '打开即用' }
+        { value: '日常功能完全免费', label: '打开即用' }
       ],
       sections: [
         {
           type: 'features', id: 'features', title: '核心能力',
           items: [
-            { icon: '🎯', title: '1 到 4 全都能用', desc: '一个软件管完四代。' },
+            { icon: '🎯', title: '1 到 6 全都能用', desc: '一个软件管完六代，造梦无双网页版也通用。' },
             { icon: '💾', title: '存档编辑', desc: '属性、装备、道具、法宝全能改。' },
             { icon: '☁️', title: '存档不怕丢', desc: '自动备份，换电脑也能接着玩。' },
             { icon: '⚡', title: '造梦4 自动刷图', desc: '选好关卡交给它，你只管收东西。' },
-            { icon: '🆓', title: '日常功能免费', desc: '打开即用，不收费、不强制登录。' },
-            { icon: '🎫', title: '想要更多功能？', desc: '黑卡、编辑器这些随时能自己下单，用不用随你。' }
+            { icon: '🆓', title: '日常功能完全免费', desc: '打开即用，完全免费。' },
+            { icon: '🎫', title: '想要更多功能？', desc: '黑卡、编辑器这些随时能自己下单。' }
           ]
         },
         {
           type: 'showcase', id: 'gallery', title: '界面实拍',
-          /* 实拍只留三张：一张游戏内总览 + 编辑 / 挂机各一张。
-             装备、时装、存档的文字说明已在「核心能力」里，不再重复堆图。 */
+          
+
           lead: {
             img: 'shots/dreamhelper/07-panel.jpg',
             tag: '游戏内直连',
@@ -251,16 +241,16 @@ const PORTAL_SITE = {
             { label: '当前版本', field: 'version', prefix: 'v' },
             { label: '安装包体积', field: 'size' },
             { label: '运行环境', field: 'environment' },
-            { label: '覆盖版本', value: '造梦西游 1 / 2 / 3 / 4' },
+            { label: '覆盖版本', value: '造梦西游 1 / 2 / 3 / 4 / 5 / 6 · 造梦无双网页版' },
             { label: '功能有多少', value: '6 大块、10 个页面' },
-            { label: '收费吗', value: '日常功能免费，增值功能自愿买' }
+            { label: '收费吗', value: '日常功能完全免费，增值功能自愿买' }
           ]
         },
-        { type: 'promo', id: 'offer', title: '增值服务', filter: ['vip5', 'editor', 'keeper', 'zm4auto'], limit: 4 },
+        { type: 'promo', id: 'offer', title: '增值服务', filter: ['vip5', 'editor', 'keeper', 'zm4auto', 'steamwushuang'], limit: 5 },
         { type: 'release', id: 'release', title: '更新日志' },
         {
           type: 'download', id: 'download', title: '🚀 立即开始',
-          desc: '下载梦想助手，造梦 1 / 2 / 3 / 4 一起搞定',
+          desc: '下载梦想助手，造梦 1 - 6 和造梦无双网页版一起搞定',
           note: '支持全部 Windows 系统 · 日常功能完全免费 · 增值服务自愿',
           sizeNoteTail: '日常功能完全免费'
         }
@@ -268,7 +258,8 @@ const PORTAL_SITE = {
     }
   },
 
-  /* ---------------- 超值专区页 ---------------- */
+  
+
   promo: {
     brand: { icon: 'logo/dream-mark-original.png', name: 'ream', small: '主页世界', word: true, href: 'index.html' },
     crumb: [ { label: '首页', href: 'index.html' }, { label: '超值专区' } ],

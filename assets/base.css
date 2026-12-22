@@ -1,31 +1,11 @@
-/* ==========================================================================
-   Dream · 全站基线样式（base.css）
-   --------------------------------------------------------------------------
-   定位：这是整站的"地基"。所有页面（index / shopindex / tail / projects/*）
-        都应最先引入本文件，再引入各自的局部样式。
-   原则：同构不同色 —— 结构、字体、间距、圆角、阴影、动效、栅格全站统一，
-        只放开 --accent 一个令牌让产品页有个性。
-   约束：本文件只提供"令牌 + 基础重置 + 通用骨架组件"，
-        不写任何页面专属的东西，避免把 base 写成大杂烩。
-   引入顺序：base.css → detail.css（详情页） → 页内 <style>
-   ========================================================================== */
 
-/* ==========================================================================
-   1. 设计令牌（Design Tokens）
-   ==========================================================================
-   命名约定：
-     --brand-*    站点主色，永不随产品变（导航/页脚/全局按钮用它）
-     --accent-*   强调色，唯一允许按产品变化的家族
-     --ink-*      文字色阶（深 → 浅）
-     --bg-*       页面底色
-     --space-*    间距阶（4 的倍数）
-     --fs-*       字号阶
-     --radius-*   圆角阶
-     --shadow-*   阴影
-     --ease-*     动效曲线
-   ========================================================================== */
+
+
+
+
 :root {
-    /* ---------- 主色（站点身份，全站统一） ---------- */
+    
+
     --brand-blue: #4A90E2;
     --brand-blue-bright: #5BA0F5;
     --brand-blue-light: #7BB8F5;
@@ -33,17 +13,18 @@
     --brand-blue-pale: rgba(74, 144, 226, 0.08);
     --brand-blue-line: rgba(74, 144, 226, 0.15);
 
-    /* ---------- 强调色（唯一可变令牌；默认回落站点蓝） ---------- */
+    
+
     --accent: var(--brand-blue);
     --accent-bright: var(--brand-blue-bright);
     --accent-dark: var(--brand-blue-dark);
     --accent-pale: var(--brand-blue-pale);
     --accent-line: var(--brand-blue-line);
 
-    /* ---------- 文字色阶 ---------- */
-    /* --ink-deep：比 --ink 更深一档，只给"巨大标题"用。
-       原因：大字号笔画粗、视觉重量大，用 --ink 会显得发灰；
-            再深一档才能压住画面，形成封面应有的分量感。 */
+    
+
+    
+
     --ink-deep: #0F1B33;
 
     --ink: #1A2A4A;
@@ -52,18 +33,21 @@
     --ink-faint: #7A8AA8;
     --ink-ghost: #94A3B8;
 
-    /* ---------- 页面底色 ---------- */
+    
+
     --bg-start: #F8FAFF;
     --bg-end: #F0F5FF;
 
-    /* ---------- 面（玻璃拟态） ---------- */
+    
+
     --glass: rgba(255, 255, 255, 0.75);
     --glass-strong: rgba(255, 255, 255, 0.92);
     --glass-weak: rgba(255, 255, 255, 0.40);
     --line-soft: rgba(74, 144, 226, 0.06);
     --line-base: rgba(74, 144, 226, 0.10);
 
-    /* ---------- 间距阶（4 的倍数） ---------- */
+    
+
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
@@ -74,7 +58,8 @@
     --space-10: 40px;
     --space-12: 48px;
 
-    /* ---------- 字号阶 ---------- */
+    
+
     --fs-xs: 0.70rem;
     --fs-sm: 0.80rem;
     --fs-base: 0.92rem;
@@ -83,7 +68,8 @@
     --fs-xl: 1.50rem;
     --fs-2xl: 2.00rem;
 
-    /* ---------- 圆角阶 ---------- */
+    
+
     --radius-xs: 6px;
     --radius-sm: 10px;
     --radius: 16px;
@@ -91,51 +77,47 @@
     --radius-pill: 30px;
     --radius-full: 50%;
 
-    /* ---------- 阴影 ---------- */
+    
+
     --shadow-soft: rgba(74, 144, 226, 0.06);
     --shadow-hover: rgba(74, 144, 226, 0.14);
     --shadow-lift: 0 8px 36px var(--shadow-hover);
 
-    /* ---------- 卡片材质（2026-11-02 加） ----------
-       为什么单独抽三个令牌：全站大卡（首页主推/PVZ/内容墙、工坊页内容卡）
-       要的是同一种"厚度"——面渐变 + 顶边内高光 + 两级投影。
-       写死颜色的话，深色主题得给每条规则再补一份；抽成令牌只换四个值。
-       命名：--card-top/bottom 是面，--card-rim 是内高光，--lift-1/2 是常态/悬停投影。 */
+    
+
     --card-top:    rgba(255, 255, 255, 0.96);
     --card-bottom: rgba(243, 248, 255, 0.92);
     --card-rim:    rgba(255, 255, 255, 0.92);
     --lift-1: 0 1px 2px rgba(31, 58, 110, 0.05), 0 10px 22px -14px rgba(31, 58, 110, 0.22);
     --lift-2: 0 2px 6px rgba(31, 58, 110, 0.06), 0 28px 50px -24px rgba(31, 58, 110, 0.34);
 
-    /* 渐变为按钮/进度条兜底：data-skin="now" 没有单独定义，缺了会变成透明 */
+    
+
     --grad-accent: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
 
-    /* ---------- 动效曲线 ---------- */
+    
+
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --dur-fast: 0.2s;
     --dur-base: 0.35s;
     --dur-slow: 0.5s;
 
-    /* ---------- 版心 ----------
-       1080 = PVZ 子站的 --pz-max。全站只留这一把尺子：
-       顶栏 logo 左边缘 = (容器宽 − 1080) / 2，正文再往里 24px。 */
+    
+
     --content-max: 1080px;
     --content-wide: 1240px;
 
-    /* ---------- 字体栈 ---------- */
+    
+
     --font-sans: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Segoe UI',
                  Roboto, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     --font-serif: Georgia, 'Times New Roman', serif;
     --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
-/* ==========================================================================
-   2. 强调色变体（同构不同色）
-   ==========================================================================
-   用法：<body class="product-theme" data-accent="green">
-   不写 data-accent 即使用站点蓝。
-   ========================================================================== */
+
+
 .product-theme[data-accent="blue"] {
     --accent: #4A90E2;
     --accent-bright: #5BA0F5;
@@ -168,15 +150,8 @@
     --accent-line: rgba(255, 179, 0, 0.20);
 }
 
-/* ==========================================================================
-   3. 基础重置
-   ==========================================================================
-   注意：这里只做"安全"的重置 —— 不设 body 的 overflow-x: hidden！
-   position: sticky 要求所有祖先的 overflow 都是 visible，
-   在 body 上写 overflow-x: hidden 会让所有吸顶导航失效。
-   若某页确实需要裁剪横向溢出，请写在 html 上（html { overflow-x: hidden }），
-   且务必确认吸顶仍然工作。
-   ========================================================================== */
+
+
 *,
 *::before,
 *::after {
@@ -213,19 +188,11 @@ button {
     cursor: pointer;
 }
 
-/* ==========================================================================
-   4. 通用骨架组件（.dw-* 前缀）
-   ==========================================================================
-   所有页面共用同一套结构与 class 名，颜色一律走 var(--accent-*)，
-   于是"同构不同色"自动成立。
-   ========================================================================== */
 
-/* ---------- 4.1 顶部导航 ----------
-   排布与 PVZ 子站同一把尺子（实测 1440 宽下两者都是 logo 左=180、导航高=61）：
-   左右内边距 = (nav 宽 − 1080) / 2（用 100% 不用 100vw：vw 含滚动条会多算 7.5px），
-   所以 logo 左边缘正好压在版心左边缘上，
-   正文再往里 24px（PVZ 的 .pz-sec 也是这么留的）。
-   左侧：D 徽标 + ream + 「主页世界」；紧邻面包屑；最右一枚外部链接。 */
+
+
+
+
 .dw-nav {
     position: sticky;
     top: 0;
@@ -256,8 +223,8 @@ button {
     animation: dw-brand-in .55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* 徽标 = 图标本身就是那个 D（圆角方块，图里自带圆角），后面只接 ream。
-   读起来是 D + ream = Dream，屏幕上不再出现第二个 D。 */
+
+
 .dw-nav__logo {
     width: 34px;
     height: 34px;
@@ -270,7 +237,8 @@ button {
                 box-shadow .4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 小写 ream：与前面的 D 拼成一个词，所以字重、字距都按单词排 */
+
+
 .dw-nav__name {
     text-transform: lowercase;
     background: linear-gradient(180deg, var(--accent-dark) 0%, var(--accent-dark) 100%);
@@ -281,7 +249,8 @@ button {
     animation: dw-brand-in .6s cubic-bezier(0.22, 1, 0.36, 1) .08s both;
 }
 
-/* 「主页世界」：PVZ 也是紧贴品牌名的一小段灰字，不加竖线 */
+
+
 .dw-nav__brand small {
     font-size: 0.76rem;
     font-weight: 500;
@@ -291,13 +260,15 @@ button {
     animation: dw-brand-in .65s cubic-bezier(0.22, 1, 0.36, 1) .16s both;
 }
 
-/* hover / 键盘 focus 时徽标与名字联动 */
+
+
 .dw-nav__brand:hover .dw-nav__logo,
 .dw-nav__brand:focus-visible .dw-nav__logo {
     transform: translateX(2px) rotate(-3deg) scale(1.06);
     box-shadow:
         0 4px 14px rgba(74, 144, 226, .32),
-        6px 0 14px -2px rgba(74, 144, 226, .45);           /* 右侧"色彩桥"：D 色域渗到名字区域 */
+        6px 0 14px -2px rgba(74, 144, 226, .45);           
+
 }
 
 .dw-nav__brand:hover .dw-nav__name,
@@ -305,16 +276,17 @@ button {
     filter: brightness(1.1) saturate(1.05);
 }
 
-/* 首次进入：水平轻滑入（错峰） */
-/* 入场只做淡入 + 轻微下浮。原来是从 translateX(-8px) 滑进来，
-   动画没跑完时 logo 会比版心左边缘偏左 8px —— 顶栏是要严格对齐的位置，
-   不给它任何横向位移。 */
+
+
+
+
 @keyframes dw-brand-in {
     from { opacity: 0; transform: translateY(4px); }
     to   { opacity: 1; transform: none; }
 }
 
-/* 减动效用户：进入动画 + 交互过渡全部关掉 */
+
+
 @media (prefers-reduced-motion: reduce) {
     .dw-nav__brand,
     .dw-nav__name,
@@ -339,7 +311,8 @@ button {
     }
 }
 
-/* 最右的外链（超值专区）：PVZ 的 is-away 写法，细边胶囊，不与站内链接抢视觉 */
+
+
 .dw-nav__away {
     margin-left: auto;
     flex: none;
@@ -399,10 +372,8 @@ button {
     width: 100%;
 }
 
-/* ---------- 4.1.1 两页站：分段切换 ----------
-   只剩「名片 / 原创工坊」两个页面后，顶部那排不再承担"多栏目导航"，
-   它退化成一次视图切换。所以把它做成一个带描边的控件（分段器），
-   而不是"缺了两个标签的导航条" —— 视觉上读作一整体，就不会显得残缺。 */
+
+
 .dw-seg {
     display: inline-flex;
     align-items: center;
@@ -441,7 +412,8 @@ button {
     .dw-seg__i { padding: 4px 11px; font-size: 0.79rem; }
 }
 
-/* ---------- 4.2 版心 ---------- */
+
+
 .dw-container {
     max-width: var(--content-max);
     margin: 0 auto;
@@ -452,7 +424,8 @@ button {
     max-width: var(--content-wide);
 }
 
-/* ---------- 4.3 区块标题 ---------- */
+
+
 .dw-section-title {
     display: flex;
     align-items: center;
@@ -469,7 +442,8 @@ button {
     margin-bottom: var(--space-6);
 }
 
-/* ---------- 4.4 卡片 ---------- */
+
+
 .dw-card {
     position: relative;
     background: var(--glass);
@@ -489,7 +463,8 @@ button {
     border-color: var(--accent-line);
 }
 
-/* ---------- 4.5 网格 ---------- */
+
+
 .dw-grid {
     display: grid;
     gap: var(--space-4);
@@ -499,7 +474,8 @@ button {
 .dw-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .dw-grid--4 { grid-template-columns: repeat(4, 1fr); }
 
-/* ---------- 4.6 按钮 ---------- */
+
+
 .dw-btn {
     display: inline-flex;
     align-items: center;
@@ -534,7 +510,8 @@ button {
     color: var(--accent-dark);
 }
 
-/* ---------- 4.7 徽标 ---------- */
+
+
 .dw-badge {
     display: inline-flex;
     align-items: center;
@@ -547,7 +524,8 @@ button {
     white-space: nowrap;
 }
 
-/* ---------- 4.8 页脚 ---------- */
+
+
 .dw-footer {
     position: relative;
     text-align: center;
@@ -566,7 +544,8 @@ button {
     color: var(--accent-dark);
 }
 
-/* 页脚顶部渐变线：用 ::before 压在 1px 实线边框上 */
+
+
 .dw-footer::before {
     content: '';
     position: absolute;
@@ -578,7 +557,8 @@ button {
                 rgba(0, 0, 0, 0), var(--accent) 22%, var(--accent-line) 58%, rgba(0, 0, 0, 0));
 }
 
-/* 版权行 */
+
+
 .dw-footer__cr {
     margin: var(--space-3) 0 0;
     font-size: var(--fs-sm);
@@ -588,9 +568,8 @@ button {
     color: var(--ink-soft);
 }
 
-/* 友情链接（由 softwares.js 的 friendLinks 动态填充）
-   数字与 PVZ / 产品页的 .pz-friends 对齐：12px 字、3px 12px 内边距、胶囊 999px。
-   友链是并列的品牌名，不加 ↗（箭头只留给"下载 / 下单"这类动作型外链）。 */
+
+
 .friends {
     display: flex;
     flex-wrap: wrap;
@@ -620,7 +599,8 @@ button {
     letter-spacing: .08em;
 }
 
-/* ---------- 4.9 占位/空态 ---------- */
+
+
 .dw-empty {
     padding: var(--space-8) var(--space-5);
     text-align: center;
@@ -628,12 +608,8 @@ button {
     font-size: var(--fs-sm);
 }
 
-/* ==========================================================================
-   5. 响应式（三档）
-   ==========================================================================
-   768px：导航收窄、多列栅格降为 1-2 列
-   480px：导航链接换行、全部降为 1 列
-   ========================================================================== */
+
+
 @media (max-width: 768px) {
     .dw-nav {
         padding: 10px var(--space-4);
@@ -641,7 +617,8 @@ button {
     }
     .dw-nav__brand { font-size: 1.55rem; gap: 5px; }
     .dw-nav__logo { width: 26px; height: 26px; border-radius: 7px; }
-    /* PVZ 窄屏也是先把「归属」那截小字藏掉，只留 logo + 名字 */
+    
+
     .dw-nav__brand small { display: none; }
     .dw-nav__links { gap: var(--space-4); font-size: 0.85rem; }
     .dw-container { padding: 0 var(--space-4); }
@@ -651,7 +628,8 @@ button {
 }
 
 @media (max-width: 480px) {
-    /* 面包屑只留当前这一节，斜杠一起去掉，避免小屏挤成两行 */
+    
+
     .dw-crumb__sep,
     .dw-crumb__i:not(.is-cur) { display: none; }
     .dw-nav__away { padding: 5px 10px; font-size: 0.72rem; }
@@ -665,9 +643,8 @@ button {
     .dw-grid--4 { grid-template-columns: 1fr; }
 }
 
-/* ==========================================================================
-   6. 无障碍：尊重"减少动效"系统偏好
-   ========================================================================== */
+
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

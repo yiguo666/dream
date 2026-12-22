@@ -1,13 +1,5 @@
-/* =====================================================================
-   Dream 产品门户 · 行为真身
-   ---------------------------------------------------------------------
-   ★ 数据出处（一个都不新增、一个都不改）：
-       版本 / 体积 / 平台 / 下载地址 / 详情图集 / 更新说明 → softwares.js
-       套餐价格 / 权益 / 下单链接 / 下单步骤           → promo.json
-       页面文案                                     → portal-content.js
-     file:// 下 fetch 本地 json 会被 CORS 拦，promo 有中性兜底。
-   ★ 门牌只声明 data-page：home / gamebox / dreamhelper / promo。
-   ===================================================================== */
+
+
 (function () {
   'use strict';
 
@@ -16,8 +8,8 @@
   if (!S || !app) return;
 
   var page = document.body.getAttribute('data-page') || 'home';
-  /* 嵌入模式：内容作为 index 的第 2 页渲染，顶栏与页脚沿用 index 的旧版外壳，
-     这里只产出正文，不重复渲染 pz-nav / pz-footer。 */
+  
+
   var EMBED = document.body.hasAttribute('data-portal-embed');
   var C = S.common;
   var D = C.download;
@@ -27,7 +19,8 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  /* 卡面摘要：跳过「更新说明：」这类纯标签行，取第一句真正的内容 */
+  
+
   function leadText(s) {
     var lines = String(s || '').split(/\r?\n/);
     for (var i = 0; i < lines.length; i++) {
@@ -38,8 +31,8 @@
     }
     return '';
   }
-  /* 长句截断：优先在逗号 / 句号 / 分号处断开，实在没有标点才硬切，
-     免得出现「…程序会自…」这种断在词中间的结果 */
+  
+
   function clipText(s, n) {
     s = String(s || '').trim();
     if (s.length <= n) return s;
@@ -49,17 +42,16 @@
     if (cut > n * 0.5) head = head.slice(0, cut);
     return head.replace(/[，,。、；;]$/, '') + '…';
   }
-  /* 卡片封面：优先用详情里的第一张实拍，没有再退回方 logo。
-     文件名里有 ] } $ 这类字符，交给 encodeURI 处理，别让浏览器当成路径分隔。 */
+  
+
   function coverOf(p) {
     var shots = String(p.detailImages || '').split(',')
       .map(function (s) { return s.trim(); }).filter(Boolean);
     var src = shots[0] || String(p.mainImage || '').trim();
     return src ? encodeURI(src) : '';
   }
-  /* 卡片摘要：要的是「简介」，不是「更新日志」。
-     description 常是「更新说明 + 1. 2. 3. 条目 + 空行 + 真简介」，
-     直接取首行会拿到「1.新增扭蛋机功能…」，所以编号条目和与产品名重复的行都要跳过。 */
+  
+
   function shortDesc(p) {
     var lines = String(p.description || '').split(/\r?\n/);
     var nm = String(p.name || '').replace(/\s/g, '');
@@ -76,10 +68,8 @@
   function productList() {
     return (typeof ALL_SOFTWARES !== 'undefined' && ALL_SOFTWARES && ALL_SOFTWARES.products) || [];
   }
-  /* 在册 ≠ 在售：softwares.js 里带 offline:true 的条目是「暂时下架」——
-     数据一条不删（CMS 还能照常管、随时改回 false 就上架），只是不再出现在任何列表里。
-     ★ 只给列表用；byId / 版本号读取仍走 productList()，
-       免得下架产品的旧书签、外链一打开就整页空掉。 */
+  
+
   function visibleList() {
     return productList().filter(function (p) { return p && !p.offline; });
   }
@@ -88,10 +78,8 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === pid) return list[i];
     return null;
   }
-  /* 左手边那行「v1.0 · 超多网页小游戏」：
-     版本号一律实时读工具矩阵（softwares.js 里同 pid 的 version），
-     所以工具矩阵改了版本，首页这里立刻跟着变，不用再来改文案。
-     文案里如果自己带了版本前缀（老数据），先剥掉，免得写出「v1.6.7 · v1.0 · ...」。 */
+  
+
   function liveOf(card) {
     var txt = String((card && card.live) || '').replace(/^\s*v?\d+(?:\.\d+)*\s*[·・]\s*/i, '').trim();
     var p = card && card.pid ? byId(card.pid) : null;
@@ -118,9 +106,8 @@
       .catch(function () { return null; });
   }
 
-  /* 跨页跳转默认开新标签，主页标签始终留着；但「回首页」类的链接必须就地返回——
-     brand logo / 面包屑首页 / hero 的「返回首页」都指向 index.html，开新窗口等于让用户手里
-     攥着两个主页，所以 index.html（含 #锚点）一律不加 target。 */
+  
+
   function pageAttrs(href) {
     href = String(href || '').trim();
     if (!href || /^(#|mailto:|tel:)/i.test(href)) return '';
@@ -129,9 +116,8 @@
     return ' target="_blank" rel="noopener noreferrer"';
   }
 
-  /* ---------------- 外壳 ----------------
-     PVZ 式顶栏：左 logo + 产品名，右侧页内导航；不堆面包屑、不堆碎标签、不带昼夜开关。
-     传 links 就走这套精简布局；不传则回退旧面包屑（嵌入首页产品区时用）。 */
+  
+
   function navHtml(brand, crumb, links) {
     var brandHtml =
       '<a class="pz-nav__brand' + (brand.word ? ' pz-nav__brand--word' : '') + '" href="' + esc(brand.href || 'index.html') + '"' + pageAttrs(brand.href) + '>' +
@@ -189,7 +175,8 @@
       '</div></div>';
   }
 
-  /* ---------------- 首页 ---------------- */
+  
+
   function homeHtml() {
     var H = S.home;
     var slides = H.products.map(function (p, i) {
@@ -242,9 +229,8 @@
       (O.btn ? '<p style="text-align:center;margin-top:24px"><a class="pz-btn" href="' + esc(O.href) + '"' + pageAttrs(O.href) + '>' + esc(O.btn) + '</a></p>' : '') +
       '</section>';
 
-    /* 第 2 页在 index 里是「下一屏」，不是子页面：
-       不放「返回主页世界」那种回退链接（顶栏点 Dream 或面包屑的首页就回去了），
-       少了这一行，翻过去才像是同一个站的下一屏。 */
+    
+
     return (EMBED ? '' : navHtml(H.brand, H.crumb)) +
       '<header class="pz-hero pz-hero--home">' +
         '<span class="pz-hero__badge">' + H.hero.badge + '</span>' +
@@ -294,7 +280,8 @@
     }
   }
 
-  /* ---------------- 详情页：章节 ---------------- */
+  
+
   function secHead(sec, idx) {
     return '<div class="pz-sec__head">' +
       '<span class="pz-sec__no">' + String(idx + 1).padStart(2, '0') + ' /</span>' +
@@ -332,10 +319,8 @@
       (sec.lead ? showFigure(sec.lead, 'pz-show--lead') : '') + list + '</div>';
   }
 
-  /* ---------------- 本地游戏库（畅玩游戏盒的 Games 目录） ----------------
-     资源大厅那页下架后，这批小游戏改挂到游戏盒详情页。
-     卡片照客户端大厅那套来：封面 + 名字 + 版本/体积 + 下载 —— 不分分类、不做筛选，
-     只有「哪几款、多大、点进去下」。数据仍然只有 softwares.js 一处。 */
+  
+
   var LIB_CAT = '🎮 经典游戏';
 
   function libCard(p) {
@@ -345,7 +330,8 @@
     var meta = [];
     if (p.version) meta.push('v' + String(p.version).replace(/^v/i, ''));
     if (p.size) meta.push(p.size);
-    /* 没有封面时不留白框：用名字首字做一块渐变牌，整排看起来还是齐的 */
+    
+
     var initial = String(p.name || '?').replace(/\s/g, '').charAt(0);
     return '<a class="pz-game" href="' + href + '"' + pageAttrs(href) + '>' +
       '<span class="pz-game__shot">' +
@@ -363,16 +349,14 @@
 
   function libraryHtml(sec) {
     var all = visibleList().filter(function (p) { return p.category === LIB_CAT; });
-    /* 库里一款都没有时整段不渲染 —— 与其挂一块「敬请期待」的空板，不如不占位置 */
+    
+
     if (!all.length) return '';
-    /* 详情页只摆两排（桌面 4 列 × 2）。多出来的不在这儿铺开，全部走下面的完整库，
-       那儿有搜索框，比在这儿往下滚十几屏好找。CSS 里另有断点裁行，保证窄屏也是两排。 */
+    
+
     var shown = (sec.limit > 0) ? all.slice(0, sec.limit) : all;
     return (sec.lead ? '<p class="pz-lib__lead">' + esc(sec.lead) + '</p>' : '') +
-      '<div class="pz-lib">' + shown.map(libCard).join('') + '</div>' +
-      /* 报的是库里总款数，不是这两排的款数 —— 不然点进去发现「不止 8 款」会觉得骗人 */
-      '<p class="pz-lib__more"><a href="gamelib.html"' + pageAttrs('gamelib.html') + '>' +
-        '打开完整游戏库（' + all.length + ' 款） →</a></p>';
+      '<div class="pz-lib">' + shown.map(libCard).join('') + '</div>';
   }
 
   function sectionHtml(sec, idx) {
@@ -410,7 +394,8 @@
         break;
       case 'library':
         body = libraryHtml(sec);
-        if (!body) return '';   /* 空库不渲染，连标题一起收掉 */
+        if (!body) return '';   
+
         break;
       case 'notice':
         body = '<div class="pz-notice">' + sec.html + '</div>';
@@ -441,7 +426,8 @@
       shotHtml = '<div class="pz-hero__mark" aria-hidden="true"><span class="pz-hero__disc">' +
         '<img src="' + esc(cfg.brand.icon) + '" alt=""></span></div>';
     }
-    /* 顶栏承载页内导航（抄 PVZ），首屏不再堆目录条 */
+    
+
     var hasGames = productList().some(function (p) { return p.category === LIB_CAT; });
     var navLinks = (cfg.sections || []).filter(function (s) {
       if (s.type === 'library') return hasGames;
@@ -556,16 +542,19 @@
     }
   }
 
-  /* ---------------- 套餐（promo.json） ---------------- */
+  
+
   function promoCard(item) {
-    /* 卡片只露价格 + 3 条核心权益；其余权益与长备注收进 details，保持同排等高。 */
+    
+
     var isFree = /免费/.test(item.price || '');
     var priceHtml = '';
     if (item.price) {
       priceHtml = '<div class="pt-price' + (isFree ? ' pt-price--free' : '') + '">' +
         '<span class="pt-price__now">' + esc(item.price) + '</span>' +
         (item.oldPrice ? '<s>' + esc(item.oldPrice) + '</s>' : '') +
-        (item.pricePill ? '<span class="pt-price__pill">' + esc(item.pricePill) + '</span>' : '') + '</div>';
+        (item.pricePill ? '<span class="pt-price__pill">' + esc(item.pricePill) + '</span>' : '') +
+      (item.priceNote ? '<span class="pt-price__note">' + esc(item.priceNote) + '</span>' : '') + '</div>';
     }
     var li = function (b) { return '<li>' + esc(b) + '</li>'; };
     var all = item.bullets || item.perks || [];
@@ -578,7 +567,8 @@
         '<div class="pt-offer__more-body">' + extra + '</div></details>';
     }
     var isUrl = item.action === 'url' && item.actionArg;
-    /* 外链一律新标签 + ↗；站内跳转保持当前标签 */
+    
+
     var cta = isUrl
       ? '<a class="pz-btn pz-btn--primary pz-btn--sm" href="' + esc(item.actionArg) + '" target="_blank" rel="noopener noreferrer">' + esc(item.cta || '自助下单') + ' ↗</a>'
       : '<button class="pz-btn pz-btn--primary pz-btn--sm" type="button" data-status="' + esc(item.status || '') + '">' + esc(item.cta || '了解详情') + '</button>';
@@ -624,14 +614,15 @@
 
   function loadPromo() {
     fetchJson('promo.json').then(function (data) {
-      // 在线取 promo.json；本地双击（file://）被浏览器拦时用 promo-data.js 的同一份数据兜底
+      
       if (data) fillPromo(data);
       else if (window.PROMO_DATA) fillPromo(window.PROMO_DATA);
       else fillPromo({ items: [] });
     });
   }
 
-  /* ---------------- 主推轮播 ---------------- */
+  
+
   function bindCarousel() {
     var stage = $('ptStage');
     var track = $('ptTrack');
@@ -668,7 +659,8 @@
     play();
   }
 
-  /* ---------------- 交互 ---------------- */
+  
+
   function lightboxHtml() {
     return '<div class="pz-lightbox" id="pzLightbox" role="dialog" aria-modal="true" aria-label="界面截图预览">' +
       '<button class="pz-lightbox__close" id="pzLightboxClose" type="button" aria-label="关闭">✕</button>' +
@@ -715,7 +707,8 @@
     }
     var top = $('toTop');
     if (top) {
-      /* 进度环：0 在顶、100 到底，写进 --p 给 .pz-totop::before 的 conic-gradient 用 */
+      
+
       var ring = function () {
         var doc = document.documentElement;
         var max = doc.scrollHeight - window.innerHeight;
@@ -730,9 +723,8 @@
     }
   }
 
-  /* ---------------- 通用资源详情页（tail.html?id=…）----------------
-     旧版 912 行独立页退役：按 ?id= 取 softwares.js 的产品，动态拼一份
-     与 gamebox / dreamhelper 同构的 cfg，复用同一套六段骨架与渲染器。 */
+  
+
   function tailCfg() {
     var id = '';
     try { id = new URLSearchParams(window.location.search).get('id') || ''; } catch (e) {}
@@ -740,8 +732,8 @@
     if (!p) return null;
     var name = p.name || '未命名资源';
     var cat = String(p.category || '').trim() || '实用工具';
-    /* 首屏副标题：优先「简介」，没有简介才退回更新日志（原来固定取更新日志，
-       于是详情页第一句永远是「1.新增扭蛋机功能…」）；过长时从标点处断开，不割词 */
+    
+
     var desc = clipText(shortDesc(p) || leadText(p.description), 64) || '下载下来就能用，不用另外装东西。';
     var logo = (p.mainImage && p.mainImage.trim()) ? p.mainImage.trim() : 'logo/default.png';
     return {
@@ -783,7 +775,8 @@
     };
   }
 
-  /* ---------------- 启动 ---------------- */
+  
+
   if (page === 'home') {
     app.innerHTML = homeHtml();
     fillHome();

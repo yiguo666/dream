@@ -1,22 +1,5 @@
-/* =====================================================================
-   PVZ 系列 · 行为真身
-   ---------------------------------------------------------------------
-   ★ 五个页面共用这一份。旧版三详情页各自内联了一份约 16 KB 的主脚本
-     （只差 PRODUCT_ID），页脚友链 / 回到顶部也各抄一遍，全部收敛到这里。
 
-   ★ 数据出处（一个都不新增、一个都不改）：
-       版本 / 体积 / 平台 / 下载地址 / 详情图集 / 更新说明 → ../softwares.js
-       最新更新日期与一句话                              → ../update/{pid}.json
-       官方群号 / 赞助名单                                → data/*.json
-       页面文案                                          → content.js
-     file:// 下 fetch 本地 json 会被 CORS 拦，所以所有 fetch 都带兜底：
-     读不到就保持中性文案，绝不硬写数字，也不让页面空掉。
-     content.js / softwares.js 是普通 <script>，file:// 一定读得到。
 
-   ★ 门牌只负责声明 data-page，本文件按它决定渲染哪一套：
-       home / player / editor / launcher → 本文件全权渲染
-       charge                           → 本文件不插手，由 charge.js 管（它有自己的搜索与滚动名单）
-   ===================================================================== */
 (function () {
   'use strict';
 
@@ -25,13 +8,14 @@
   if (!S || !app) return;
 
   var page = document.body.getAttribute('data-page') || '';
-  if (page === 'charge') return;             // 花田页自管
+  if (page === 'charge') return;             
 
   var C = S.common;
   var V = C.viewer;
   var D = C.download;
 
-  /* ---------------- 小工具 ---------------- */
+  
+
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -40,7 +24,7 @@
   function abs(src) {
     if (!src) return '';
     if (/^(https?:)?\/\//.test(src) || src.charAt(0) === '/') return src;
-    return '../' + src;                     // softwares.js 里的路径是相对主站根的
+    return '../' + src;                     
   }
   function shortName(src) {
     var s = String(src || '');
@@ -108,7 +92,8 @@
   }
   function $(id) { return document.getElementById(id); }
 
-  /* ---------------- 外壳：导航 / 页脚 / 弹层 ---------------- */
+  
+
   function navHtml(brand, nav) {
     return '<nav class="pz-nav">' +
       '<a class="pz-nav__brand" href="' + esc(brand.href || 'index.html') + '">' +
@@ -140,7 +125,8 @@
     '</footer>';
   }
 
-  /* 免责声明弹窗：内容按页面口径（free / sponsor）注入 */
+  
+
   function disclaimerHtml() {
     var cfg = S.products[page];
     var legal = cfg ? C.legal[cfg.legal] : C.legal.free;
@@ -178,7 +164,8 @@
       '<path d="M12 19V5M5 12l7-7 7 7"/></svg></button>';
   }
 
-  /* ---------------- 首页 ---------------- */
+  
+
   function homeHtml() {
     var H = S.home;
     var rowsHtml = H.products.map(function (p) {
@@ -248,14 +235,15 @@
         set('env', envOf(p));
       }
       fetchJson('../update/' + pid + '.json').then(function (u) {
-        if (!u) return;                          // file:// 下读不到 → 保留中性文案
+        if (!u) return;                          
         var txt = [mmdd(u.updateDate), leadLine(u.note)].filter(Boolean).join(' · ');
         var el = row.querySelector('.live-txt');
         if (el && txt) el.textContent = txt;
       });
     });
 
-    /* 页脚群号：唯一出处仍是 data/groups.json，不在这里抄号码 */
+    
+
     fetchJson('data/groups.json').then(function (d) {
       var groups = ((d && d.groups) || [])
         .filter(function (g) { return (g.status || 'active') !== 'closed'; })
@@ -279,7 +267,8 @@
     });
   }
 
-  /* ---------------- 详情页：章节渲染器 ---------------- */
+  
+
   function secHead(sec, idx) {
     return '<div class="pz-sec__head">' +
       '<span class="pz-sec__no">' + String(idx).padStart(2, '0') + ' /</span>' +
@@ -352,9 +341,10 @@
         body = '<div class="pz-notice">' + sec.html + '</div>';
         break;
       default:
-        return '';                              // 认不出的类型直接跳过，不渲染空壳
+        return '';                              
     }
-    /* 空 items 的板块自动不渲染 —— 方便先把位置占好，内容回头再填 */
+    
+
     if ((sec.type === 'features' || sec.type === 'faq') && !(sec.items || []).length) return '';
     return '<section class="pz-sec" id="' + esc(sec.id || ('sec' + idx)) + '">' +
       secHead(sec, idx) + body + '</section>';
@@ -382,12 +372,14 @@
       footerHtml() + disclaimerHtml() + lightboxHtml() + totopHtml();
   }
 
-  /* ---------------- 详情页数据填充 ---------------- */
+  
+
   function fillProduct(cfg) {
     var p = byId(cfg.pid);
     if (!p) { console.warn('[PVZ] 产品库里没找到 ' + cfg.pid); return; }
 
-    /* 事实条。prefix 由内容数据位决定：旧版 Player / 编辑器不带 v，启动器带 v。 */
+    
+
     cfg.stats.forEach(function (s, i) {
       if (!s.from) return;
       var el = document.querySelector('[data-stat="' + i + '"]');
@@ -398,7 +390,8 @@
       if (el && v) el.textContent = v;
     });
 
-    /* 更新日志：照旧从 description 按行渲染，空则整段隐藏 */
+    
+
     var log = String(p.description || '').trim();
     var releaseSec = $('release');
     var card = $('releaseCard');
@@ -413,21 +406,23 @@
           var t = line.replace(/^\s*[-·]\s*/, '').trim();
           if (!t) return;
           var li = document.createElement('li');
-          li.textContent = t;                  // 来自 CMS，用 textContent 不解释 HTML
+          li.textContent = t;                  
           ul.appendChild(li);
         });
         if (ul.children.length) card.appendChild(ul);
       }
     }
 
-    /* 详情图集 */
+    
+
     var images = String(p.detailImages || '').split(/[,，]/)
       .map(function (x) { return x.trim(); }).filter(Boolean).map(abs);
     var title = $('previewTitle');
     if (title) title.textContent = (p.name || '') + ' - 界面展示（' + images.length + ' 张）';
     setupViewer(images, p.name || 'PVZ');
 
-    /* 下载按钮 */
+    
+
     var urls = String(p.resourcePath || '').split(/[;,]\s*|\n/)
       .map(function (x) { return x.trim(); }).filter(Boolean);
     var dg = $('downloadGroup');
@@ -442,8 +437,8 @@
         }).join('');
       }
     }
-    /* 旧版三页各有定制：编辑器备注尾句是「需 .NET 8 桌面运行时」，
-       且它保留手写的下载说明，不拿 description 末行去覆盖。差异全在内容数据位里。 */
+    
+
     var dl = null;
     cfg.sections.forEach(function (s) { if (s.type === 'download') dl = s; });
     if (p.size) {
@@ -459,7 +454,8 @@
       }
     }
 
-    /* 编辑器：联系 QQ 与官方群号（都不明文写进 HTML） */
+    
+
     bindEditorExtras();
   }
 
@@ -483,7 +479,8 @@
     });
   }
 
-  /* ---------------- 图集 + 灯箱 ---------------- */
+  
+
   function setupViewer(images, name) {
     var box = $('viewerImgBox'), thumbs = $('viewerThumbs');
     if (!box || !thumbs) return;
@@ -544,7 +541,8 @@
     $('viewerPrev').addEventListener('click', function () { setViewer(idx - 1); });
     $('viewerNext').addEventListener('click', function () { setViewer(idx + 1); });
 
-    /* ---- 灯箱：缩放 / 拖拽 / 键盘，行为跟旧版逐项对齐 ---- */
+    
+
     var modal = $('imageModal'), mimg = $('modalImage'), stage = $('lbStage');
     if (!modal) return;
     var view = { zoom: 1, tx: 0, ty: 0, actual: false, dragging: false,
@@ -621,9 +619,11 @@
     });
   }
 
-  /* ---------------- 全站通用交互 ---------------- */
+  
+
   function bindCommon() {
-    /* 免责声明 */
+    
+
     var dm = $('disclaimerModal');
     if (dm) {
       function close() { dm.classList.remove('active'); document.body.style.overflow = ''; }
@@ -644,8 +644,8 @@
       });
     }
 
-    /* 友情链接：同一份 friendLinks，按「域名 + 目录」跳过指向自己这一目录的那条。
-       只看域名会两条一起跳过，页脚整块消失（README 规矩 6）。 */
+    
+
     var box = $('friendLinks');
     if (box) {
       var all = (typeof ALL_SOFTWARES !== 'undefined' && ALL_SOFTWARES.friendLinks) || [];
@@ -667,7 +667,8 @@
       }).join(''));
     }
 
-    /* 回到顶部：显隐 + 外圈进度环（--p 0→100 交给 conic-gradient） */
+    
+
     var top = $('toTop');
     if (top) {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -687,7 +688,8 @@
     }
   }
 
-  /* ---------------- 启动 ---------------- */
+  
+
   if (page === 'home') app.innerHTML = homeHtml();
   else if (S.products[page]) app.innerHTML = productHtml(S.products[page]);
   else { app.innerHTML = '<p style="padding:60px;text-align:center">页面不存在</p>'; return; }
@@ -696,6 +698,7 @@
   if (page === 'home') fillHome();
   else fillProduct(S.products[page]);
 
-  /* 内容读进来是异步的，最后再补一次标题（图集数量已定） */
+  
+
   document.documentElement.setAttribute('data-pvz-ready', '1');
 })();

@@ -1,6 +1,5 @@
-/* 由 promo.json 生成，请勿手改。
-   作用：本地双击打开（file://）时浏览器会拦截 JSON 请求，这里提供同一份数据的兜底。
-   改套餐请改 promo.json，然后重新生成此文件。 */
+﻿
+
 window.PROMO_DATA = {
   "version": 14,
   "updated": "2026-12-16",
@@ -23,7 +22,7 @@ window.PROMO_DATA = {
       "price": "现价 ¥20",
       "oldPrice": "原价 ¥50",
       "pricePill": "限时 4 折",
-      "priceNote": "一次购买 · 永久使用",
+      "priceNote": "永久有效",
       "bullets": [
         "点券超级充足，可购买任意资源",
         "VIP 权益拉满，解锁便捷功能",
@@ -49,8 +48,8 @@ window.PROMO_DATA = {
       "id": "mxzs",
       "slot": "hero",
       "title": "梦想助手",
-      "tag": "造梦西游 1 / 2 / 3 / 4 · 6 大板块 10 个子页",
-      "badge": "日常完全免费 · 功能超多",
+      "tag": "造梦西游 1-6 + 造梦无双网页版 · 6 大板块 10 个子页",
+      "badge": "日常功能完全免费 · 功能超多",
       "price": "完全免费",
       "pricePrefix": "日常功能",
       "oldPrice": "",
@@ -61,7 +60,7 @@ window.PROMO_DATA = {
         "一键极限装备、极品宠物法宝",
         "账号登录、云存档、自动备份",
         "造4一键刷图、选关刷图、录制回放",
-        "造梦 1 / 2 / 3 / 4 全都能用"
+        "造梦 1-6 全都能用，造梦无双网页版也通用"
       ],
       "cta": "下载助手",
       "note": "日常功能完全免费",
@@ -142,12 +141,13 @@ window.PROMO_DATA = {
       "action": "url",
       "actionArg": "http://4ox.cn/0jovt4",
       "status": "已打开造梦3微端黑卡自助下单页",
-      "badge": "24小时自助下单"
+      "badge": "24小时自助下单",
+      "priceNote": "永久有效"
     },
     {
       "id": "editor",
       "slot": "card",
-      "title": "功能编辑器",
+      "title": "造梦 1 / 2 / 3 · 功能编辑器",
       "tag": "造梦 1 / 2 / 3 · 加无限点券",
       "price": "现价 ¥10",
       "oldPrice": "原价 ¥20",
@@ -165,13 +165,14 @@ window.PROMO_DATA = {
       "action": "url",
       "actionArg": "http://4ox.cn/clbym1",
       "status": "已打开功能编辑器自助下单页",
-      "badge": "24小时自助下单"
+      "badge": "24小时自助下单",
+      "priceNote": "永久有效"
     },
     {
       "id": "keeper",
       "slot": "card",
-      "title": "号源管家",
-      "tag": "存档与号源",
+      "title": "造梦 1 / 2 / 3 · 号源管家",
+      "tag": "造梦 1 / 2 / 3 · 存档与号源",
       "price": "现价 ¥10",
       "oldPrice": "原价 ¥20",
       "perks": [
@@ -179,13 +180,15 @@ window.PROMO_DATA = {
         "智能保护不怕损坏",
         "无限存档"
       ],
+      "notes": ["复制极品存档，随时智能回退"],
       "cta": "自助下单",
       "art": "keeper",
       "accent": "#D97A2B",
       "action": "url",
       "actionArg": "http://4ox.cn/wfy3ch",
       "status": "已打开号源管家自助下单页",
-      "badge": "24小时自助下单"
+      "badge": "24小时自助下单",
+      "priceNote": "永久有效"
     },
     {
       "id": "zm4auto",
@@ -206,7 +209,27 @@ window.PROMO_DATA = {
       "action": "url",
       "actionArg": "http://4ox.cn/arv31d",
       "status": "已打开造梦4刷图月卡自助下单页",
-      "badge": "24小时自助下单"
+      "badge": "24小时自助下单",
+      "priceNote": "一个月有效"
+    },
+    {
+      "id": "steamwushuang",
+      "slot": "card",
+      "title": "Steam 造梦无双",
+      "tag": "造梦无双 Steam 版",
+      "badge": "24小时自助下单",
+      "price": "现价 ¥10",
+      "oldPrice": "",
+      "priceNote": "永久有效",
+      "cta": "自助下单",
+      "notes": [
+        "造梦无双 Steam 版专用，和网页版是两个独立项目",
+        "永久有效，24 小时自助下单"
+      ],
+      "accent": "#C0392B",
+      "action": "url",
+      "actionArg": "http://4ox.cn/pux1cf",
+      "status": "已打开 Steam 造梦无双自助下单页，24 小时可下单"
     }
   ]
 };

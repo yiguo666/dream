@@ -656,7 +656,12 @@
         </div>
     </div>
 
-    <script src="../softwares.js"></script>
+    <script>
+(function(){
+  var dreamCacheTs = Date.now();
+  document.write('<script src="../softwares.js?v=' + dreamCacheTs + '"><\/script>');
+})();
+</script>
     <script>
         (function() {
             'use strict';
