@@ -35,6 +35,23 @@ const ALL_SOFTWARES ={
       "customPagePath": ""
     },
     {
+      "id": "P999",
+      "name": "爆枪突击辅助",
+      "category": "🎯 原创工坊",
+      "weight": "⭐⭐⭐⭐⭐",
+      "mainImage": "logo/dream-mark-original.png",
+      "detailImages": "shots/bqassist/01-overview.png,shots/bqassist/02-equip.png,shots/bqassist/03-skill.png,shots/bqassist/04-global.png,shots/bqassist/05-sources.png",
+      "resourcePath": "",
+      "isRecommend": false,
+      "version": "0.9.14",
+      "size": "5.2MB",
+      "environment": "Win 10 | Win 11",
+      "description": "付费软件，卡密激活后使用（一卡绑定一台机器，永久卡不限期）。\r\n1. 登录卡「登录中……」修复（页面回调错挂）\r\n2. 存档编辑器与游戏互顶云端会话导致的「读取存档失败!」修复\r\n3. 槽位列表等级与编辑器写入数据同步\r\n4. 存档页提示文字截断修复\r\n5. 卡密激活 + 官网更新通道接入",
+      "detailPageType": "自定义模板",
+      "detailPagePath": "bqassist.html",
+      "customPagePath": "bqassist.html"
+    },
+    {
       "id": "P733",
       "name": "PVZ Player",
       "category": "🎯 原创工坊",

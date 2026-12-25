@@ -178,6 +178,89 @@ const PORTAL_SITE = {
       ]
     },
 
+    bqassist: {
+      pid: 'P999', theme: 'amber', legal: 'paid',
+      brand: { icon: 'logo/dream-mark-original.png', name: '爆枪突击辅助', href: 'index.html' },
+      crumb: [ { label: '首页', href: 'index.html' }, { label: '爆枪突击辅助' } ],
+      hero: {
+        badge: '存档编辑器 · 游戏内功能面板 · 一卡一机', dot: true,
+        title: '爆枪突击的存档，<br><span class="hl-main">自己说了算</span>',
+        desc: '26,000+ 可编辑字段 · 改动前自动备份 · 游戏里直接生效',
+        buttons: [
+          { label: '✨ 了解功能', href: '#features', primary: true },
+          { label: '🎫 激活说明', href: '#download' }
+        ]
+      },
+      stats: [
+        { value: '26,521', label: '可编辑字段' },
+        { value: 'v0.9.14', label: '当前版本', from: 'version', prefix: '' },
+        { value: '48', label: '存档分区' },
+        { value: '一卡一机', label: '永久激活' }
+      ],
+      sections: [
+        {
+          type: 'features', id: 'features', title: '核心能力',
+          items: [
+            { icon: '👁', title: '存档概览', desc: '角色、银币、分区规模一屏看全，改动前先体检。' },
+            { icon: '🛠', title: '物品工坊', desc: '装备、时装、称号、强化与技能，点开就改，回车生效。' },
+            { icon: '⚡', title: '一键满配', desc: '套用配好的一键方案，改完有差异清单可核对。' },
+            { icon: '☁️', title: '云端存档直连', desc: '4399 云存档槽位直接读写，写回前自动备份原档。' },
+            { icon: '🗄', title: '号源管理', desc: '多号存档集中采集、克隆复制、覆盖到别的号。' },
+            { icon: '🧬', title: '无损坏校验', desc: '保存前逐字节比对，解析再序列化与原文一致才放行。' }
+          ]
+        },
+        {
+          type: 'showcase', id: 'gallery', title: '界面实拍',
+          lead: {
+            img: 'shots/bqassist/01-overview.png',
+            tag: '存档概览',
+            title: '打开存档先看全貌，改之前心里有底',
+            desc: '角色、银币、可编辑字段数、未保存变更一屏呈现；结构与无损坏校验通过才允许继续编辑，改了什么、改到哪一格都有记录。',
+            alt: '爆枪突击辅助 · 存档编辑器概览页'
+          },
+          items: [
+            {
+              img: 'shots/bqassist/02-equip.png', tag: '物品工坊',
+              title: '装备属性逐项改，点「值」直接编辑',
+              desc: '左侧筛选已穿戴/背包/时装，右侧基础字段与属性超限会被拦截作废；改完可加密导出一串文本，发给谁都能贴回去。',
+              alt: '爆枪突击辅助 · 物品工坊装备编辑页'
+            },
+            {
+              img: 'shots/bqassist/05-sources.png', tag: '号源管理',
+              title: '多号存档集中采集，一键克隆到别的号',
+              desc: '云端槽位采集去重、写前自动备份原档、写完回读核验；写坏了在「备份与还原」里能退回去。',
+              alt: '爆枪突击辅助 · 号源管理页'
+            },
+            {
+              img: 'shots/bqassist/04-global.png', tag: '全局开关',
+              title: '暴击文字、简化数字这类开关，勾一下就好',
+              desc: '游戏设置里的开关与数值文本集中成表，勾选即改，不用去存档里找字段名。',
+              alt: '爆枪突击辅助 · 全局开关设置页'
+            }
+          ]
+        },
+        {
+          type: 'specs', id: 'specs', title: '规格参数',
+          rows: [
+            { label: '当前版本', field: 'version', prefix: 'v' },
+            { label: '安装包体积', field: 'size' },
+            { label: '运行环境', field: 'environment' },
+            { label: '支持游戏', value: '4399 爆枪突击（GameID 100027788）' },
+            { label: '授权方式', value: '卡密激活 · 一卡绑定一台机器 · 永久卡不限期' },
+            { label: '换机怎么办', value: '联系群主换绑，时长与权益不变（30 天一次）' },
+            { label: '哪里买', value: '进群联系群主 · 官方群 667816364 / 397021057 · 群主 QQ 1771232219' }
+          ]
+        },
+        { type: 'release', id: 'release', title: '更新日志' },
+        {
+          type: 'download', id: 'download', title: '🎫 获取与激活',
+          desc: '启动软件 → 输入卡密激活 → 绑定本机，永久卡长期有效',
+          note: '激活码购买请进群联系群主 · 官方群：667816364 / 397021057 · 群主 QQ 1771232219',
+          sizeNoteTail: '一卡绑定一台机器'
+        }
+      ]
+    },
+
     dreamhelper: {
       pid: '180003', theme: 'purple', legal: 'free',
       brand: { icon: 'logo/logo_20261130152922737.png', name: '梦想助手', href: 'index.html' },
