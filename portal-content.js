@@ -179,8 +179,8 @@ const PORTAL_SITE = {
     },
 
     bqassist: {
-      pid: 'P999', theme: 'amber', legal: 'paid',
-      brand: { icon: 'logo/dream-mark-original.png', name: '爆枪突击辅助', href: 'index.html' },
+      pid: 'P999', theme: 'green', legal: 'paid',
+      brand: { icon: 'logo/bqassist-logo.png', name: '爆枪突击辅助', href: 'index.html' },
       crumb: [ { label: '首页', href: 'index.html' }, { label: '爆枪突击辅助' } ],
       hero: {
         badge: '存档编辑器 · 游戏内功能面板 · 一卡一机', dot: true,

@@ -39,7 +39,7 @@ const ALL_SOFTWARES ={
       "name": "爆枪突击辅助",
       "category": "🎯 原创工坊",
       "weight": "⭐⭐⭐⭐⭐",
-      "mainImage": "logo/dream-mark-original.png",
+      "mainImage": "logo/bqassist-logo.png",
       "detailImages": "shots/bqassist/01-overview.png,shots/bqassist/02-equip.png,shots/bqassist/03-skill.png,shots/bqassist/04-global.png,shots/bqassist/05-sources.png",
       "resourcePath": "",
       "isRecommend": false,
