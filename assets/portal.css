@@ -866,6 +866,11 @@ body[data-page="charge"] footer b { color: var(--pz-accent-dark); }
 .pt-offer--free .pz-btn--primary { background: #2E9E5B; border-color: #2E9E5B; }
 .pt-offer--free .pz-btn--primary:hover { background: #268949; }
 .pt-offer__title { margin: 0 0 5px; font-size: 1.1rem; font-weight: 900; letter-spacing: -.02em; }
+/* 详情/超值专区卡片标题栏向右多留一个字宽（约 18px），避免「功能编辑器」被挤成两行、价格块错位 */
+body[data-page="dreamhelper"] .pt-offer__title,
+body[data-page="promo"] .pt-offer__title { margin-right: -18px; }
+/* 造梦6/无双功能卡标题较长，字号微调，行高固定与其他卡片一致，保证单行显示、价格块对齐 */
+#zm6h5 .pt-offer__title { font-size: 1.03125rem; line-height: 1.76; }
 .pt-offer__tag { margin: 0 0 14px; font-size: .78rem; color: var(--pz-ink-faint); }
 
 

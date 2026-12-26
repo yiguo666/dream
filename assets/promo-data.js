@@ -191,28 +191,6 @@ window.PROMO_DATA = {
       "priceNote": "永久有效"
     },
     {
-      "id": "zm4auto",
-      "slot": "card",
-      "title": "造梦4刷图月卡",
-      "tag": "造梦西游4 · 一键刷图 · 一个月有效",
-      "price": "现价 ¥10",
-      "oldPrice": "原价 ¥15",
-      "cta": "自助下单",
-      "perks": [
-        "造梦4 一键刷图",
-        "选关刷图",
-        "一个月有效期",
-        "24 小时自助下单"
-      ],
-      "art": "zm4auto",
-      "accent": "#2B8BC8",
-      "action": "url",
-      "actionArg": "http://4ox.cn/arv31d",
-      "status": "已打开造梦4刷图月卡自助下单页",
-      "badge": "24小时自助下单",
-      "priceNote": "一个月有效"
-    },
-    {
       "id": "steamwushuang",
       "slot": "card",
       "title": "Steam 造梦无双",
@@ -221,6 +199,11 @@ window.PROMO_DATA = {
       "price": "现价 ¥10",
       "oldPrice": "",
       "priceNote": "永久有效",
+      "perks": [
+        "一键穿戴全套装备、法宝",
+        "添加全物品、全时装",
+        "人物属性、角色变身、一键出怪"
+      ],
       "cta": "自助下单",
       "notes": [
         "造梦无双 Steam 版专用，和网页版是两个独立项目",
@@ -230,6 +213,27 @@ window.PROMO_DATA = {
       "action": "url",
       "actionArg": "http://4ox.cn/pux1cf",
       "status": "已打开 Steam 造梦无双自助下单页，24 小时可下单"
+    },
+    {
+      "id": "zm6h5",
+      "slot": "card",
+      "title": "造梦6和造梦无双功能卡[永久]",
+      "tag": "造梦西游6 + 造梦无双网页版",
+      "badge": "即将上架",
+      "price": "现价 ¥15",
+      "oldPrice": "原价 ¥20",
+      "priceNote": "永久有效",
+      "perks": [
+        "造梦6 / 造梦无双网页版通用",
+        "常规修改：角色增强、关卡辅助",
+        "BT修改、Buff管理、角色变身",
+        "一键出怪",
+        "永久卡，激活后长期使用"
+      ],
+      "cta": "即将上架",
+      "accent": "#7A5AF8",
+      "action": "soon",
+      "status": "造梦6和造梦无双功能卡即将上架，敬请期待"
     }
   ]
 };

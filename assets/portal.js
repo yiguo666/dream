@@ -539,17 +539,19 @@
       }
     }
     var urls = String(p.resourcePath || '').split(/[;,]\s*|\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var dl = null;
+    cfg.sections.forEach(function (s) { if (s.type === 'download') dl = s; });
     var dg = $('downloadGroup');
     if (dg) {
-      if (!urls.length) dg.innerHTML = '<a class="pz-btn" href="#" style="opacity:.5;cursor:default">' + D.empty + '</a>';
+      if (!urls.length && dl && dl.link) dg.innerHTML = '<a class="pz-btn pz-btn--primary" href="' + esc(dl.link) +
+        '" target="_blank" rel="noopener noreferrer">' + esc(dl.linkLabel || '🛒 进小店自助下单') + ' ↗</a>';
+      else if (!urls.length) dg.innerHTML = '<a class="pz-btn" href="#" style="opacity:.5;cursor:default">' + D.empty + '</a>';
       else dg.innerHTML = urls.map(function (u, i) {
         var label = urls.length === 1 ? D.one : (D.multi[i] || ('📥 通道 ' + (i + 1)));
         return '<a class="pz-btn ' + (i === 0 ? 'pz-btn--primary' : '') + '" href="' + esc(u) +
           '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';
       }).join('');
     }
-    var dl = null;
-    cfg.sections.forEach(function (s) { if (s.type === 'download') dl = s; });
     if (p.size) {
       var note = $('downloadNote');
       if (note) note.textContent = D.sizeNote + p.size + ' · 支持全部 Windows 系统 · ' +

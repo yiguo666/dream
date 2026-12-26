@@ -73,9 +73,9 @@ const PORTAL_SITE = {
       },
       {
         pid: 'P999', href: 'bqassist.html', theme: 'green',
-        icon: 'logo/bqassist-logo.png', alt: '爆枪突击辅助',
-        name: '爆枪突击辅助', cat: '爆枪突击辅助 · 一次购买长期更新',
-        desc: '存档编辑器全功能，一键满配、一键清异常，改完回游戏立即生效；卡密激活，一卡绑一机，永久卡不限期。',
+        icon: 'logo/bqassist-logo.png', alt: '超级助手 · 爆枪突击',
+        name: '超级助手', cat: '爆枪突击 · 一次购买长期更新',
+        desc: '超级助手 · 爆枪突击：存档编辑器全功能，一键满配、一键清异常，改完回游戏立即生效；卡密激活，一卡绑一机，永久卡不限期。',
         tag: '主力产品', live: '一次购买 · 长期免费更新'
       }
     ],
@@ -83,7 +83,7 @@ const PORTAL_SITE = {
     promoBanner: {
       href: 'promo.html',
       title: '增值服务 · <span class="hl">24 小时自助下单</span>',
-      desc: '至尊黑金卡、造梦3微端黑卡、功能编辑器、号源管家、造梦4刷图月卡 —— 5 档权益公开透明，24 小时自助下单，多买可找群主拿礼包优惠。',
+      desc: '至尊黑金卡、造梦3微端黑卡、功能编辑器、号源管家、造梦6/无双功能卡 —— 5 档权益公开透明，24 小时自助下单，多买可找群主拿礼包优惠。',
       btn: '查看全部套餐 →'
     },
     offers: {
@@ -195,12 +195,12 @@ const PORTAL_SITE = {
 
     bqassist: {
       pid: 'P999', theme: 'green', legal: 'paid',
-      brand: { icon: 'logo/bqassist-logo.png', name: '爆枪突击辅助', href: 'index.html' },
-      crumb: [ { label: '首页', href: 'index.html' }, { label: '爆枪突击辅助' } ],
+      brand: { icon: 'logo/bqassist-logo.png', name: '超级助手 · 爆枪突击', href: 'index.html' },
+      crumb: [ { label: '首页', href: 'index.html' }, { label: '超级助手' } ],
       hero: {
-        badge: '存档编辑器 · 游戏内功能面板 · 一卡一机', dot: true,
+        badge: '超级助手 · 爆枪突击 · 一卡一机', dot: true,
         title: '爆枪突击的存档，<br><span class="hl-main">自己说了算</span>',
-        desc: '26,000+ 可编辑字段 · 改动前自动备份 · 游戏里直接生效',
+        desc: '爆枪突击存档编辑器 + 游戏内功能面板 · 26,000+ 可编辑字段 · 改动前自动备份',
         buttons: [
           { label: '✨ 了解功能', href: '#features', primary: true },
           { label: '🎫 激活说明', href: '#download' }
@@ -231,53 +231,56 @@ const PORTAL_SITE = {
             tag: '存档概览',
             title: '打开存档先看全貌，改之前心里有底',
             desc: '角色、银币、可编辑字段数、未保存变更一屏呈现；结构与无损坏校验通过才允许继续编辑，改了什么、改到哪一格都有记录。',
-            alt: '爆枪突击辅助 · 存档编辑器概览页'
+            alt: '超级助手 · 爆枪突击 · 存档编辑器概览页'
           },
           items: [
             {
               img: 'shots/bqassist/02-equip.png', tag: '物品工坊',
               title: '装备属性逐项改，点「值」直接编辑',
               desc: '左侧筛选已穿戴/背包/时装，右侧基础字段与属性超限会被拦截作废；改完可加密导出一串文本，发给谁都能贴回去。',
-              alt: '爆枪突击辅助 · 物品工坊装备编辑页'
+              alt: '超级助手 · 爆枪突击 · 物品工坊装备编辑页'
             },
             {
               img: 'shots/bqassist/05-sources.png', tag: '号源管理',
               title: '多号存档集中采集，一键克隆到别的号',
               desc: '云端槽位采集去重、写前自动备份原档、写完回读核验；写坏了在「备份与还原」里能退回去。',
-              alt: '爆枪突击辅助 · 号源管理页'
+              alt: '超级助手 · 爆枪突击 · 号源管理页'
             },
             {
               img: 'shots/bqassist/04-global.png', tag: '全局开关',
               title: '暴击文字、简化数字这类开关，勾一下就好',
               desc: '游戏设置里的开关与数值文本集中成表，勾选即改，不用去存档里找字段名。',
-              alt: '爆枪突击辅助 · 全局开关设置页'
+              alt: '超级助手 · 爆枪突击 · 全局开关设置页'
             },
             {
               img: 'shots/bqassist/06-fix.png', tag: '一键清异常',
               title: '存档异常别慌，读状态 → 一键清异常 → 备份随时还原',
               desc: '先读当前状态告诉您问题在哪，一键清异常自动处理超过 99 级的装备、异常标记与 VIP 异常记录并回写存档；修前自动备份，出问题随时导出还原。市面上绝大部分存档异常都能这样解决。',
-              alt: '爆枪突击辅助 · 异常修复与备份页'
+              alt: '超级助手 · 爆枪突击 · 异常修复与备份页'
             }
           ]
         },
         {
           type: 'specs', id: 'specs', title: '规格参数',
           rows: [
+            { label: '软件名称', value: '超级助手 · 爆枪突击' },
             { label: '当前版本', field: 'version', prefix: 'v' },
             { label: '安装包体积', field: 'size' },
             { label: '运行环境', field: 'environment' },
             { label: '支持游戏', value: '4399 爆枪突击（GameID 100027788）' },
             { label: '授权方式', value: '卡密激活 · 一卡绑定一台机器 · 一次购买永久使用' },
-            { label: '换机怎么办', value: '联系群主换绑，时长与权益不变（30 天一次）' },
+            { label: '联网说明', value: '首次激活需联网，之后可短期离线使用' },
             { label: '更新政策', value: '后续版本长期免费更新，软件自动检查新版本' },
-            { label: '哪里买', value: '进群联系群主 · 官方群 667816364 / 397021057 · 群主 QQ 1771232219' }
+            { label: '哪里买', value: '进小店自助下单 http://4ox.cn/pfjnnj · 现价 ¥20，永久有效（含功能编辑器、一键解除异常）' }
           ]
         },
         { type: 'release', id: 'release', title: '更新日志' },
         {
           type: 'download', id: 'download', title: '🎫 获取与激活',
-          desc: '启动软件 → 输入卡密激活 → 绑定本机，永久卡长期有效',
-          note: '激活码购买请进群联系群主 · 官方群：667816364 / 397021057 · 群主 QQ 1771232219',
+          desc: '进小店自助下单 → 拿到卡密 → 打开超级助手输入卡密激活 → 绑定本机，永久卡长期有效。',
+          link: 'http://4ox.cn/pfjnnj',
+          linkLabel: '🛒 进小店自助下单',
+          note: '超级助手 · 爆枪突击 · 进小店自助下单：http://4ox.cn/pfjnnj · 24 小时可下单 · 现价 ¥20，永久有效',
           sizeNoteTail: '一卡绑定一台机器'
         }
       ]
@@ -333,10 +336,10 @@ const PORTAL_SITE = {
               alt: '梦想助手 · 功能编辑器角色状态与属性面板'
             },
             {
-              img: 'shots/dreamhelper/05-farm-idle.jpg', tag: '一键挂机',
-              title: '造梦西游4 选关刷图',
-              desc: '选关、自动进图、拾取与掉落记录。',
-              alt: '梦想助手 · 造梦西游4 一键挂机界面'
+              img: 'shots/dreamhelper/08-keeper.png', tag: '造梦 1 / 2 / 3',
+              title: '号源管家',
+              desc: '一键极品号源、无限复制存档、智能保护存档。',
+              alt: '梦想助手 · 造梦西游1-3 号源管家界面'
             }
           ]
         },
@@ -351,7 +354,7 @@ const PORTAL_SITE = {
             { label: '收费吗', value: '日常功能完全免费，增值功能自愿买' }
           ]
         },
-        { type: 'promo', id: 'offer', title: '增值服务', filter: ['vip5', 'editor', 'keeper', 'zm4auto', 'steamwushuang'], limit: 5 },
+        { type: 'promo', id: 'offer', title: '增值服务', filter: ['vip5', 'editor', 'keeper', 'steamwushuang', 'zm6h5'], limit: 5 },
         { type: 'release', id: 'release', title: '更新日志' },
         {
           type: 'download', id: 'download', title: '🚀 立即开始',
@@ -371,7 +374,7 @@ const PORTAL_SITE = {
     hero: {
       badge: '5 档可选 · 24 小时自助下单 · 多买更划算', dot: true,
       title: '想要的功能，<span class="hl-main">价格透明公道实惠</span><br>随时自己下单，<span class="hl-sun">多买更划算</span>',
-      desc: '黑金卡、微端黑卡、编辑器、号源管家、刷图月卡，想要哪个自己选。24 小时都能下单，买两个及以上建议联系群主拿礼包优惠。',
+      desc: '黑金卡、微端黑卡、编辑器、号源管家、造梦6/无双功能卡，想要哪个自己选。24 小时都能下单，买两个及以上建议联系群主拿礼包优惠。',
       buttons: [
         { label: '📦 查看全部套餐', href: '#packages', primary: true },
         { label: '↩ 返回首页', href: 'index.html' }
