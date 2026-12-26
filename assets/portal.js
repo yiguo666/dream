@@ -203,7 +203,7 @@
     }).join('');
     var carousel = '<section class="pt-carousel" id="featured">' +
       '<div class="pt-carousel__head">' +
-        '<h2 class="pt-carousel__title">主推产品 <span class="pt-carousel__sub">FEATURED</span></h2>' +
+        '<h2 class="pt-carousel__title">热门推荐 <span class="pt-carousel__sub">POPULAR</span></h2>' +
         '<span class="pt-carousel__count" id="ptCount">01 / 0' + H.products.length + '</span>' +
       '</div>' +
       '<div class="pt-carousel__stage" id="ptStage">' +
@@ -224,8 +224,9 @@
     var O = H.others;
     var othersHtml = '<section class="pz-sec" id="others">' +
       '<div class="pz-sec__head"><span class="pz-sec__no">02 /</span>' +
-        '<h2 class="pz-sec__title">' + esc(O.title) + ' <small id="otherCount" style="font-size:.7em;color:var(--pz-ink-faint);font-weight:600"></small></h2></div>' +
-      '<div class="pz-grid pz-grid--media" id="otherGrid"></div>' +
+        '<h2 class="pz-sec__title">' + esc(O.title) + '</h2>' +
+        (O.sub ? '<p class="pz-sec__sub">' + esc(O.sub) + '</p>' : '') + '</div>' +
+      '<div class="pz-grid pz-grid--media pz-grid--duo" id="otherGrid"></div>' +
       (O.btn ? '<p style="text-align:center;margin-top:24px"><a class="pz-btn" href="' + esc(O.href) + '"' + pageAttrs(O.href) + '>' + esc(O.btn) + '</a></p>' : '') +
       '</section>';
 
@@ -242,6 +243,7 @@
   }
 
   function fillHome() {
+    var H = S.home;
     document.querySelectorAll('.pz-prow[data-pid]').forEach(function (row) {
       var p = byId(row.getAttribute('data-pid'));
       if (!p) return;
@@ -254,29 +256,42 @@
     });
     var grid = $('otherGrid');
     if (grid) {
-      var EXCLUDE = ['P900', 'P733', '180003', '650379', '982702'];
-      var list = productList().filter(function (p) {
-        return p.category === '🎯 原创工坊' && EXCLUDE.indexOf(p.id) < 0 && !p.offline;
-      });
+      var O = H.others;
+      var pids = (O && O.pids) || [];
+      var cardCfg = (O && O.cards) || {};
+      var cardTone = (O && O.cardTone) || {};
+      var list = pids.map(function (id) { return byId(id); }).filter(function (p) { return p && !p.offline; });
       grid.innerHTML = list.map(function (p) {
         var href = (p.detailPageType === '自定义模板' && p.customPagePath)
           ? encodeURI(p.customPagePath) : 'tail.html?id=' + encodeURIComponent(p.id);
-        var cover = coverOf(p);
-        return '<a class="pz-card pz-card--media" href="' + href + '"' + pageAttrs(href) + '>' +
-          '<span class="pz-card__shot">' +
-            (cover ? '<img src="' + esc(cover) + '" alt="' + esc(p.name) + ' 界面截图" loading="lazy">' : '') +
-          '</span>' +
-          '<span class="pz-card__body">' +
-            '<span class="pz-card__head">' +
-              '<b class="pz-card__title">' + esc(p.name) + '</b>' +
-              (p.version ? '<span class="pz-card__ver">v' + esc(p.version) + '</span>' : '') +
+        var cfg = cardCfg[p.id] || {};
+        var tone = cardTone[p.id] || 'sky';
+        var logo = (p.mainImage && p.mainImage.trim()) ? encodeURI(p.mainImage.trim()) : coverOf(p);
+        var cat = cfg.cat || p.category || '原创工坊';
+        var desc = cfg.desc || shortDesc(p);
+        var btn = cfg.btn || '查看详情';
+        return '<a class="pz-feat" data-tone="' + tone + '" href="' + href + '"' + pageAttrs(href) + '>' +
+          '<span class="pz-feat__glow" aria-hidden="true"></span>' +
+          '<span class="pz-feat__mark" aria-hidden="true">MORE</span>' +
+          '<span class="pz-feat__top">' +
+            '<span class="pz-feat__thumb">' +
+              (logo ? '<img src="' + esc(logo) + '" alt="' + esc(p.name) + '">' : '') +
             '</span>' +
-            '<span class="pz-card__desc">' + esc(shortDesc(p)) + '</span>' +
-            '<span class="pz-card__more">查看详情 <i aria-hidden="true">→</i></span>' +
-          '</span></a>';
+            '<span class="pz-feat__head">' +
+              '<b class="pz-feat__name">' + esc(p.name) + '</b>' +
+              '<span class="pz-feat__cat">' + esc(cat) + '</span>' +
+            '</span>' +
+          '</span>' +
+          '<p class="pz-feat__desc">' + esc(desc) + '</p>' +
+          '<span class="pz-feat__foot">' +
+            '<span class="pz-feat__rail">' +
+              '<span><i>版本</i><b>v' + esc(p.version || '—') + '</b></span>' +
+              '<span><i>平台</i><b>' + esc(envOf(p) || 'Win 7 – 11') + '</b></span>' +
+            '</span>' +
+            '<span class="pz-btn pz-btn--sm pz-feat__btn">' + esc(btn) + ' →</span>' +
+          '</span>' +
+        '</a>';
       }).join('');
-      var cnt = $('otherCount');
-      if (cnt) cnt.textContent = '· ' + list.length + ' 款';
     }
   }
 

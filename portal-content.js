@@ -54,7 +54,7 @@ const PORTAL_SITE = {
     hero: {
       badge: '实用工具 · 免费下载',
       title: '<span class="hl">下载即开、功能到位。</span>',
-      desc: '游戏与常用工具都在这里，持续更新、自助下单。'
+      desc: '最热门的产品都在这里，下载即开、持续更新，增值服务 24 小时自助下单。'
     },
     products: [
       {
@@ -72,11 +72,11 @@ const PORTAL_SITE = {
         tag: '主力产品', live: '全系列覆盖'
       },
       {
-        pid: 'P733', href: 'pvz/player.html', theme: 'green',
-        icon: 'logo/logo_20260629192807188.png', alt: 'PVZ Player',
-        name: 'PVZ Player', cat: '游戏增强工具 · 免费',
-        desc: '原版和年度版都能玩，还能自己配阵容、玩自制关卡，50 多关随你挑。',
-        tag: '主力产品', live: '50+ 支持关卡 · 持续更新'
+        pid: 'P999', href: 'bqassist.html', theme: 'green',
+        icon: 'logo/bqassist-logo.png', alt: '爆枪突击辅助',
+        name: '爆枪突击辅助', cat: '爆枪突击辅助 · 一次购买长期更新',
+        desc: '存档编辑器全功能，一键满配、一键清异常，改完回游戏立即生效；卡密激活，一卡绑一机，永久卡不限期。',
+        tag: '主力产品', live: '一次购买 · 长期免费更新'
       }
     ],
     railLabels: { version: '版本', size: '体积', env: '平台', defaultEnv: 'Win 7 – 11', btn: '查看能力 →' },
@@ -91,9 +91,24 @@ const PORTAL_SITE = {
       btn: '查看全部套餐 →'
     },
     others: {
-      title: '实用工具',
+      title: '更多精彩作品',
+      sub: '',
       href: '#others',
-      btn: ''
+      btn: '',
+      pids: ['P733', 'P241'],
+      cardTone: { 'P733': 'green', 'P241': 'sky' },
+      cards: {
+        'P733': {
+          cat: '植物大战僵尸 · 免费',
+          desc: '植物修改、战斗修改、存档管理、百变衣柜、自制关卡，兼容官方版与 steam 年度版。',
+          btn: '查看能力'
+        },
+        'P241': {
+          cat: '运行环境 · 一键安装',
+          desc: '工坊作品要用到的 .NET 8 运行环境，双击自动检测并安装，不用自己找安装包。',
+          btn: '立即获取'
+        }
+      }
     },
     footGroup: '产品支持 / 授权说明 / 意见反馈',
     copyright: '© 2026 Dream 的空间. All Rights Reserved.'

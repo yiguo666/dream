@@ -108,7 +108,7 @@ const ALL_SOFTWARES ={
       "category": "🎯 原创工坊",
       "weight": "⭐⭐⭐⭐⭐⭐⭐",
       "mainImage": "logo/logo_20260715115303505.png",
-      "detailImages": "logo/logo_20260924180009901.png",
+      "detailImages": "shots/dotnet8/01-installing.png,shots/dotnet8/02-ready.png",
       "resourcePath": "https://pan.quark.cn/s/bd584b18cbd9",
       "isRecommend": false,
       "version": "1.0.0",

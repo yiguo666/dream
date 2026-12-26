@@ -1585,6 +1585,102 @@ body[data-page="promo"]::before {
 .pz-grid--media {
   gap: 18px; background: none; border: 0; border-radius: 0; overflow: visible;
 }
+.pz-grid--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 620px) {
+  .pz-grid--duo { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 更多精彩作品：与热门推荐同设计语言的专业大卡 */
+.pz-feat {
+  position: relative; display: flex; flex-direction: column;
+  padding: 26px 26px 22px; overflow: hidden;
+  border: 1px solid var(--pz-accent-line); border-radius: var(--pz-radius);
+  background:
+    radial-gradient(110% 90% at 100% 0%, var(--pz-bg-alt) 0%, transparent 62%),
+    linear-gradient(135deg, var(--pz-bg) 0%, var(--pz-surface) 72%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    0 22px 46px -34px var(--pz-accent),
+    var(--pz-shadow);
+  color: inherit; text-decoration: none;
+  transition: transform .32s var(--pz-ease), box-shadow .32s var(--pz-ease), border-color .32s;
+}
+.pz-feat::before {
+  content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 3px;
+  background: var(--pz-accent); border-radius: 0 3px 3px 0;
+  transform: scaleY(0); transition: transform .34s var(--pz-ease);
+}
+.pz-feat:hover {
+  transform: translateY(-4px);
+  border-color: var(--pz-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    0 28px 56px -32px var(--pz-accent),
+    var(--pz-shadow-lift);
+}
+.pz-feat:hover::before { transform: scaleY(1); }
+.pz-feat__glow {
+  position: absolute; right: -60px; top: -70px; width: 220px; height: 220px;
+  border-radius: 50%; background: var(--pz-accent); opacity: .09;
+  filter: blur(6px); pointer-events: none;
+}
+.pz-feat__mark {
+  position: absolute; right: 18px; top: 8px; font-size: 3.4rem; font-weight: 900;
+  letter-spacing: .06em; color: var(--pz-accent); opacity: .07;
+  pointer-events: none; user-select: none;
+}
+.pz-feat__top { display: flex; align-items: center; gap: 18px; position: relative; }
+.pz-feat__thumb {
+  width: 84px; height: 84px; flex: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid var(--pz-line);
+  box-shadow: 0 12px 26px -12px var(--pz-accent), 0 0 0 1px var(--pz-accent-line);
+  overflow: hidden;
+}
+.pz-feat__thumb img {
+  width: 100%; height: 100%; object-fit: contain; padding: 6%;
+  transition: transform .4s var(--pz-ease);
+}
+.pz-feat:hover .pz-feat__thumb img { transform: scale(1.07); }
+.pz-feat__head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.pz-feat__name { font-size: 1.42rem; font-weight: 900; letter-spacing: -.02em; color: var(--pz-ink); }
+.pz-feat__cat {
+  display: inline-block; padding: 3px 12px; border-radius: var(--pz-radius-pill);
+  background: var(--pz-accent-pale); color: var(--pz-accent-dark);
+  font-size: .74rem; font-weight: 700;
+}
+.pz-feat__desc {
+  margin: 18px 0 0; position: relative;
+  font-size: .88rem; line-height: 1.75; color: var(--pz-ink-soft);
+  text-wrap: pretty;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pz-feat__foot {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  margin-top: auto; padding-top: 20px; position: relative;
+}
+.pz-feat__rail { display: flex; flex-direction: column; gap: 7px; padding-left: 16px; border-left: 1px dashed var(--pz-line-strong); }
+.pz-feat__rail span { display: flex; align-items: baseline; gap: 9px; }
+.pz-feat__rail i { font-style: normal; font-size: .7rem; letter-spacing: .08em; color: var(--pz-ink-ghost); flex: none; }
+.pz-feat__rail b { font-size: .84rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--pz-ink); }
+.pz-feat__btn {
+  flex: none; padding: 10px 20px;
+  background: linear-gradient(135deg, var(--pz-accent-bright), var(--pz-accent));
+  border-color: var(--pz-accent); color: var(--pz-accent-ink);
+  box-shadow: 0 10px 22px -12px var(--pz-accent);
+  transition: background .3s, transform .3s var(--pz-ease), box-shadow .3s;
+}
+.pz-feat:hover .pz-feat__btn {
+  background: var(--pz-accent-dark); border-color: var(--pz-accent-dark);
+  transform: translateY(-2px); box-shadow: 0 14px 26px -12px var(--pz-accent);
+}
+@media (max-width: 620px) {
+  .pz-feat { padding: 22px 20px 18px; }
+  .pz-feat__thumb { width: 68px; height: 68px; }
+  .pz-feat__name { font-size: 1.24rem; }
+  .pz-feat__foot { flex-wrap: wrap; }
+  .pz-feat__btn { margin-left: auto; }
+}
 .pz-card--media {
   display: flex; flex-direction: column;
   padding: 0; overflow: hidden;
